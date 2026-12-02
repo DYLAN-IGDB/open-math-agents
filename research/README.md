@@ -20,6 +20,8 @@ python mccormack_zelinsky_examples.py
 python strong_pseudoperfect_check.py
 python myerson_f3_check.py
 python mps_heft_lower_bound.py
+python a136863_rational_orbits.py
+python wcnt_024_05_check.py
 ~~~
 
 ## A136863 and other open questions
