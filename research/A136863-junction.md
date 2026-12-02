@@ -1,106 +1,83 @@
-# A136863 的 1071 低块与平方交界
+# The square junction above a low block of 1071
 
-设 $x>1071$ 的低四位为 1071，$x,x^2$ 都只含 $D=\{0,1,4,7\}$。令 $e$ 为低四位之后的下一个非零输入位置，$B=10^e$，写成
-
+Suppose $x>1071$ ends in 1071, and both $x,x^2$ use $D=\{0,1,4,7\}$. Let $e$ be the next nonzero input position above the four low digits. Put $B=10^e$ and write
 $$
-x=1071+Bw,\quad w=tB+u,\quad 0\le u<B .
-$$
-
-**结论。** $t$ 至少有三个非零数字。因此在平方的交界位置 $2e$ 及其上方，输入本身至少还需要三个非零数字。这一结论同时允许 $e$ 和 $t$ 的位数任意大，也不限制交界之前有多少非零输入位。另有一个局部限制：若 $e\ge9$ 且 $t$ 的个位为 0 或 7，则把 $u$ 补到 $e$ 位后，其**最高九位中必须出现 1 或 4**。
-
-## 三个同时成立的数位条件
-
-从低端乘法可知 $e\ge7$，$d_e=7$ 且 $d_{e+1}\in\{1,4\}$；因此 $u>0$，其两个最低位分别是 7 和 1 或 4。[首次重合证明](./A136863-Sidon.md)
-
-令 $z=u/B,\ y=w/B=t+z,\ k=\lfloor2142y\rfloor$。$1071^2<B$，所以有精确分块
-
-$$
-x^2=1071^2+B(2142w\bmod B)+B^2(w^2+k).
+ x=1071+Bw,\qquad w=tB+u,\qquad 0\le u<B .
 $$
 
-因此 $z$、$\{2142y\}$ 和 $y^2+k/B^2$ 的有限小数展开都只含 $D$（有限展开后补零）。最后一个数是把 $w^2+k$ 的小数点左移 $2e$ 位。又因 $w$ 个位为 7，从 $w^2+k$ 的个位立即得到
+**Theorem.** The integer $t$ has at least three nonzero digits. Thus the input still needs three nonzero digits at or above the square junction $2e$, with no bound on $e$, the length of $t$, or the number of earlier nonzero digits. If $e\ge9$ and $t$ ends in 0 or 7, then the top nine digits of $u$, padded to width $e$, must contain 1 or 4.
 
+## Three simultaneous digit constraints
+
+Low multiplication gives $e\ge7,\ d_e=7,\ d_{e+1}\in\{1,4\}$. In particular $u>0$ ends in 17 or 47. [First-collision proof](./A136863-Sidon.md)
+
+Put $z=u/B,\ y=w/B=t+z,\ k=\lfloor2142y\rfloor$. Since $1071^2<B$, the block decomposition is exact:
 $$
-k\bmod10\in\{1,2,5,8\}.
+ x^2=1071^2+B(2142w\bmod B)+B^2(w^2+k).
 $$
+Thus $z,\{2142y\},y^2+k/B^2$ all have admissible terminating expansions, padded with zeros. The last is $w^2+k$ scaled by $10^{-2e}$. As $w$ ends in 7, its square ends in 9, forcing $k\bmod10\in\{1,2,5,8\}$.
 
-## 无需限定 $t$ 的上界交界条件
+## A junction test uniform in $t$
 
-从低到高读 $u$ 的 $e$ 个十进制数字，计算乘以 2142 的结果。进位从 0 开始，读入 $d\in D$ 时只保留 $(2142d+c)\bmod10\in D$ 的转换，新进位为 $\lfloor(2142d+c)/10\rfloor$。全部可达进位共 136 个。读完 $e$ 位的进位 $c$ 恰为 $\lfloor2142u/B\rfloor$，所以还须满足 $(2142t+c)\bmod10\in\{1,2,5,8\}$。
+Read the $e$ digits of $u$ upwards, multiplying by 2142. From carry $c$, input $d\in D$ is allowed if $(2142d+c)\bmod10\in D$, with next carry $\lfloor(2142d+c)/10\rfloor$. Starting at zero there are 136 reachable carries. The final one is $c=\lfloor2142u/B\rfloor$, and $(2142t+c)\bmod10\in\{1,2,5,8\}$.
 
-从满足这个终止条件的进位倒推，只许逆推输入 0 或 7。若 $t$ 个位是 0，逆推 0 至 9 步可用进位数为 $58,38,27,18,21,17,15,8,3,0$。若个位是 7，则为 $47,26,19,18,15,10,8,3,0,0$。故上述九个最高位不可能全属于 $\{0,7\}$。有限图的起点集合包含所有合法低位可能送来的进位，无需对未知低位补充假设。
+Work backwards from the allowed final carries using only inputs 0 and 7. If $t$ ends in zero, the numbers of possible carries after 0 through 9 reverse steps are $58,38,27,18,21,17,15,8,3,0$. For $t$ ending in 7 they are $47,26,19,18,15,10,8,3,0,0$. Hence the top nine digits cannot all lie in $\{0,7\}$. The initial reachable set covers every possible carry from the unspecified lower digits.
 
-## 排除 $t=10^h$ 的所有大指数
+## Excluding $t=10^h$ for large $h$
 
-设 $h\ge10$，令 $J=(y^2+k/B^2)/10^h-10^h$。其小数点后各位只含 $D$，因为对一个合法有限小数移动小数点、再减整数，均不影响对应小数位。由 $t=10^h$，
-
+For $h\ge10$, set $J=(y^2+k/B^2)/10^h-10^h$. Shifting the decimal point and subtracting an integer leave the corresponding fractional digits admissible. Here
 $$
-J=2z+\eta,\qquad 0\le\eta=\frac{z^2+k/B^2}{10^h}<10^{-h}+\frac{2143}{B^2}.
+ J=2z+\eta,\qquad 0\le\eta=(z^2+k/B^2)/10^h<10^{-h}+2143/B^2.
 $$
-
-取 $L=\min(e,9)$，则 $10^L\eta<4/9$。对 $1\le j\le L$，设 $P_j$ 为 $z$ 的前 $j$ 位。因为 $0\le 10^jz-P_j\le7/9$，
-
+For $L=\min(e,9)$, $10^L\eta<4/9$. Let $P_j$ be the first $j$ digits of $z$ interpreted as an integer. Since $0\le10^jz-P_j\le7/9$, for $1\le j\le L$,
 $$
-\lfloor10^jJ\rfloor=2P_j+\kappa_j,\qquad \kappa_j\in\{0,1\}.
+ \lfloor10^jJ\rfloor=2P_j+\kappa_j,\qquad \kappa_j\in\{0,1\}.
 $$
+A last digit 1 or 4 of $P_j$ would produce 2, 3, 8 or 9. Thus the top $L$ digits of $u$ all belong to $\{0,7\}$. For $e\ge9$ the reverse-carry test excludes this since $t$ ends in zero. For $e=7,8$ it contradicts the tens digit of $u$.
 
-如果 $P_j$ 的个位是 1 或 4，右式个位只有 2、3、8、9，矛盾。故 $u$ 的最高 $L$ 位全在 $\{0,7\}$。若 $e\ge9$，这与上节的九位条件冲突，因为 $t$ 的个位是 0；若 $e=7,8$，这覆盖了全部 $u$，与其十位是 1 或 4 冲突。
+## Certificates at fixed $t$ and unbounded length
 
-## 其余有限个 $t$ 的任意长度证书
+Read a prefix $P$ of $z$ from the top, of depth $d$, and set $S=10^d,\ Q=tS+P$. For a candidate with $e\ge d$, $Q\le Sy\le Q+7/9$. Test the following intervals for admissible integers.
 
-对固定 $t$，按从高到低的顺序取 $z$ 的前缀 $P$，深度为 $d$，记 $S=10^d,\ Q=tS+P$。一个有此开头且 $e\ge d$ 的候选必须满足 $Q\le Sy\le Q+7/9$。计算一个只含许可数字的整数能否出现在以下两个区间。
+1. The truncation $\lfloor S(y^2+k/B^2)\rfloor$ lies between $\lfloor Q^2/S\rfloor$ and $\lfloor((9Q+7)^2+81\cdot2142(t+1))/(81S)\rfloor$, since $B\ge S,\ k<2142(t+1)$.
+2. Set $V=2142Q$. For each $k$ from $\lfloor V/S\rfloor$ to $\lfloor(V+1666)/S\rfloor$ with residue in $\{1,2,5,8\}$, test $[V-kS,V+1666-kS]\cap[0,S-1]$ for $\lfloor S\{2142y\}\rfloor$. Here $2142\cdot7/9=1666$.
 
-1. 平方截断 $\lfloor S(y^2+k/B^2)\rfloor$ 的区间端点为 $\lfloor Q^2/S\rfloor$ 和 $\lfloor((9Q+7)^2+81\cdot2142(t+1))/(81S)\rfloor$。上端使用 $B\ge S,\ k<2142(t+1)$。
-2. 设 $V=2142Q$。对每一个从 $\lfloor V/S\rfloor$ 到 $\lfloor(V+1666)/S\rfloor$ 且个位合格的 $k$，用区间 $[V-kS,V+1666-kS]\cap[0,S-1]$ 检查 $\lfloor S\{2142y\}\rfloor$。其中 $2142\cdot7/9=1666$。
+Retain prefixes passing both tests. At every retained node with $d\ge7$, also test the complete endpoint $e=d$ directly. Each interval test finds the least admissible integer above or equal to the left endpoint and compares it to the right endpoint.
 
-两项均通过才保留前缀，且在每个 $d\ge7$ 的保留节点上另行直接检验 $e=d$ 的完整整数。检验区间只需求不小于左端的最小许可整数，再与右端比较。
+For $t=1$ the all-zero prefix needs a separate argument. If the top four digits of $z$ vanish, the second highest nonzero digit of $x$ is the leading digit of $u$. Since $x$ begins with 1 this must be 7. [Leading-digit proof](./A136863-leading.md) Now $2142z<1$; multiplying a significand beginning with 7 by 2142 yields a value in $[14994,16660)$, whose integer part cannot be admissible. This contradicts admissibility of $\{2142y\}=2142z$, so prune the all-zero prefix at depth four.
 
-$t=1$ 有一个零端点须单独处理。若 $z$ 的最高四位都是零，则 $x$ 的第二高非零数字是 $u$ 的最高数字。因 $x$ 以 1 开头，这个数字必为 7。[最高位证明](./A136863-leading.md) 于是 $2142z<1$，而任何首位为 7 的十进制数，乘以 2142 后，按其最高位的原尺度取整，落在 $[14994,16660)$。这段整数中没有只含 $D$ 的数，直接与 $\{2142y\}=2142z$ 的合法性矛盾。因此可在深度 4 去掉全零前缀。
+For $t=0,1,4,7$ the trees become empty at depths $10,4,8,2$; all admissible two-digit values of $t$ terminate by depth 9. For $t=10^h,\ h=2,\ldots,9$, the respective exhaustion depths are $14,13,12,9,9,9,9,9$. No complete node gives a solution. For $t=4\cdot10^h,\ h\ge1$, $x$ begins with 40 and its square with 16. For $t=7\cdot10^h$, $x$ begins with 7, already excluded. This exhausts $t$ with at most one nonzero digit.
 
-对 $t=0,1,4,7$，前缀树分别在深度 $10,4,8,2$ 完全清空。所有两位合法整数 $t$ 对应的树最迟在深度 9 清空。对 $t=10^h,\ 2\le h\le9$，依次在深度 $14,13,12,9,9,9,9,9$ 清空。其间所有完整节点都无解。最后，$t=4\cdot10^h$ 且 $h\ge1$ 会使 $x$ 以 40 开头，平方的首两位为 16；$t=7\cdot10^h$ 会使 $x$ 以 7 开头，也被已有最高位引理排除。这穷尽了 $t$ 的所有单非零位可能。
+## Two nonzero digits of $t$
 
-## 排除 $t$ 恰有两个非零数字
+A leading 7 is impossible. A leading 4 requires a following 1, since prefixes 40, 44 and 47 give square prefixes 16, 19 or 20, and 22, respectively. Thus $t=41\cdot10^h$. The tree covers $h=0$; $h\ge1$ makes $x$ start with 410, whose square starts with 16.
 
-最高位为 7 已被排除。最高位为 4 时，紧随的一位必须是 1：前两位为 40、44、47 的输入平方分别以 16、19 或 20、22 开头（47 的最高可能平方整数部分为 22），均不合法。若 $t$ 恰有两个非零位，只剩 $t=41\cdot10^h$。$h=0$ 的树已验证，$h\ge1$ 使 $x$ 以 410 开头，平方以 16 开头。
-
-若最高位为 1，已有最高位引理说明第二个非零位为 7，间隔 $j\ge2$。所以可写
-
+For leading 1, the second nonzero digit is 7 at distance $j\ge2$. Write $t=(T+7)H,\ T=10^j,\ H=10^h,\ h\ge0$. For $h\ge j+1$,
 $$
-t=(T+7)H,\qquad T=10^j,\quad H=10^h,\quad h\ge0 .
+ 0\le (y^2+k/B^2)/H^2-(T+7)^2
+ =2(T+7)z/H+z^2/H^2+k/(B^2H^2)<1,
 $$
+using $H\ge10T,\ T\ge100,\ B\ge10^7$. The resulting admissible truncation $(T+7)^2$ ends in 49. Hence $0\le h\le j$. For $2\le j<16$ these are 133 fixed pairs $(j,h)$. Their trees retain 4,262 nonroot prefixes altogether; the deepest tree is empty by depth 16, with all possible finite endpoints tested directly.
 
-若 $h\ge j+1$，则
-
+For $j\ge16$, put $\delta=j-h$. Subtracting the integer $TH+14H$ from $(y^2+k/B^2)/(TH)$ gives
 $$
-0\le (y^2+k/B^2)/H^2-(T+7)^2
-=2(T+7)z/H+z^2/H^2+k/(B^2H^2)<1
+ J=2z+49\cdot10^{-\delta}+\varepsilon,\quad
+ \varepsilon=\frac{14z}{T}+\frac{z^2}{TH}+\frac{k}{THB^2}
+ <\frac{15}{10^{16}}+\frac{2143}{B^2},
 $$
+using $k<2142((T+7)H+1)$. Again the fractional digits of $J$ must be admissible. If $\delta\ge12$, then $10^L(49\cdot10^{-\delta}+\varepsilon)<4/9$ for $L=\min(9,e)$. The argument for $2z$ excludes 1 and 4 from the top $L$ digits of $u$, contradicting its tens digit for $e=7,8$, or the reverse-carry table for $e\ge9$ since $t$ ends in 0 or 7.
 
-（用 $H\ge10T$、$T\ge100$、$B\ge10^7$）。因此对合法小数移动小数点后取整，得到的 $(T+7)^2$ 却以 49 结尾，矛盾。只须处理 $0\le h\le j$。对 $2\le j<16$ 是 133 组固定的 $(j,h)$，均可用前一节的一般前缀树。合计保留 4,262 个非根前缀，最深的树在深度 16 清空，其中每个可能的有限端点 $e$ 都经过直接平方检验。
-
-对 $j\ge16$，置 $\delta=j-h$。从 $(y^2+k/B^2)/(TH)$ 减去整数 $TH+14H$ 后得到
-
+For $0\le\delta\le11$, $h=j-\delta\ge5$, so $t$ ends in zero and $\lfloor2142z\rfloor\bmod10\in\{1,2,5,8\}$. Check $\{2142z\}$ via $[2142P,2142P+1666]$, and check $J$ via the interval
 $$
-J=2z+49\cdot10^{-\delta}+\varepsilon,\qquad
-\varepsilon=\frac{14z}{T}+\frac{z^2}{TH}+\frac{k}{THB^2}
-<\frac{15}{10^{16}}+\frac{2143}{B^2}.
+ \left[\left\lfloor2P+49S/10^\delta\right\rfloor,\
+ \left\lfloor2P+49S/10^\delta+14/9+
+ S(15/10^{16}+2143/10^{2m})\right\rfloor\right].
 $$
-
-这里使用 $k<2142((T+7)H+1)$。与上文一样，$J$ 的小数位必须全部合法。若 $\delta\ge12$，令 $L=\min(9,e)$，则 $10^L(49\cdot10^{-\delta}+\varepsilon)<4/9$。上面对 $2z$ 的逐位论证再次排除 $u$ 最高 $L$ 位中的 1、4。在 $e=7,8$ 时这与十位直接矛盾；$e\ge9$ 时，$t$ 个位是 0 或 7，九位逆推表也排除了这种可能。
-
-余下的 $0\le\delta\le11$ 中有 $h=j-\delta\ge5$，所以 $t$ 的个位为 0，必须有 $\lfloor2142z\rfloor\bmod10\in\{1,2,5,8\}$。对每个固定的 $\delta$，同时检查 $\{2142z\}$ 和 $J$ 的合法小数位。前者继续使用前缀 $P$ 和区间 $[2142P,2142P+1666]$。后者使用
-
-$$
-\left[\left\lfloor2P+49S/10^\delta\right\rfloor,\
-\left\lfloor2P+49S/10^\delta+14/9+
-S(15/10^{16}+2143/10^{2m})\right\rfloor\right].
-$$
-
-这里 $S=10^d$ 是前缀的尺度，$m=7$ 处理 $e=7$ 的情况，$m=8$ 同时处理所有 $e\ge8$。区间中的某个整数对 $S$ 取余后必须只含 $D$，其整数部分无需限制。$e=7$ 时第七位以后的 $z$ 仅能补零。$e\ge8$ 时可一直允许四种后继数字，所有有限小数也包含在这棵树里。
+Here $S=10^d$; take $m=7$ for $e=7$, and $m=8$ for all $e\ge8$. Some integer in the interval must have admissible residue modulo $S$; the integer part is unrestricted. For $e=7$ only zeros can follow the seventh digit of $z$. For $e\ge8$ all four successors can always be allowed, including every finite decimal in the tree.
 
 | $\delta$ | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| $e=7$ 时清空深度 | 8 | 9 | 10 | 7 | 8 | 6 | 8 | 9 | 9 | 8 | 8 | 8 |
-| $e\ge8$ 时清空深度 | 9 | 10 | 11 | 7 | 8 | 6 | 9 | 10 | 11 | 10 | 10 | 9 |
+| Exhaustion depth, $e=7$ | 8 | 9 | 10 | 7 | 8 | 6 | 8 | 9 | 9 | 8 | 8 | 8 |
+| Exhaustion depth, $e\ge8$ | 9 | 10 | 11 | 7 | 8 | 6 | 9 | 10 | 11 | 10 | 10 | 9 |
 
-这一证书一次覆盖所有 $j\ge16$，至此两非零位的情况全部排除。在本目录运行 `python a136863_junction.py --certificate` 可以复核完整前缀树和进位逆推表。含三个或更多非零位的一般 $t$ 仍待处理。[独立整数脚本](./a136863_junction.py)　[OEIS 原题](https://oeis.org/A136863)
+The certificate covers all $j\ge16$, finishing the two-digit case. Run **python a136863_junction.py --certificate** in this directory to reproduce the trees and reverse-carry table. General $t$ with three or more nonzero digits remain unresolved. [Integer verifier](./a136863_junction.py) · [OEIS problem](https://oeis.org/A136863)

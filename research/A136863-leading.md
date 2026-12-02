@@ -1,48 +1,45 @@
-# A136863 的最高数位
+# Leading digits in A136863
 
-设 $D=\{0,1,4,7\}$。将正整数 $x$ 的末尾零剥去后，$x$ 和 $x^2$ 的数位仍然都在 $D$ 中。下文均对这样归一化的 $x$ 讨论。我们得到两项限制。
+Let $D=\{0,1,4,7\}$. Removing trailing zeros from a positive integer preserves admissibility of the integer and its square. For such normalized solutions we prove two restrictions.
 
-- 若首位为 $4$，则 $x$ 至少有 **26 个非零数位**。这个结论来自下述按前缀进行的有限整数计算，对 $x$ 的总长度没有限制。
-- 若首位为 $1$ 且 $x$ 恰有一个数字 $7$，则 **$x=1071$**。这个结论有初等证明，对非零位数和总长度均没有限制。
+- A solution beginning with 4 has at least **26 nonzero digits**, by an exact prefix computation independent of the total length.
+- A solution beginning with 1 and containing exactly one digit 7 is **1071**, by an elementary argument independent of both total length and nonzero-digit count.
 
-猜想由 Robert Israel 在 OEIS 提出。这里的两项结论覆盖其中的两个子情形，一般猜想仍然开放。[OEIS A136863](https://oeis.org/A136863)
+The unrestricted conjecture of Robert Israel remains open. [OEIS A136863](https://oeis.org/A136863)
 
-## 一个 $7$ 的情形
+## A single seven
 
-归一化后的个位一定是 $1$，因为 $4^2$、$7^2$ 的个位均不在 $D$。当 $x>1$ 时，设 $a$ 是个位以上第一个非零数字的指数，这个数字记为 $d$。平方在第 $a$ 位的数字等于 $2d\bmod 10$，所以 $d=7$。
+The units digit must be 1, since $4^2,7^2$ have forbidden units. For $x>1$ let $a$ be the first positive nonzero position, with digit $d$. The square digit there is $2d\bmod10$, forcing $d=7$.
 
-现在设首位为 $1$，最高指数为 $h$。设第二高的非零位在 $h-p$，其数字为 $d$，令
+Suppose the leading digit is 1 at exponent $h$, and the next nonzero digit $d$ occurs at $h-p$. Write
 $$
-x/10^h=1+t10^{-p},\qquad d\le t\le d+7/9.
+ x/10^h=1+t10^{-p},\qquad d\le t\le d+7/9.
 $$
-若 $p=1$，则 $x$ 的前两位分别只能为 $11,14,17$。相应的 $(x/10^h)^2$ 分别落在 $[1.21,1.39)$、$[1.96,2.19)$、$[2.89,3.17)$。第一个区间的小数首位为 $2$ 或 $3$，第二个区间以 $1.9$ 或 $2$ 开头，第三个区间的整数部分为 $2$ 或 $3$，均排除。
+If $p=1$, prefixes 11, 14, 17 put the square of this significand in $[1.21,1.39),[1.96,2.19),[2.89,3.17)$, respectively. The first has tenths 2 or 3, the second starts with 1.9 or 2, and the third has integer part 2 or 3.
 
-故 $p\ge2$。计算
+Thus $p\ge2$, and
 $$
-10^p\big((x/10^h)^2-1\big)=2t+t^2\,10^{-p}.
+ 10^p((x/10^h)^2-1)=2t+t^2\,10^{-p}.
 $$
-若 $d=1$，右式在 $[2,4)$。若 $d=4$，右式在 $[8,10)$。两种情况下，右式的整数部分都是平方中的禁用数位。故第二高的非零数字必为 $7$，与首位之间至少有一个零。
+For $d=1$ this lies in $[2,4)$; for $d=4$ it lies in $[8,10)$. Either gives a forbidden square digit. Thus the second highest nonzero digit is 7, separated from the leading 1 by at least one zero.
 
-如果全数只有一个 $7$，从两端数的第二个非零数字就是同一位，因而
-$$x=10^h+7\cdot10^a+1,\qquad h\ge a+2,\quad a\ge1.$$
-展开得
-$$x^2=10^{2h}+14\cdot10^{h+a}+2\cdot10^h+49\cdot10^{2a}+14\cdot10^a+1.$$
-当 $a\ge2$ 时，若 $h<2a$，第 $h$ 位为 $2$。若 $h>2a$，第 $2a$ 位为 $9$。若 $h=2a$，则 $2+49=51$ 给第 $2a+1$ 位送入 $5$，该位没有其他项。故 $a=1$。此时第 $2$ 位的列和为 $49+1=50$，给第 $3$ 位送入 $5$。若 $h>3$，这个 $5$ 就是平方的禁用数位，故 $h=3$。直接验得 $1071^2=1147041$。
+If there is just one 7, the two ends have identified the same position. Hence $x=10^h+7\cdot10^a+1,\ h\ge a+2,\ a\ge1$, and
+$$
+ x^2=10^{2h}+14\cdot10^{h+a}+2\cdot10^h+49\cdot10^{2a}+14\cdot10^a+1.
+$$
+For $a\ge2$, if $h<2a$ digit $h$ is 2, and if $h>2a$ digit $2a$ is 9. Equality gives $2+49=51$, sending 5 to the otherwise empty column $2a+1$. Thus $a=1$. Column 2 has total $49+1=50$, sending 5 to column 3. If $h>3$ the 5 survives, forcing $h=3$. Indeed $1071^2=1147041$.
 
-## 首位为 $4$ 的前缀树
+## The prefix tree for a leading four
 
-给定非零位预算 $K$，从单个数字 $4$ 开始逐位向右追加 $0,1,4,7$。设 $n$ 为当前前缀。任何有此前缀、再续写 $r$ 位的合法输入 $x$ 都满足
-$$n\le x/10^r\le n+7/9.$$
-若 $x^2$ 的数位合法，则删除平方的末尾 $2r$ 位后，所得整数 $\lfloor x^2/10^{2r}\rfloor$ 的数位仍合法。这个整数不小于 $n^2$，不大于 $(n+7/9)^2$。以 $C(v)$ 表示不小于 $v$、数位均合法的最小整数，因此保留前缀的一项必要条件为
-$$81C(n^2)\le(9n+7)^2.$$
+Given a budget $K$ of nonzero digits, start with 4 and append $0,1,4,7$. If $n$ is a prefix and $x$ extends it by $r$ digits, then $n\le x/10^r\le n+7/9$. For an admissible square its prefix $\lfloor x^2/10^{2r}\rfloor$ is admissible and lies in $[n^2,(n+7/9)^2]$. Writing $C(v)$ for the least admissible integer at least $v$, it is necessary that
+$$
+ 81C(n^2)\le (9n+7)^2.
+$$
+Compute $C(v)$ by finding the first forbidden digit from the left, raising it to the next allowed digit and zeroing the suffix. For 8 or 9, move left until an allowed digit can be raised. If this goes past the first digit, take the next power of ten. Return $v$ when already admissible. Comparison at the first differing digit proves minimality.
 
-把 $n^2$ 转成十进制，从高位起找首个禁用数位。将该位增至下一个允许数字，后续全写零，即得 $C(n^2)$。如果该位是 $8$ 或 $9$，则向左寻找首个可以增加的允许数字，将它增加一级，后续全写零。若一直越过首位，则取下一整数幂 $10^j$。原数字全合法时取 $C(n^2)=n^2$。按首个改变的数位比较大小，即可验证此算法的最小性。
+At each node test $C(n^2)=n^2$ first. Equality gives a solution. If the test fails and the budget is exhausted, only trailing zeros are possible, which preserve any forbidden square digit. At other nodes prune on failure of the interval inequality or generate all four children. Exhaustion without a solution therefore excludes all lengths with that budget.
 
-每个节点先检查 $C(n^2)=n^2$。若成立，前缀本身就是解。若不成立且 $n$ 已用尽 $K$ 个非零位，此后只能追加零，其平方的禁用位必然保留，可以终止该分支。其他节点在上述必要条件失败时终止，通过时生成四个子节点。根节点覆盖所有首位为 $4$ 的数，剪枝只删除已经排除的分支。故只要树穷尽且没有报告解，就得到了对所有长度的排除。
-
-下表中，“展开”指通过全部判定并生成四个子节点。“最深展开长度”按前缀的十进制位数计算。
-
-| 非零位预算 $K$ | 检查前缀 | 展开前缀 | 最深展开长度 | 命中解 |
+| Budget $K$ | Prefixes tested | Nodes expanded | Greatest expanded length | Solutions |
 |---:|---:|---:|---:|---:|
 | 7 | 193 | 48 | 14 | 0 |
 | 12 | 5,833 | 1,458 | 29 | 0 |
@@ -50,10 +47,10 @@ $$81C(n^2)\le(9n+7)^2.$$
 | 18 | 369,817 | 92,454 | 45 | 0 |
 | 25 | 46,863,069 | 11,715,767 | 67 | 0 |
 
-检验数恒为展开数的四倍加一。预算 25 在长度 65、66、67、68 的展开数依次为 19、8、1、0。完整的逐层计数可由同目录的独立 Python 脚本输出。脚本只使用标准库和整数运算。
+Each expanded node has four children, so the number tested is four times the number expanded plus one. At budget 25 the expansion counts at lengths 65 through 68 are 19, 8, 1, 0. The standard-library integer script prints the full depth counts:
 
 ~~~sh
 python a136863_leading.py 25
 ~~~
 
-另以枚举所有六位数位串（允许前导零）形成的有序表，逐个核对了 $0$ 至 $10^6$ 内的 $C(v)$，结果相符。
+Independently, the values of $C(v)$ for $0\le v\le10^6$ were checked against an ordered enumeration of all six-digit strings, with leading zeros allowed and the next power of ten as the final endpoint.

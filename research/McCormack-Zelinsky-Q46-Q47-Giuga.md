@@ -1,75 +1,75 @@
-# 两个推翻伪完全数唯一性断言的整数
+# Counterexamples to uniqueness claims about pseudoperfect numbers
 
-McCormack 和 Zelinsky 的第 46 猜想称，同时是原始伪完全数与强伪完全数的正整数只有 6；第 47 猜想把前一条件放宽为弱原始伪完全。**两者的最小反例都是 \(47058\)。** 同一论文还猜测不存在同时强伪完全的 Giuga 数，**最小反例为 \(66198\)**。后者针对原文第 47 猜想之后的未编号断言，与关于伯努利数的 Agoh–Giuga 猜想不同。[第 46、47 猜想及随后段落](https://arxiv.org/html/2312.11661v4#Thmtheorem46)
+McCormack and Zelinsky's Conjecture 46 says that 6 is the only positive integer that is both primary pseudoperfect and strongly pseudoperfect. Conjecture 47 weakens the first condition to weak primary pseudoperfection. **The least counterexample to both conjectures is $47058$.** The same paper conjectures that no Giuga number is strongly pseudoperfect. **The least counterexample is $66198$.** This last assertion appears without a number immediately after Conjecture 47. The Agoh–Giuga conjecture on Bernoulli numbers is a different question. [Conjectures 46 and 47 and the following paragraph](https://arxiv.org/html/2312.11661v4#Thmtheorem46)
 
-## 两张可以手算的证书
+## Two short certificates
 
-下表中 \(P\) 是全部素因子的集合，\(A\) 是**保留**的互补约数对中较小的一侧。表内每个 \(d\in A\) 都整除 \(n\) 且小于 \(\sqrt n\)。因此 \(\{d,n/d:d\in A\}\) 正好有 16 个不同约数，且互补封闭。
+In the table, $P$ is the full set of prime factors and $A$ lists the smaller members of the **retained** complementary pairs. Every $d\in A$ divides $n$ and is less than $\sqrt n$. Thus $\{d,n/d:d\in A\}$ consists of exactly 16 distinct divisors and is closed under complementation.
 
-| \(n\) | \(P\) | \(\sum_{p\mid n} n/p\) | \(A\) | \(\sum_{d\in A}(d+n/d)\) |
+| $n$ | $P$ | $\sum_{p\mid n} n/p$ | $A$ | $\sum_{d\in A}(d+n/d)$ |
 |---:|---|---:|---|---:|
 | 47058 | 2, 3, 11, 23, 31 | 47057 | 1, 2, 3, 22, 23, 31, 33, 93 | 94116 |
 | 66198 | 2, 3, 11, 17, 59 | 66199 | 1, 2, 3, 11, 33, 51, 66, 187 | 132396 |
 
-两行都满足 \(n=\prod_{p\in P}p\)，最后一列都等于 \(2n\)，所以都强伪完全。第一行的第三列为 \(n-1\)，故 \(1/n+\sum_{p\mid n}1/p=1\)，既原始伪完全又弱原始伪完全。第二行为 \(n+1\)，故 \(\sum_{p\mid n}1/p-1/n=1\)，给出 Giuga 数。这里验证的是已知原始伪完全数、Giuga 数另有强伪完全性质，并未认定发表优先权。[Butske、Jaje、Mayernik 的原始伪完全数表](https://www.ams.org/journals/mcom/2000-69-229/S0025-5718-99-01088-1/) · [Borwein 等人的 Giuga 数表](https://www.cecm.sfu.ca/~pborwein/PAPERS/P114.pdf#page=9)
+In both rows $n=\prod_{p\in P}p$, and the last column equals $2n$. Hence both numbers are strongly pseudoperfect. The third column in the first row is $n-1$, giving $1/n+\sum_{p\mid n}1/p=1$ and thus both primary and weak primary pseudoperfection. In the second row it is $n+1$, giving $\sum_{p\mid n}1/p-1/n=1$ and hence a Giuga number. These certificates verify strong pseudoperfection for a known primary pseudoperfect number and a known Giuga number. Priority is unestablished. [Butske, Jaje and Mayernik's primary pseudoperfect numbers](https://www.ams.org/journals/mcom/2000-69-229/S0025-5718-99-01088-1/) · [Borwein and coauthors' Giuga numbers](https://www.cecm.sfu.ca/~pborwein/PAPERS/P114.pdf#page=9)
 
-最小性另行验证。对每个 \(n\le66198\)，从 0 开始对每个素因子 \(p\) 累加 \(n/p\)，得到 \(T(n)\)。从 2 到 47058，满足 \(n\mid T(n)+1\) 的仅有 \(2,6,42,1806,47058\)。从 2 到 66198，满足 \(n\mid T(n)-1\) 的合数只有 \(30,858,1722,66198\)。分别从零枚举可删去的互补约数对之和，前一组只有 6 与 47058 可以删至余和 \(2n\)，后一组只有 66198 可以。\(n=1\) 的全部约数和也达不到 2。完整可用标准库复核。[检测程序](./mccormack_zelinsky_examples.py)
+To verify minimality, initialize zero for each $n\le66198$ and add $n/p$ for each prime divisor $p$ to obtain $T(n)$. From 2 through 47058, the only integers satisfying $n\mid T(n)+1$ are $2,6,42,1806,47058$. From 2 through 66198, the only composite integers satisfying $n\mid T(n)-1$ are $30,858,1722,66198$. Starting at zero, enumerate the attainable sums of deleted complementary orbits. In the first list only 6 and 47058 allow a remaining sum of $2n$, and in the second list only 66198 does. Even the full divisor sum of $n=1$ is less than 2. The standard-library program reproduces these checks. [Verifier](./mccormack_zelinsky_examples.py)
 
-下文保留另外两份较大的独立反例，用删去的约数对来表述。设 \(\sigma(n)\) 为正约数和。给定一组互异的小约数 \(L\)，每个都满足 \(d<\sqrt n\)。从所有正约数中删去每一对 \(\{d,n/d\}\)，剩余约数自动在取互补的操作下封闭。只要
-\[
+Two larger independent counterexamples follow. Let $\sigma(n)$ denote the sum of all positive divisors. Take distinct divisors $L$, all satisfying $d<\sqrt n$. Deleting each pair $\{d,n/d\}$ leaves a complement-closed set. If
+$$
 \sum_{d\in L}(d+n/d)=\sigma(n)-2n,
-\]
-剩余约数的和就恰为 \(2n\)，依定义这证明 \(n\) 强伪完全。两例的删法都保留 1 与 \(n\)。
+$$
+then the remaining sum is $2n$, proving that $n$ is strongly pseudoperfect. Both deletions below retain 1 and $n$.
 
-## 第 46、47 猜想的共同反例
+## A common counterexample to Conjectures 46 and 47
 
-取
-\[
+Let
+$$
 n=52\,495\,396\,602=2\cdot3\cdot11\cdot17\cdot101\cdot149\cdot3109.
-\]
-各因子均为不同素数。按上述顺序，\(n/p\) 依次为
-\[
+$$
+Its displayed factors are distinct primes. In the same order, the quotients $n/p$ are
+$$
 26\,247\,698\,301,\ 17\,498\,465\,534,\ 4\,772\,308\,782,\
 3\,087\,964\,506,\ 519\,756\,402,\ 352\,318\,098,\ 16\,884\,978 .
-\]
-它们的和是 \(n-1\)。除以 \(n\) 就得到 \(1/n+\sum_{p\mid n}1/p=1\)，故 \(n\) 既原始伪完全，也弱原始伪完全。这一整数作为原始伪完全数早已见于 Butske、Jaje 与 Mayernik 的表。[原始伪完全数表](https://www.ams.org/journals/mcom/2000-69-229/S0025-5718-99-01088-1/)
+$$
+Their sum is $n-1$. Dividing by $n$ gives $1/n+\sum_{p\mid n}1/p=1$, so $n$ is both primary pseudoperfect and weak primary pseudoperfect. Butske, Jaje and Mayernik previously listed it as primary pseudoperfect. [Table of primary pseudoperfect numbers](https://www.ams.org/journals/mcom/2000-69-229/S0025-5718-99-01088-1/)
 
-强伪完全性只须删去以下十个小约数所指定的十对：
+For strong pseudoperfection, delete the ten pairs indexed by the following smaller members.
 
 ~~~text
 3, 101, 187, 1717, 6666, 15049, 30098, 105706, 113322, 165539
 ~~~
 
-逐个整除并加上互补数，删去总和为 \(18\,344\,342\,796\)。另一方面，由平方自由分解，
-\[
+Adding the ten divisors and their complements gives a deleted sum of $18\,344\,342\,796$. On the other hand, the squarefree factorization gives
+$$
 \sigma(n)=3\cdot4\cdot12\cdot18\cdot102\cdot150\cdot3110
           =123\,335\,136\,000.
-\]
-余下 \(128-20=108\) 个约数，总和
-\[
+$$
+The remaining $128-20=108$ divisors have sum
+$$
 123\,335\,136\,000-18\,344\,342\,796=104\,990\,793\,204=2n .
-\]
-这证明它同时具有两种性质且不等于 6。
+$$
+This proves the two properties for an integer different from 6.
 
-## 关于 Giuga 数的未编号断言
+## The unnumbered assertion about Giuga numbers
 
-取
-\[
+Let
+$$
 N=432\,749\,205\,173\,838=2\cdot3\cdot7\cdot59\cdot163\cdot1381\cdot775807.
-\]
-它是已知的 Giuga 数。逐项相加可核对 \(\sum_{p\mid N}N/p=N+1\)，等价于 \(\sum_{p\mid N}1/p-1/N=1\)。[Borwein 等人给出的分解](https://www.cecm.sfu.ca/~pborwein/PAPERS/P114.pdf#page=9)
+$$
+This is a known Giuga number. Direct addition gives $\sum_{p\mid N}N/p=N+1$, equivalently $\sum_{p\mid N}1/p-1/N=1$. [Factorization given by Borwein and coauthors](https://www.cecm.sfu.ca/~pborwein/PAPERS/P114.pdf#page=9)
 
-下列十四个小约数给出强伪完全见证：
+The following fourteen smaller divisors specify a strongly pseudoperfect representation by deletion.
 
 ~~~text
 6, 7, 59, 163, 326, 354, 826, 2282, 9617, 9667, 19234, 450206,
 775807, 13281077
 ~~~
 
-由素因子分解，\(\sigma(N)=1\,012\,811\,509\,923\,840\)。删去这十四对的和为 \(147\,313\,099\,576\,164\)。留下 \(128-28=100\) 个约数，总和
-\[
+The prime factorization gives $\sigma(N)=1\,012\,811\,509\,923\,840$. The fourteen deleted pairs sum to $147\,313\,099\,576\,164$. The remaining $128-28=100$ divisors have sum
+$$
 1\,012\,811\,509\,923\,840-147\,313\,099\,576\,164
 =865\,498\,410\,347\,676=2N .
-\]
+$$
 
-这两张表本身就是完整证书，检验不需要重做寻找子集的过程。同目录的程序用试除验证全部素因子，生成每个正约数，检查删去的项互异、余集互补封闭，并独立相加。[标准库核验程序](./mccormack_zelinsky_examples.py)
+Each table is a complete certificate. Checking it requires no subset search. The accompanying program verifies the prime factors by trial division, generates every positive divisor, checks distinctness of the deleted entries and closure of the complement, and independently sums the retained entries. [Standard-library verifier](./mccormack_zelinsky_examples.py)

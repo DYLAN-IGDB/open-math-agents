@@ -9,7 +9,7 @@ private theorem append_digit (y k : Nat) :
   unfold digit
   omega
 
-/-- 从最高位起依次读入一个 1、a−1 个 0、一个 7 和一个 0。 -/
+/-- Read from the leading end: a 1, then a-1 zeros, a 7, and a zero. -/
 theorem reversal_prefix {y h a : Nat} (ha : 2 ≤ a) (hh : 2*a ≤ h)
     (hlen : y < 10^(h+1)) (htop : digit y h = 1)
     (hzero : ∀ i, 0 < i → i < a → digit y (h-i) = 0)

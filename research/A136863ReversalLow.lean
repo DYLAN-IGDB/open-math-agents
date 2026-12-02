@@ -2,7 +2,7 @@ import A136863Gap
 
 namespace A136863
 
-/-- 将个位为 1 的数写作 1+w 时，2x−1 的低 i 位对下一列的进位。 -/
+/-- Carry from the low i places of 2x-1 into the next column, for x=1+w ending in 1. -/
 private def carry (x i : Nat) := (2 * (x % 10^i) - 1) / 10^i
 
 private theorem carry_lt_two (x i : Nat) : carry x i < 2 := by
@@ -26,7 +26,7 @@ private theorem next_carry_one {x i : Nat} (hd : digit x i = 7) :
   rw [Nat.pow_succ, Nat.mod_mul, hd]
   apply Nat.div_eq_of_lt_le <;> omega
 
-/-- 正下标 i≤2a 的精确列公式，含 10^(2a) w 带来的贡献。 -/
+/-- Exact column formula for 0 < i <= 2a, including the contribution from 10^(2a) w. -/
 private theorem column {x a i w : Nat} (hu : x%10=1) (hi : 0<i) (hle : i≤2*a)
     (h : x^2 + 1 = 10^(2*a)*w + 2*x) :
     digit (x^2) i = (10^(2*a-i)*w + 2*digit x i + carry x i)%10 := by
@@ -56,7 +56,7 @@ private theorem low_options {d c : Nat} (hd : Allowed d) (hc : c<2)
     (hs : Allowed ((2*d+c)%10)) : (d=0 ∨ d=7) ∧ (d=7 → c=0) := by
   unfold Allowed at *; omega
 
-/-- 反转排除证明所需的低端信息。首个非零正下标为 a，四种可能列在结论中。 -/
+/-- Low-digit constraints for the reversal proof, with the first positive nonzero position a and four possible cases. -/
 theorem reversal_low {x a : Nat} (ha : 2≤a) (hunits : x%10^a=1)
     (hna : digit x a ≠ 0) (had : Admissible x) (hsq : Admissible (x^2)) :
     digit x a = 7 ∧ digit x (a+1)=0 ∧

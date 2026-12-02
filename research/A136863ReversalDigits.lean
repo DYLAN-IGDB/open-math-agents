@@ -2,7 +2,7 @@ import A136863Gap
 
 namespace A136863
 
-/-- 两个有 h+1 位的正整数，彼此的十进制数位按相反次序排列。 -/
+/-- Two positive integers of h+1 digits whose decimal digits occur in reverse order. -/
 structure DecimalReversal (x y h : Nat) : Prop where
   xLower : 10^h ≤ x
   xUpper : x < 10^(h+1)
@@ -20,8 +20,8 @@ private theorem digit_add_power {m i k : Nat} (hi : i<k) :
   rw [hp, Nat.mul_add_div (Nat.pow_pos (by decide))]
   omega
 
-/-- 去掉最高位的一单位后，按指定的十次幂放大和截断，剩余的第 i 位
-等于反转前输入的第 2a-i 位。这里用的都是自然数整除和实际十进制位。 -/
+/-- Subtract the leading place value, scale by the given power of ten, and truncate.
+Digit i of the result is digit 2a-i of the original input, using natural-number division. -/
 theorem reversal_window_digit {x y h a i : Nat} (rev : DecimalReversal x y h)
     (ha : 2*a ≤ h) (hi : i < 2*a) :
     digit (10^a*(y-10^h)/10^(h-a)) i = digit x (2*a-i) := by
@@ -47,8 +47,8 @@ theorem reversal_window_digit {x y h a i : Nat} (rev : DecimalReversal x y h)
   rw [hj, hd, hp, digit_add_power hi] at hr
   exact hr
 
-/-- 反转低端信息决定高端截断整数的末两位；若再前一位是零，
-同一数值也就是其末三位。条件 2≤a 保证这三位都落在截取窗口内。 -/
+/-- The reversed low digits determine the final two digits of the truncated high block.
+If the preceding digit is zero, its final three have the same value. The bound 2 <= a keeps them in the window. -/
 theorem reversal_blocks {x y h a : Nat} (rev : DecimalReversal x y h)
     (ha : 2 ≤ a) (hlen : 2*a ≤ h) :
     let m := 10^a*(y-10^h)/10^(h-a)

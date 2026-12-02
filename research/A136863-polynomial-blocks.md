@@ -1,111 +1,124 @@
-# A136863 的任意大小系数块
+# Coefficient blocks of arbitrary size in A136863
 
-令 $D=\{0,1,4,7\}$。称整数为允许整数，如果它的每个十进制数位都属于 $D$。设 $P(z)=\sum_{i\in S} C_i z^i$ 是有限正系数多项式，各 $C_i$ 为允许整数，且其平方的各系数也都是允许整数。对任意足够大的 $k$，$P(10^k)$ 是原题的整数解。反之，只要 $P$ 和 $P^2$ 的全部系数都小于 $10^k$，则各系数在基数 $10^k$ 下不发生进位，$P(10^k)$ 是原题解就迫使所有这些系数均为允许整数。以下不限制系数的十进制位数，也不限制指数之间的距离。
+Call an integer admissible if its decimal digits lie in $D=\{0,1,4,7\}$. Let $P(z)=\sum_{i\in S} C_i z^i$ be a finite polynomial with positive admissible coefficients on its support, whose square also has admissible coefficients. Then $P(10^k)$ solves the integer problem for every sufficiently large $k$. Conversely, if all coefficients of $P,P^2$ are less than $10^k$, the base-$10^k$ blocks do not carry into each other, and an integer solution $P(10^k)$ requires each coefficient to be admissible. The blocks can have arbitrarily many digits and arbitrarily separated exponents.
 
-对正整数 $X$，记 $\nu(X)$ 为末尾零的个数，$\bar X=X/10^{\nu(X)}$，$u(X)$ 为 $\bar X$ 的个位。此处不要求 $\nu$ 满足素数赋值的乘法性。**对当前的系数块**有 $u(C_i)\in\{1,4,7\}$，其任意两个的乘积和任何 $2u(C_i)u(C_j)$ 均不被 10 整除。因此相应乘积的末尾零数正好是两个因子末尾零数之和。若两项有不同的末尾零数，它们的和在较低位置的首个非零数字仍由该项决定。
+For positive $X$ write $\nu(X)$ for its number of trailing zeros, $\bar X=X/10^{\nu(X)}$ and $u(X)=\bar X\bmod10$. In general $\nu$ need not be additive on products. For the blocks here, $u(C_i)\in\{1,4,7\}$, and neither $u(C_i)u(C_j)$ nor $2u(C_i)u(C_j)$ is divisible by 10. Thus their respective products have exactly $\nu(C_i)+\nu(C_j)$ trailing zeros. If two summands have different numbers of trailing zeros, the first nonzero digit of their sum comes from the one with fewer.
 
-## 四块全排除
+## No four-block polynomial
 
-**定理一。** 不存在满足上述条件、恰有四个非零系数块的 $P$。
+**Theorem 1.** There is no such $P$ with exactly four nonzero coefficients.
 
-提出最低次幂后写成 $P=A+Bz^i+Cz^j+Dz^h$，其中 $0<i<j<h$；此段中的 $D$ 作为多项式系数出现时表示第四个块。因端项 $A^2,D^2$ 的末个非零数位合法，$u(A)=u(D)=1$。再由 $2AB,2CD$ 可知 $u(B)=u(C)=7$。
+Factor out the lowest power and write $P=A+Bz^i+Cz^j+Dz^h$, $0<i<j<h$, where $D$ in this formula denotes the fourth block. From $A^2,D^2$ we obtain $u(A)=u(D)=1$; from $2AB,2CD$, $u(B)=u(C)=7$.
 
-$B^2$ 的最低非零数位为 9。因此第 $2i$ 次系数不能由 $B^2$ 独自贡献。除 $i+i$ 外，唯一可能的指数配对是 $0+2i$，故 $2i\in\{j,h\}$。同理从上端有 $2j-h\in\{0,i\}$。若 $2i=j$，则 $h=3i$ 或 $4i$；若 $2i=h$，则 $j=3i/2$。所以按正比例缩放指数，只留下
-$$\{0,1,2,3\},\qquad \{0,1,2,4\},\qquad \{0,2,3,4\}.$$
-后两类的 $i+j$ 次系数由 $2BC$ 独自贡献，它的末个非零数位为 8，均非法。
+The lowest nonzero digit of $B^2$ is 9. Thus $B^2$ cannot be the only contribution at $2i$, and the only alternative pairing is $0+2i$, so $2i\in\{j,h\}$. Reversing the exponent order gives $2j-h\in\{0,i\}$. If $2i=j$, then $h=3i$ or $4i$; if $2i=h$, then $j=3i/2$. Up to scaling, the only supports are
 
-等距情形在中部有三个系数
-$$B^2+2AC,\qquad 2AD+2BC,\qquad C^2+2BD.$$
-记 $(a,b,c,d)=(\nu(A),\nu(B),\nu(C),\nu(D))$。中间一项的两个加数末个非零数位分别为 2 和 8，故必须 $a+d=b+c$。第一个系数中两项末个非零数位为 9、4；若 $2b<a+c$，结果末个非零位为 9；若两者相等，当位为 $(9+4)\bmod10=3$。因此必须 $2b>a+c$。第三个系数同理给出 $2c>b+d$。两不等式相加得 $b+c>a+d$，矛盾。
-
-## 三块的两个端块必定相同（除去末零后）
-
-**定理二。** 若 $P$ 恰有三个非零系数，指数成等差，三个末尾零数也成等差，且两个端块去末零后是同一个整数 $A$。中块去末零所得 $B$ 随后须满足 $A,B,A^2,2AB,B^2+2A^2$ 全为允许整数。对固定的 $A$，这样的 $B$ 至多一个。已有的端块为 $1,1071$ 的排除见同目录 A136863-block-families.md。
-
-确实，写三个块为 $U,V,W$。端项平方和相邻交叉项给 $u(U)=u(W)=1,u(V)=7$。如果指数不等距，$V^2$ 是唯一的中间对角项，末个非零位为 9。故指数等距。$V^2+2UW$ 中两个末个非零位为 9、2，故 $2\nu(V)=\nu(U)+\nu(W)$。各系数去掉相应的十次幂后，可将条件写为
-$$A^2,\quad 2AB,\quad B^2+2AC,\quad 2BC,\quad C^2\text{ 全部允许}$$
-其中 $A=\bar U,B=\bar V,C=\bar W$。
-
-若 $A\ne C$，令 $j$ 为二者自低向上首个不同数位，数位差为 $\delta$。$j\ge1$，且 $|\delta|\in\{1,3,4,6,7\}$，缺位以零补足。两个允许整数若在第 $j$ 位以下相同，其第 $j$ 位之差模 10 不能是 2 或 8，因为 $D-D$ 模 10 缺少 2、5、8。由 $A+C\equiv2\bmod10$，$A^2-C^2$ 在第 $j$ 位的差为 $2\delta\bmod10$，故 $|\delta|$ 只可能为 3 或 7。另一方面，$2AB-2BC$ 在同一位的差为 $4\delta\bmod10$，恰为 2 或 8，矛盾。所以 $A=C$。
-
-若同一个 $A$ 对应两个不同的 $B,B'$，则二者个位都是 7，首个不同位同样存在。比较 $2AB,2AB'$ 时得到 $2\delta$；比较 $B^2+2A^2,B'^2+2A^2$ 时得到 $4\delta$。于是同一矛盾证明唯一性。更一般地，任何共同中块 $B$ 都至多对应一个个位为 1、且 $A^2$ 与 $2AB$ 都允许的 $A$。对称系数条件现在已由一个两位高端判据完全排除，其区间表见[三块完整证明](./A136863-three-block-obstruction.md)。
-
-## 不限块数的独占指数和与下凸包
-
-对 $P$ 的非零指数集 $S$ 建图。若 $i\ne j$ 且 $i+j$ 仅有 $\{i,j\}$ 这一种无序支撑分解，就连接 $i,j$。如果 $2i$ 仅有 $i+i$ 一种分解，称该顶点的平方项独占。
-
-**定理三。** 每条边的一端块末个非零位为 1，另一端为 7。平方项独占的顶点必须为 1。因此图必二分，且奇长路径不能连接两个平方项独占的顶点。这一条件对任意数目的块和任意支撑成立。
-
-证明只需列举 $\{1,4,7\}$ 中的数字。乘积 $2uv$ 的个位只在 $\{u,v\}=\{1,7\}$ 时属于允许集。若是独占对角项，则 $u^2$ 的个位只在 $u=1$ 时允许。若一处末位为 7 的顶点连到两个平方项独占的顶点，还可应用定理二的比较论证：这两个相邻块各自去末零后必须完全相同。
-
-进一步作点集 $\{(i,\nu(C_i)):i\in S\}$ 的下凸包。如果所有点共线，将整条线段视作下边。对任意一条非竖直下边，取其全部支撑点，其末个非零数字按对应指数排成多项式 $F(z)$。则 **$F^2$ 的每个系数模 10 都属于 $D$**。确实，若支撑直线方程为 $v=mi+b$，取线上点的一对指数和 $j$，其乘积恰有 $mj+2b$ 个末零。凡用到线外点的其他配对，末零数都严格更多。在这一位读出的系数正是 $[z^j]F^2$ 的模 10 剩余类。若此余数为零，零本身也合法。
-
-每条下边的两个端顶点因而都是数字 1；边上若没有内点，二者的交叉项给出非法的 2。若恰有一个内点，则它的数位为 7，并且必须是几何中点，否则其平方个位为 9 并且独占。若恰有两个内点，四个指数像定理一中那样，只能成等距或另外两种配置。其他两类给出非法的 8；等距四点的数位必为 $1,7,7,1$，而第三个系数 $7^2+2\cdot1\cdot7\equiv3\bmod10$，也不可能。因此每条下边恰含三个等距支撑点、其末位依次为 $1,7,1$，或者含至少五个支撑点。
-
-这些结论给出了与块数无关的必要条件，也完整排除了四块模板。对任意实际整数，应用块系数结论须先确认各不同幂次的平方系数在十进制中没有相互覆盖。一般候选未必满足这一条件。
-
-
-## 实际整数的下降：最小反例最多有一个独立的非恒定权
-
-这里回到普通十进制整数，不假设它原先属于参数模板。设 $x$ 已去末零，$S$ 为其非零数字的指数集，$s=|S|$，并写 $x=\sum_{i\in S}d_i10^i$。取整数 $L\ge2$，满足 $10^L>49s/9$。考虑实向量空间
 $$
-V_L(S)=\{f:S\to\mathbb R:\ f(i)+f(j)=f(u)+f(v)
-\quad\text{凡 }|(i+j)-(u+v)|\le L\}.
+ \{0,1,2,3\},\quad\{0,1,2,4\},\quad\{0,2,3,4\}.
 $$
-这里允许同一对中两个指数相等。常数权总属于此空间。
 
-**定理四。** 如果 $x$ 及 $x^2$ 都是允许整数，而且 $\dim V_L(S)\ge3$，那么从 $x$ 的非零数字中可以选出一个真子集，使组成的数及其平方也全都允许，且该数去尾后既不是 1 也不是 1071。因此，若一般猜想存在反例，其最小规范反例一定满足 $\dim V_L(S)\le2$。等价地，上述相近指数和的等式中至少有 $s-2$ 个线性无关的约束。
+For the last two, only $2BC$ contributes at $i+j$, ending in 8 after stripping zeros.
 
-**平方分簇。** 设 $U=S+S$，在指数 $t\in U$ 的原始平方系数为 $c_t=\sum_{i+j=t}d_i d_j$（有序对）。固定第一个下标便确定第二个，所以 $0<c_t\le49s$。把 $U$ 从小到大排列，当相邻差不超过 $L$ 时连在一起，所得极大连续组称为簇。一个簇 $C$ 的最小、最大指数记为 $r,t$。它贡献的整数 $Z_C=\sum_{u\in C}c_u10^u$ 被 $10^r$ 整除，且
+In the equally spaced case the three middle coefficients are $B^2+2AC,\ 2AD+2BC,\ C^2+2BD$. Let $(a,b,c,d)=(\nu(A),\nu(B),\nu(C),\nu(D))$. The summands of the middle one have final nonzero digits 2 and 8, forcing $a+d=b+c$. The first coefficient has summands ending in 9 and 4. If $2b<a+c$ the sum ends in 9 after stripping; equality gives digit $9+4\equiv3\pmod{10}$. Hence $2b>a+c$. The last coefficient likewise gives $2c>b+d$. Adding yields $b+c>a+d$, a contradiction.
+
+## Three blocks have identical ends after stripping zeros
+
+**Theorem 2.** For three nonzero coefficients, their exponents are in arithmetic progression, as are their numbers of trailing zeros. After stripping, the two end blocks are the same integer $A$. The stripped middle block $B$ must make $A,B,A^2,2AB,B^2+2A^2$ admissible. For fixed $A$ there is at most one such $B$. The cases $A=1,1071$ are treated in [the block-family analysis](./A136863-block-families.md).
+
+Write the coefficients as $U,V,W$. The end squares and neighboring products force $u(U)=u(W)=1,\ u(V)=7$. Unless the exponents are equally spaced, $V^2$ stands alone and ends in 9 after stripping. In $V^2+2UW$, the final nonzero digits 9 and 2 force $2\nu(V)=\nu(U)+\nu(W)$. With $A=\bar U,B=\bar V,C=\bar W$, division by the respective powers of ten leaves the admissible coefficients
+
 $$
-0<Z_C\le49s\sum_{u=0}^{t}10^u
-<\frac{49s}{9}\,10^{t+1}<10^{t+L+1}.
+ A^2,\quad 2AB,\quad B^2+2AC,\quad 2BC,\quad C^2 .
 $$
-下一个簇的首指数至少为 $t+L+1$。故各 $Z_C$ 完成十进制进位后仍分别占据不相交的位置，每个 $Z_C$ 以及任意若干整簇之和都只用 $D$。等价的逐列解释是，进入任何一列的进位至多为 $49s/9$，它经过 $L$ 个无原始贡献的列即已耗尽。
 
-**用凸边选取严格更小的解。** 取 $f,g\in V_L(S)$ 使 $1,f,g$ 线性无关，给每个 $i\in S$ 标记 $p_i=(f(i),g(i))$。这些点不共线，否则存在一个非平凡的仿射方程使 $1,f,g$ 相关；重复标签不影响这一点。取二维凸包的一条边，并取使这条边成为最大值集合的线性泛函 $\lambda$。设最大值为 $M$，令 $T=\{i:\lambda(p_i)=M\}$。边有两个不同的几何端点，故 $T$ 中至少出现两个不同标签，且至少一处标签在边外，所以 $T$ 是 $S$ 的真子集。
+If $A\ne C$, write $j\ge1$ for the first unequal digit from the low end and $\delta$ for its difference, padding by zeros. Then $|\delta|\in\{1,3,4,6,7\}$. The digit difference of two admissible integers agreeing in all lower digits cannot be 2 or 8 modulo 10, because $D-D$ omits 2, 5 and 8 modulo 10. As $A+C\equiv2\pmod{10}$, the difference at $j$ in $A^2-C^2$ is $2\delta\bmod10$, leaving $|\delta|=3$ or 7. But the difference at $j$ in $2AB-2BC$ is $4\delta\bmod10$, now 2 or 8. Thus $A=C$.
 
-如果一个簇有某个贡献来自 $i,j\in T$，该贡献的标量权为 $\lambda(p_i)+\lambda(p_j)=2M$。在同一事件指数内和簇中每对相邻事件之间，定义 $V_L(S)$ 的等式都保证这个权相同；沿簇传递后，簇内每个贡献的权都为 $2M$。任何单个标签的权至多为 $M$，于是每个这类贡献的两个下标均在 $T$ 中。反之，任一来自 $T\times T$ 的贡献按定义属于这样的簇。因此
+If distinct $B,B'$ worked for one $A$, both would end in 7. Comparing $2AB,2AB'$ at their first differing input position gives $2\delta$, and comparing $B^2+2A^2,B'^2+2A^2$ gives $4\delta$. The same contradiction proves uniqueness. More generally a common middle block $B$ corresponds to at most one $A$ ending in 1 with admissible $A^2,2AB$. A two-leading-digit argument now excludes the symmetric case entirely. [Complete three-block proof and interval table](./A136863-three-block-obstruction.md)
+
+## Unique sums and the lower convex hull for arbitrary support
+
+Make a graph on $S$. Join distinct $i,j$ when $i+j$ has just the one unordered representation $\{i,j\}$ in $S$. Mark $i$ as a unique-square vertex when $2i$ has only the representation $i+i$.
+
+**Theorem 3.** Each edge joins a block ending in 1 after stripping to one ending in 7. Each unique-square vertex ends in 1. Thus the graph is bipartite, and no odd-length path joins two unique-square vertices.
+
+Indeed $2uv\bmod10$, for $u,v\in\{1,4,7\}$, is admissible only when $\{u,v\}=\{1,7\}$. A unique square permits only $u=1$. If a vertex ending in 7 has two unique-square neighbors, the comparison in Theorem 2 shows that the two neighboring blocks coincide after stripping zeros.
+
+Now form the lower convex hull of $\{(i,\nu(C_i)):i\in S\}$, using the whole segment as a lower edge if the points are collinear. On any nonvertical lower edge, use the final nonzero digits at its support points as polynomial coefficients at the corresponding exponents, obtaining $F(z)$. **Each coefficient of $F^2$ modulo 10 belongs to $D$.** Indeed, if the supporting line is $v=mi+b$, a pair of edge points with exponent sum $j$ contributes with exactly $mj+2b$ trailing zeros. Every representation using an off-edge point has strictly more. The digit at that position is $[z^j]F^2\bmod10$, including the permissible residue zero.
+
+Both endpoints of each edge must therefore carry digit 1. With no interior point their cross product would give 2. With one interior point its digit is 7, and it must be the geometric midpoint to avoid an isolated square digit 9. With two interior points the three support patterns from Theorem 1 apply. The two unequal patterns give 8; the equally spaced pattern requires digits $1,7,7,1$, giving $7^2+2\cdot1\cdot7\equiv3\pmod{10}$. Thus each lower edge either has exactly three equally spaced support points labeled $1,7,1$, or has at least five support points.
+
+These conditions allow arbitrarily many blocks. To apply a coefficient-block result to an actual decimal input one must establish that its square coefficients occupy disjoint decimal positions; this need not hold for general inputs.
+
+## Descent for actual integers
+
+Let $x=\sum_{i\in S}d_i10^i$ be stripped of trailing zeros with $s=|S|$ nonzero digits. Choose $L\ge2$ with $10^L>49s/9$. Let
+
 $$
-y=\sum_{i\in T}d_i10^i
-\quad\Longrightarrow\quad
-y^2=\sum_{\substack{C\text{ 含有某个}\\ T\times T\text{ 贡献}}} Z_C.
+ V_L(S)=\{f:S\longrightarrow\mathbb R:
+ f(i)+f(j)=f(u)+f(v)\ \text{whenever }|(i+j)-(u+v)|\le L\}.
 $$
-所以 $y$ 与 $y^2$ 都允许，且 $0<y<x$。
 
-最后排除选出已知解的可能。因为 $T$ 至少有两个指数，$y$ 去尾后不是 1。若去尾后等于 1071，则 $T=\{e,e+1,e+3\}$。对任意相距至多 $L$ 的两个支撑点 $i,j$，加上同一个 $h\in S$，即得 $f(i)=f(j)$ 及 $g(i)=g(j)$。由于 $L\ge2$，这个三点支撑的三个标签全相同，与选出的凸边有两个不同的几何端点矛盾。这证明了下降，且去尾只能使 $y$ 更小。
+Repeated indices in a pair are allowed, and all constant functions belong to the space.
 
-**一个实际解生成参数族的条件。** 即使 $\dim V_L(S)=2$，只要有一个非恒定权，也能导出一个真参数模板。约束矩阵为整数矩阵，故可选非恒定有理权，统一清除分母、平移后不妨取非负整数权 $f$，最小权为 0。置
-$$C_u=\sum_{f(i)=u} d_i10^i,\qquad P(z)=\sum_{u}C_u z^u.$$
-每个 $C_u$ 只含原输入的一部分数位。平方的系数 $[z^w]P^2$ 恰为权和 $w$ 对应的若干整簇之和，因为同一簇的每个贡献有相同的 $f$ 权和。因此 $P,P^2$ 的系数全都允许，$P(1)=x$，而 $P$ 至少有两项。对所有充分大的 $m$，$P(10^m)$ 都给出整数解；由于最低权为 0，其末尾零数最终固定，而最高指数随 $m$ 无界增长。由此得到无穷多个不同的规范解。这个条件也指明了哪些情形仍未处理：尚未排除一个一般反例的约束空间恰好只有常数，亦未排除恰有一个非恒定方向的反例。
+**Theorem 4.** If $x,x^2$ are admissible and $\dim V_L(S)\ge3$, a proper subset of the nonzero digits gives a smaller admissible integer whose square is admissible and whose normalized value is neither 1 nor 1071. Consequently a least normalized counterexample must have $\dim V_L(S)\le2$, so at least $s-2$ near-sum constraints must be linearly independent.
 
-## 抽象参数模板的最小支撑
+**Separate the square.** For $U=S+S$, write $c_t=\sum_{i+j=t}d_i d_j$ over ordered pairs. The first index determines the second, giving $0<c_t\le49s$ for $t\in U$. Sort $U$ and join neighboring exponents whose difference is at most $L$. For a maximal group $C$ with smallest and largest exponents $r,t$, its contribution $Z_C=\sum_{u\in C}c_u10^u$ is divisible by $10^r$ and
 
-在开头所述正系数参数模板中，如果存在非平凡模板，取非零块数最少者。此时其支撑 $S$ 上每个保持指数和相等关系的实函数都是指数的仿射函数。具体说，若 $f(i)+f(j)=f(u)+f(v)$ 对所有 $i+j=u+v$ 都成立，则 $f(i)=\alpha i+\beta$。
+$$
+ 0<Z_C\le49s\sum_{u=0}^t10^u< (49s/9)10^{t+1}<10^{t+L+1}.
+$$
 
-否则点 $(i,f(i))$ 的凸包二维。取一条边的支撑子集 $T$，其内有至少两个不同指数，且 $T\ne S$。同一指数和的每种表示都有相同的向量和；若其中一对都在这条边上，全部表示的两个端点也都在边上。因此 $Q=\sum_{i\in T}C_i z^i$ 的每个非零平方系数都等于 $P^2$ 的对应完整系数，且 $Q$ 的输入系数也已合法。它给出块数更少且有至少两项的模板，矛盾。这使用的是指数本身无近似误差的等和关系，与上一节作用于实际十进制整数的带宽 $L$ 约束不同。
+The next group starts at or above $t+L+1$. The groups therefore occupy disjoint decimal positions even after carrying. Each $Z_C$, and any sum of whole groups, has digits in $D$. Equivalently, the incoming carry is at most $49s/9$, exhausted by $L$ columns with no raw contribution.
 
-从独占指数和构成的抽象图本身，还不能排出更多的偶数长度路径。对于任意二分图，只要每个连通分量的所有强制平方顶点能放在同一侧，就可以给该侧的所有块赋 1、另一侧赋 7。所有指定平方都为 1，所有指定独占交叉乘积都为 14，连精确的高位也满足。进一步排除一个支撑时，须利用非独占系数，或来自其他条件的具体系数信息。
+**Select a smaller solution.** Choose $f,g\in V_L(S)$ with $1,f,g$ linearly independent. Label $i\in S$ by $p_i=(f(i),g(i))$. The points cannot be collinear, since an affine line would give a dependence, even if some labels repeat. Choose a convex hull edge and a linear functional $\lambda$ maximized on it, with maximum $M$. Let $T=\{i:\lambda(p_i)=M\}$. The edge has two distinct endpoints and at least one label lies off it, so $T$ is proper and contains two distinct labels.
 
+A contribution from $i,j\in T$ has weight $2M$. The defining relations for $V_L(S)$ preserve this weight between representations of one exponent and across adjacent exponents in its group. Every contribution in that group has weight $2M$, and both individual weights must equal $M$. Thus the groups meeting $T\times T$ contain only pairs from $T\times T$. In particular,
 
-对于已标定前两位的块，仍有一个可以直接复算的图筛。在每个正块的前两位之后放置小数点，单个数字先在右边补零。记前两位组成的整数为 $p$，则缩放后的数位于 $[p,p+7/9]$。记 $H(N)$ 为不小于整数 $N$ 的最小允许整数。如果 $2XY$ 合法，而 $X,Y$ 的前两位分别是 $p,q$，则必须有
-$$81H(2pq)\le2(9p+7)(9q+7).$$
-因为按同样尺度缩放的乘积在 $[2pq,2(p+7/9)(q+7/9)]$ 中，取整后仍是允许整数。将该判据作用于独占图的各边，二位前缀的候选邻接表如下。表只表示通过这一项区间必要条件。
+$$
+ y=\sum_{i\in T}d_i10^i,\qquad
+ y^2=\sum_{C\ {\rm meeting}\ T\times T}Z_C .
+$$
 
-| $p$ | 可保留的 $q$ |
+This gives $0<y<x$ with $y,y^2$ admissible.
+
+Since $T$ contains at least two exponents, the normalized $y$ is not 1. If it were 1071, then $T=\{e,e+1,e+3\}$. Any two support indices $i,j$ at distance at most $L$ have the same label: compare $i+h$ and $j+h$ for any $h\in S$. Since $L\ge2$, all three labels would coincide, contrary to the two distinct endpoints. This proves descent, and stripping trailing zeros can only reduce $y$.
+
+**Generating a family from an integer.** Even if $\dim V_L(S)=2$, any nonconstant weight yields a parameterized polynomial. The constraint matrix has integer entries, so choose a nonconstant rational weight and clear denominators, then translate to obtain a nonnegative integer weight $f$ with minimum zero. Put
+
+$$
+ C_u=\sum_{f(i)=u}d_i10^i,\qquad P(z)=\sum_u C_u z^u .
+$$
+
+Each $C_u$ selects digits of the original input. In $P^2$, the coefficient at $w$ is exactly a sum of whole groups with weight sum $w$. Hence $P,P^2$ have admissible coefficients, $P(1)=x$, and $P$ has at least two terms. For sufficiently large $m$, $P(10^m)$ is an integer solution. Its trailing-zero count eventually stabilizes because weight zero is present, while its highest exponent tends to infinity. Thus there are infinitely many distinct normalized solutions under this condition. A putative counterexample with only constant weights or exactly one independent nonconstant direction has not been excluded.
+
+## Minimal supports for abstract polynomial patterns
+
+If a nontrivial positive-coefficient pattern exists, choose one with the fewest nonzero blocks. Every real $f$ on its support which preserves all exact sum relations must then be affine in the exponent. More precisely, if $f(i)+f(j)=f(u)+f(v)$ whenever $i+j=u+v$, then $f(i)=\alpha i+\beta$.
+
+Otherwise the points $(i,f(i))$ have a two-dimensional convex hull. The support subset $T$ on an exposed edge is proper and contains at least two distinct indices. All representations of an exponent sum have the same vector sum. If one has both points on the edge, every representation does. Thus every nonzero square coefficient of $\sum_{i\in T}C_i z^i$ equals the corresponding complete coefficient of $P^2$. This gives a nontrivial pattern with fewer blocks, a contradiction. Here the sum relations are exact, whereas the descent for actual integers uses a positive width $L$.
+
+The abstract graph alone cannot exclude further even-length paths. In any bipartite graph whose forced-square vertices lie on one side in each component, label that side by blocks 1 and the other by blocks 7. Every specified square equals 1 and every specified unique cross product equals 14, including their high digits. Further restrictions must use multiply represented sums or additional information on actual block values.
+
+There is a further graph test when leading digits are specified. Move the decimal point after the first two digits of every positive block, appending a zero on the right for a single-digit block. If the first two digits represent $p$, the scaled number is in $[p,p+7/9]$. Let $H(N)$ be the least admissible integer at least $N$. Admissibility of $2XY$, for blocks with prefixes $p,q$, requires
+
+$$
+ 81H(2pq)\le2(9p+7)(9q+7),
+$$
+
+because the scaled product lies in $[2pq,2(p+7/9)(q+7/9)]$ and its integer part is admissible. The following pairs pass this necessary test for a unique cross product.
+
+| $p$ | Possible $q$ |
 |---|---|
-| 10 | 47，70，71 |
-| 11 | 17，44，47，74，77 |
-| 14 | 14，17，40，41，47 |
-| 17 | 11，14，40，41 |
-| 40 | 14，17 |
-| 41 | 14，17 |
-| 44 | 11，44，47 |
-| 47 | 10，11，14，44，47，74，77 |
-| 70 | 10，70，71，74，77 |
-| 71 | 10，70，71，74，77 |
-| 74 | 11，47，70，71，74，77 |
-| 77 | 11，47，70，71，74 |
+| 10 | 47, 70, 71 |
+| 11 | 17, 44, 47, 74, 77 |
+| 14 | 14, 17, 40, 41, 47 |
+| 17 | 11, 14, 40, 41 |
+| 40 | 14, 17 |
+| 41 | 14, 17 |
+| 44 | 11, 44, 47 |
+| 47 | 10, 11, 14, 44, 47, 74, 77 |
+| 70 | 10, 70, 71, 74, 77 |
+| 71 | 10, 70, 71, 74, 77 |
+| 74 | 11, 47, 70, 71, 74, 77 |
+| 77 | 11, 47, 70, 71, 74 |
 
-独占平方顶点另满足 $81H(p^2)\le(9p+7)^2$，仅留下 10 与 41。这两项的候选邻接集合不相交，故它们不能作为两步路径的两个不同前缀端点。若两个端点的完整平方都合法，前文的末位差证明已经能推出更强的整块相同。
-
+A unique-square vertex also satisfies $81H(p^2)\le(9p+7)^2$, leaving only prefixes 10 and 41. Their neighbor sets are disjoint, so these different prefixes cannot be the endpoints of a two-edge path between such vertices. When both full end squares are admissible, the earlier low-digit comparison proves the stronger equality of the entire stripped blocks.

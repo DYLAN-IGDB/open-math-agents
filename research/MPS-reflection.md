@@ -1,44 +1,33 @@
-# 将两点击中覆盖拼接成三点击中覆盖的限制
+# Reflection constraints for interval covers by classes with at least three hits
 
-用完整同余类精确分划 `[1,n]`，所有模数互异且大于 1，每类至少含三点，这是 Myerson–Poon–Simpson 的存在问题。称一行是对称的，若 `x↦n+1−x` 将它映到它自己。一个区间解如果存在，最短者不使用模数 2 或 3，因为限制到相应的一个未被该行占据的余数轨道并缩放，就得到更短的解。下面有关最短解的条件也适用于任意所有模数至少为 4 的解。[原题](https://mathoverflow.net/a/499017) · [降模证明](./MPS-interval.md)
+Let distinct moduli greater than 1 give a disjoint partition of the integers $[1,n]$ by complete restricted residue classes, each hitting at least three points. Call a row symmetric if $x\mapsto n+1-x$ preserves it. A shortest example, if one exists, has no modulus 2 or 3 by restriction to a different residue and rescaling. The conclusions about a shortest example apply to any such cover with all moduli at least 4. [Original question](https://mathoverflow.net/a/499017) · [Reduction](./MPS-interval.md)
 
-**定理。** 最短解至少有五条非对称行。更一般，若非对称行有 s 条，其总点数至多 `s·∏_(t=1)^(s−1)(1+6t)`。因此当区间增长，只修补固定条数的反转对称行无法构造三点击中覆盖。
+**Theorem.** A shortest example needs at least five asymmetric rows. If there are $s$ asymmetric rows, their combined number of hits is at most $s\prod_{t=1}^{s-1}(1+6t)$.
 
-## 复制与反射
+## Duplicating and reflecting rows
 
-若相邻两个等长块的覆盖词是彼此的平移，甚至允许统一改名，且每行在一个块内至少两点，那么每行的实际模数就是相邻两点的差。模数互异迫使改名是恒等置换。每个模数因而整除块长，在一个完整公共周期上形成互异模数的精确覆盖。这不可能，因为把周期分划的生成多项式代入最大模数的本原单位根时，只有最大模数的那一项非零。
+If the covering words on consecutive equal-length blocks are translates, even up to a uniform relabeling, and each row hits a block at least twice, its modulus is the difference between successive hits. Distinct moduli force the relabeling to be the identity. Each modulus divides the block length, giving an exact distinct-modulus cover of a complete common period. Evaluating its generating polynomial at a primitive root for the largest modulus leaves just one nonzero row term but zero on the interval side.
 
-若整个行族在反射下不变，仍然由模数互异可知每一行分别不变。n 为偶数时相邻的两个中点必须同属一行，与模数大于 1 矛盾。n 为奇数时写成 `[-N,N]`。令唯一含零行的模数为 m。其他对称类只能是 `d/2 mod d`，其中 d 是偶数。如果正距离 `2^j` 不属中心类，唯一可用的对称行的步长就是 `2^(j+1)`。若 m 含奇素因子，取不超过 N 的最大二幂，这行在区间内仅含两个点。若 `m=2^s`，则 `m≤N`（中心行至少三点），而距离 `2^(s−1)` 强迫另有步长 m 的行，违反互异性。
+If reflection preserves the family it fixes each row, as moduli are distinct. For even $n$ the adjacent central points would lie in the same row. For odd $n$ use $[-N,N]$ and let the unique central row have modulus $m$. Every other symmetric row has form $d/2\bmod d$ for even $d$. A distance $2^j$ outside the central row requires $d=2^{j+1}$. If $m$ has an odd prime factor, take the largest power of two at most $N$: its required row has only two hits. If $m=2^s$, the three-hit condition gives $m\le N$, and distance $2^{s-1}$ requires a second row of modulus $m$.
 
-还可以直接检验公开的两点覆盖是否能通过沿用原行、扩张区间来提升到三点。按原文的最小未覆盖数规则重建后，长度 11、47、123 的例子在左右紧邻区间的第一点都立即重复覆盖。344 的例子左边立刻重复，右边可延长三点，第四点重复；延长到 347 后仍有 27 条只出现两点。它们因此也不可能通过补加新行解决这些边界上的双重覆盖。[长度 11 示例](https://math.colgate.edu/~integers/a8self/a8self.pdf) · [47、123、344 的同余表](https://mathoverflow.net/a/499017)
+The published two-hit covers of lengths 11, 47, and 123, reconstructed using the least-uncovered-position convention, cover the immediately adjacent point on either side more than once. For length 344 the same happens on the left, while on the right three extra points can be included before the fourth is covered twice. At length 347 there are still 27 rows with only two hits. Adding further classes cannot undo these overlaps. [Length 11](https://math.colgate.edu/~integers/a8self/a8self.pdf) · [Lengths 47, 123 and 344](https://mathoverflow.net/a/499017)
 
-## 固定条数的非对称行只能容纳有限区间
+## A fixed number of asymmetric rows bounds their combined size
 
-设非对称行的模数依次为 `m₁<⋯<mₛ`，余数为 `aᵢ`。对前 j 行取指标函数与反转指标函数的差之和 `Fⱼ`，令 `Sⱼ=Σ_(i≤j)mᵢ`。各模数的傅里叶展开表明 `Fⱼ` 是至多 `Sⱼ` 项的指数和。它不恒零，因为第 j 行对本原 `mⱼ` 次频率的贡献是两个不同的根的差，之前的模数都小于 `mⱼ`，不能贡献这个频率。由范德蒙德行列式，`Fⱼ` 不会连续取零 `Sⱼ` 次。在原区间上 `Fₛ` 恒零，因为各行给出精确分划，对称行与自身已抵消。因此 `n<Sₛ`。
+Order their moduli $m_1<\cdots<m_s$. Let $F_j$ be the sum, over the first $j$ rows, of each indicator minus its reflected indicator, and $S_j=\sum_{i\le j}m_i$. Fourier expansion expresses $F_j$ as a sum of at most $S_j$ exponential terms. Its primitive frequency of order $m_j$ has nonzero coefficient (two distinct roots differ), and smaller moduli cannot contribute to it. A Vandermonde determinant therefore prevents $S_j$ consecutive zeros. Since exact coverage and cancellation of symmetric rows give $F_s=0$ on the interval, $n<S_s$.
 
-若 `j<s` 且 `Sⱼ≤n`，区间里至少 `floor(n/Sⱼ)≥n/(2Sⱼ)` 个位置的 `Fⱼ` 非零。每个位置必被余下某行或其反射击中。这些行每条至多 `n/m_(j+1)+1≤3n/(2m_(j+1))` 个点，因每条原行至少三点给出 `m_(j+1)<n/2`。比较两边可得 `m_(j+1)≤6(s−j)Sⱼ`。若 `Sⱼ>n`，同一不等式直接成立。因而
+If $j<s$ and $S_j\le n$, at least $\lfloor n/S_j\rfloor\ge n/(2S_j)$ positions have $F_j\ne0$. Each is hit by an outstanding row or its reflection. Each of these has at most $n/m_{j+1}+1\le3n/(2m_{j+1})$ points, using $m_{j+1}<n/2$. Comparison yields $m_{j+1}\le6(s-j)S_j$, also immediate if $S_j>n$. Hence $n<S_s\le m_1\prod_{t=1}^{s-1}(1+6t)$. Each row has at most $\lceil n/m_1\rceil$ hits, proving the product bound.
 
-```
-n<Sₛ≤m₁·∏_(t=1)^(s−1)(1+6t).
-```
+For $n=2N+1$ center the interval at zero. At $\pm p$, for an odd prime $N/3<p\le N$, a noncentral symmetric row must have modulus 2 or $2p$. Modulus 2 is excluded, and $2p$ has only two hits. The central row can cover at most one such prime since its modulus must equal that prime. For even $n$ use $y=2x-(n+1)$ with $N=n-1$. A symmetric row at $|y|=p$ must have modulus dividing $p$, hence equal to $p$; the odd multiples of $p$ in range give only two hits. Thus the asymmetric point count is at least twice the number of odd primes in $(N/3,N]$, less two in the odd-length case. By the prime number theorem this is $\gg n/\log n$, yielding $s\ge(1-o(1))\log n/\log\log n$.
 
-每条非对称行最多 `ceil(n/m₁)` 点，即得总点数上界。另一方面可以直接数必须落在非对称行上的点。
+## Ruling out four asymmetric rows
 
-- 奇长度 `n=2N+1` 以0为中心。对每个 `N/3<p≤N` 的奇素数 p，距离 `±p` 若落在非中心对称行，则其模数只能是 2 或 `2p`。前者已降去，后者只命中两点。中心行至多覆盖一个这样的素数，因为它的模数若整除 p 必等于 p。
-- 偶长度用双倍距离 `y=2x−(n+1)`，取 `N=n−1`。对称行模数 d 满足 `d|y`。若 `|y|=p` 是上述范围内的奇素数，就只能取 `d=p`（不能用 1）。该行的 y 值只能是 p 的奇倍数，故也只含两个点。
+Number the hits of the smallest asymmetric row, of modulus $u$, consecutively. The reflections of the other asymmetric rows cover this consecutive sequence. A reflected row of modulus $m$ induces modulus $m/\gcd(m,u)\ge2$ when it intersects. At most one induced modulus is 2 (necessarily $m=2u$); at most two are 3 ($m=3u$ or $3u/2$).
 
-因此非对称行总点数至少为区间 `(N/3,N]` 中奇素数个数的两倍，奇长度可减 2。由素数定理，这一下界随 n 至少按 `n/log n` 的常数倍增长，结合乘积极限给出 `s≥(1−o(1))log n/log log n`。
+With at most three asymmetric rows, the smallest row's first three points require two alternating colors, forcing one induced modulus 2. Step $2u$ needs three points, so $n\ge4u+1$ and the smallest row has at least four hits. Four consecutive points with these two colors require both induced moduli to equal 2, impossible. This argument applies to any reflection-invariant union of one to three asymmetric rows, provided they each hit at least three points.
 
-## 四条非对称行的精确排除
+For exactly four rows write $k$ for the hit count of the smallest. If the other three induced moduli exceed 2, every three consecutive colors are distinct; at $k\ge6$ this forces three period-3 colors, impossible. If an induced modulus is 2 and $k\ge8$, the other two colors must cover at least four successive positions of the other parity. An odd induced step cannot hit twice without hitting the occupied parity in between; an even induced step distinct from 2 has scaled step at least 2 on that parity. Thus neither color can cover three of the first four positions, both must hit twice, and they alternate there. Both induced steps must be 4. The three other original moduli must then be $2u,4u/3,4u$ since a reduced ratio greater than 1 with numerator 4 is 4 or $4/3$. Their common period $4u$ is smaller than $n$. The difference between indicators of the four rows and their reflections vanishes over the interval, but its primitive frequency shows it is nonzero over a period, a contradiction.
 
-在最小的非对称行（原步长 u）上，按点依次编号，这串连续位置只能由其余非对称行的镜像来覆盖。反射后的步长 m 在该行上诱导的模数为 `m/gcd(m,u)`，全部至少为 2。诱导模数 2 最多一个，因为 `m>u` 且 `m|2u` 服从 `m=2u`。同理诱导模数 3 最多两个，`m` 只能为 `3u` 或 `3u/2`。
+Thus $k\le7$; each other row has at most $k+1\le8$ hits. Their total of at most 31 is even because their union is reflection-invariant and excludes a fixed center. Hence there are at most 30 asymmetric hits. For $N\ge179$ there are at least 17 primes in $(N/2,N]$ (the 17th Ramanujan prime is 179), forcing at least 32 asymmetric points. It remains to check $n\le357$. [Ramanujan primes](https://www.maths.tcd.ie/EMIS/journals/JIS/VOL15/Shevelev/shevelev19.pdf)
 
-若非对称行至多三条，那么最小行前三点只能靠两个其他镜像，若不同颜色交替，跨过中间点的颜色必须有诱导模数 2。于是原步长 `2u` 也有三点，给出 `n≥4u+1`，从而最小行至少四点。连续四点由这两种颜色无相邻重复地覆盖，必须两者都以 2 为诱导模数，矛盾。同一论证适用于任何少于四条非对称行组成反转不变并集的情形，只需各行在原区间有至少三点。
-
-考虑恰有四条非对称行。记最小行长度为 k。若其三个候选诱导模数都大于 2，每三个连续位置都须有三种颜色。若 `k≥6`，颜色周期便是3且三种颜色都出现至少两次，所有候选诱导模数均为 3，矛盾。若有诱导模数 2，且 `k≥8`，另外两个镜像须覆盖剩余的至少四个同奇偶位置。任何奇数诱导模数只要出现两次就会撞入原来的模 2 类，所以另两色都要取偶数诱导模数（其中任何一色在这四点里都不可能独占三点，因为它的缩小模数至少为 2，奇模数则至多一点）。在这条缩小的奇偶轨道的连续四点上，它们又只能交替，故其原诱导模数均为 4。此时另外三个原模数是 `2u,4u/3,4u`（m 与 u 之比约分后分子为4且大于1，只有4或4/3）。四个模数的公共周期为 `4u<n`。四行指标与其镜像之差既在整个区间消失，又不恒零，矛盾。
-
-故 `k≤7`。其余三行最多 `k+1≤8` 个点，总数最多31。并集反转不变且不含中心（含中心的行必对称），所以其大小为偶数，至多30。由素距离下界，若 `N≥179`，区间 `(N/2,N]` 已含至少17个素数（第17个拉马努金素数为179），可强迫至少32个非对称点。因此全部剩余 n 均小于358。[拉马努金素数表与定义](https://www.maths.tcd.ie/EMIS/journals/JIS/VOL15/Shevelev/shevelev19.pdf)
-
-有限部分不依赖之前文献中的长度≤105排除。对 `7≤n≤357`，先用精确素数数目排除199个长度，在余下152个长度上完整枚举非对称行。首行必须含一个指定中部点：偶长度可选右中点，奇长度可选中心右侧的第一点。任何未完成的非对称行并集，都必须补上已选点的反射。还剩最后一行时，该行必须恰等于当前缺失的所有反射点，因为非对称行不与其自身反射相交。一旦并集封闭，就用无重复模数的全体对称行尝试精确补完。共查到43248次反转封闭的候选并集（计分支次数），均无法补完。`n≤6` 连一条模数≥4的三点行也放不下。[可独立复算的 Python 程序](./mps_four_asymmetric.py)
-
-这排除了全对称拼接、完全复制、只改四行的反射拼接，也给出了任意固定改行数的长度约束。其余覆盖仍可能存在。
+For $7\le n\le357$, exact prime counts exclude 199 lengths. At the other 152 enumerate asymmetric rows, requiring a chosen first row to hit the right-hand middle point for even length or the point immediately right of center for odd length. Such a point cannot lie in a symmetric row of step at least 4. An incomplete union must be extended to cover the reflections of existing points. With one row left it must equal the full missing reflected set since an asymmetric row is disjoint from its own reflection. At each closed union, test exact completion by all symmetric rows of unused distinct moduli. There are 43,248 closed candidate unions counting branches; none completes. At $n\le6$ there cannot be even one three-hit row of modulus at least 4. This proves the theorem, leaving general existence open. [Exact finite verifier](./mps_four_asymmetric.py)

@@ -2,7 +2,7 @@ import A136863Gap
 
 namespace A136863
 
-/-- k 列低位已经通过的精确条件；数值不补充任何高位约束。 -/
+/-- The lowest k columns pass both digit tests, with no conditions on later columns. -/
 def LowPrefix (x k : Nat) : Prop :=
   x < 10^k ∧ ∀ i, i<k → Allowed (digit x i) ∧ Allowed (digit (x^2) i)
 
@@ -26,8 +26,8 @@ private theorem compatible (c : Nat) :
   refine ⟨4,Or.inr (Or.inr rfl),?_⟩
   unfold Allowed at *; omega
 
-/-- 任一个位为 1 的合法低位前缀都可以续接。新输入位只需从 0,1,4
-中选择。前缀树的任一节点都不会因下一列平方无合法数字而死亡。 -/
+/-- Any admissible low prefix ending in 1 can be extended with a new digit from 0, 1, 4.
+Every node in the prefix tree therefore admits a next square digit. -/
 theorem extend_low_prefix {x k : Nat} (hk : 0<k) (hu : x%10=1)
     (h : LowPrefix x k) :
     ∃ d, (d=0 ∨ d=1 ∨ d=4) ∧ LowPrefix (x + 10^k*d) (k+1) := by

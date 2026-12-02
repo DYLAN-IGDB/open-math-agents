@@ -1,4 +1,4 @@
-"""逐项复核第 42、46、47 问及 Giuga 数断言的证书。仅用标准库。"""
+"""Verify certificates for Questions 42, 46 and 47 and the Giuga-number claim using the standard library."""
 
 from math import isqrt, prod
 
@@ -76,7 +76,7 @@ def check_first_primary_and_giuga():
             if can_omit(n, sigma - 2*n):
                 strong.append(n)
         assert strong == expected
-        print("候选", candidates, "其中强伪完全", strong)
+        print("Candidates", candidates, "strongly pseudoperfect among them", strong)
 
 
 if __name__ == "__main__":
@@ -101,4 +101,4 @@ if __name__ == "__main__":
     assert n == 432749205173838 and s - 1 == n
     count, hits = first_near_and_strong(174592)
     assert count == 37 and hits == [174592]
-    print("最小近完全且强伪完全数", hits[0], "受检近完全数", count)
+    print("Least near-perfect and strongly pseudoperfect number", hits[0], "near-perfect numbers checked", count)

@@ -2,7 +2,7 @@ import Std
 
 namespace A136863
 
-/-- 十进制第 i 位数字，个位的下标为零。 -/
+/-- Decimal digit at position i, with the units at position zero. -/
 def digit (x i : Nat) := x / 10 ^ i % 10
 
 def Allowed (d : Nat) : Prop := d = 0 ∨ d = 1 ∨ d = 4 ∨ d = 7
@@ -13,8 +13,8 @@ private theorem digit_next (x i : Nat) :
     digit x (i+1) = x / 10^i / 10 % 10 := by
   simp only [digit, Nat.pow_succ, Nat.div_div_eq_div_mul]
 
-/-- 若三个指定输入位均为零，平方从第 2a 位开始的两位数等于
-49 加上输入第 2a 位数字的两倍。 -/
+/-- If three specified input digits are zero, the two-digit square block starting
+at position 2a equals 49 plus twice the input digit at 2a. -/
 theorem square_block {x a : Nat} (ha : 0 < a) (hunits : x % 10^a = 1)
     (hna : digit x a ≠ 0) (had : Allowed (digit x a))
     (has : Allowed (digit (x^2) a))
@@ -86,8 +86,8 @@ theorem square_block {x a : Nat} (ha : 0 < a) (hunits : x % 10^a = 1)
   rw [hdiv, Nat.add_mod, huSq, Nat.mul_mod 2 q 100, hq]
   omega
 
-/-- 若个位以上的首个非零位在 a，且平方的第 a 位合法，三个指定输入位均为零
-将迫使实际平方的第 2a 或 2a+1 位为禁用数字。 -/
+/-- If the first nonzero input digit above the units is at a and square digit a is allowed,
+zeros at three specified input positions force a forbidden square digit at 2a or 2a+1. -/
 theorem forbidden_square_digit {x a : Nat} (ha : 0 < a)
     (hunits : x % 10^a = 1) (hna : digit x a ≠ 0)
     (had : Admissible x) (hsqA : Allowed (digit (x^2) a))
@@ -100,7 +100,7 @@ theorem forbidden_square_digit {x a : Nat} (ha : 0 < a)
   unfold Allowed digit at *
   omega
 
-/-- 若 x 和 x² 的各位数字都合法，则 x 的这三处数字至少有一处非零。 -/
+/-- If x and its square have only allowed digits, one of these three input digits is nonzero. -/
 theorem three_positions {x a : Nat} (ha : 0 < a)
     (hunits : x % 10^a = 1) (hna : digit x a ≠ 0)
     (had : Admissible x) (hsq : Admissible (x^2)) :

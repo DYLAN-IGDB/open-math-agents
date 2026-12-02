@@ -1,92 +1,106 @@
-# 1071 高端的唯一周期切线与实际中间进位
+# The unique periodic tangent at a leading 1071 and the resulting middle carry
 
-记 $D=\{0,1,4,7\}$。称一个数合格，如果它及其平方的十进制数字都属于 $D$。终止小数使用尾零展开。本文的整数 $x$ 已经去掉末尾所有零，因而个位必为 1。
+Let $D=\{0,1,4,7\}$. A solution is a number whose digits and square digits belong to $D$. Use trailing zeros for terminating decimals. Strip all trailing zeros from the integer $x$, so its units digit is 1. Suppose it starts with 1071 and has a further $m$ digits:
 
-设 $x$ 的头四位为 1071，后面还有 $m$ 位，写
-$$x=1071\cdot10^m+Z,\qquad 0<Z<10^m.$$
-从这四位的末尾向右数，令 $e$ 为首次非零的位置。即 $Z=10^{m-e}t$，其中 $1\le t<10$。位置 $e$ 是 $t$ 的整数位，位置 $e+j$ 是 $t$ 的第 $j$ 个小数位。
+$$
+ x=1071\cdot10^m+Z,\qquad 0<Z<10^m.
+$$
 
-**周期片段排除定理。** 取任意 $e\ge8$ 和 $m\ge2e-1$。若 $x$ 从位置 $e$ 起直至位置 $m-e+7$（含两端）都与无限词 $470470470\ldots$ 相同，则 $x$ 不合格。最后 $e-7$ 位允许任意取自 $D$，只要求最后一位为 1。周期片段的长度和可自由选择的尾部长度都无上界。
+Number the following positions starting at 1. Let $e$ be the first nonzero position, so $Z=10^{m-e}t$ with $1\le t<10$. Position $e+j$ gives fractional digit $j$ of $t$ for $j\ge1$.
 
-**新数字 1 的强制位置。** 若 $e\ge8$ 且 $m\le3e-7$，则任何这样的合格整数在位置 $e$ 到 $2e$ 之间至少出现一次数字 1。超出整数末端的位置按零计。这个结论允许其余所有数位取自整个 $D$。
+**A repeated segment.** For $e\ge8$ and $m\ge2e-1$, agreement with $470470470\ldots$ from position $e$ through $m-e+7$ inclusive rules out a solution. The last $e-7$ digits may be arbitrary elements of $D$ ending in 1. Both the matched length and the length left free can grow without bound.
 
-**等长自由尾部。** 若 $e\ge11$ 且 $m\ge2e$，只需匹配从位置 $e$ 到 $m-e$ 的周期片段，就能排除全部整数，最后整整 $e$ 位可以自由选择。因此 $e\ge11$ 且 $m\le3e$ 时，位置 $e$ 到 $2e$ 间必出现数字 1。
+**A forced digit 1.** If $e\ge8$ and $m\le3e-7$, any solution must contain a 1 between positions $e$ and $2e$, inclusive. Positions beyond the integer are read as zeros. The other digits may use all of $D$.
 
-## 一个确切的切线分类
+**A longer free suffix.** If $e\ge11,\ m\ge2e$, agreement from $e$ through $m-e$ already excludes a solution, leaving the entire final $e$ digits free. Consequently $e\ge11,\ m\le3e$ forces a 1 between $e$ and $2e$.
 
-所有正实数 $t$ 若自身只用 $\{0,4,7\}$，且 $2142t$ 的数位全属于 $D$，则 $t$ 必为
-$$10^k R,\qquad R=\frac{4700}{999}=4.704704704\ldots,\quad k\in\mathbb Z.$$
-反向也成立，直接计算 $2142R=10077.477477\ldots$ 即可。
+## The exact tangent classification
 
-可先缩放使 $1\le t<10$。若首位为 7，则 $14994\le2142t\le16660$，这个区间没有数位全在 $D$ 的整数，故也没有整数部分合法的实数。于是首位必为 4。
+A positive real $t$ with digits in $\{0,4,7\}$ and $2142t$ with digits in $D$ must have the form
 
-设已读到第 $j$ 个小数位，十进制前缀为整数 $P=\lfloor10^jt\rfloor$。若下一位是 $d$，记 $P'=10P+d$。将乘积在相同位置截断，所得整数必在
-$$[2142P',\,2142P'+1666],\qquad 1666=2142\cdot7/9.$$
-下表按最后五位循环，列出从 $2142P'$ 起，到首个末五位全合法的整数的非负距离。前导零允许，越过 99999 时下一站为 00000。
+$$
+ t=10^kR,\qquad R=4700/999=4.704704704\ldots,\quad k\in\mathbb Z.
+$$
 
-| $P$ 的状态 | $d=0$ | $d=4$ | $d=7$ |
+Conversely $2142R=10077.477477\ldots$, so every such $t$ works.
+
+Scale to $1\le t<10$. Leading digit 7 would give $14994\le2142t\le16660$, an interval containing no admissible integer part. Thus $t$ begins with 4. Let $P=\lfloor10^jt\rfloor$ after fractional digit $j$, and extend by $d$ to $P'=10P+d$. The product truncated at this new precision is in $[2142P',2142P'+1666]$, since $2142(7/9)=1666$. The table gives the least nonnegative distance from $2142P'$ to an integer with admissible last five digits, cycling from 99999 to 00000.
+
+| State of $P$ | $d=0$ | $d=4$ | $d=7$ |
 |---|---:|---:|---:|
-| 初始 4 | 14320 | 5752 | 26 |
-| 初始 47 | 260 | 1692 | 18266 |
-| 末三位 470，且更长时末四位为 0470 | 2600 | 1032 | 17606 |
-| 末四位 4704 | 10320 | 1752 | 26 |
-| 末四位 7047（含前缀 47047） | 260 | 14692 | 8266 |
+| Initial 4 | 14320 | 5752 | 26 |
+| Initial 47 | 260 | 1692 | 18266 |
+| Ends in 470, or 0470 if longer | 2600 | 1032 | 17606 |
+| Ends in 4704 | 10320 | 1752 | 26 |
+| Ends in 7047 (including 47047) | 260 | 14692 | 8266 |
 
-计算最后五位的 $2142(10P+d)$ 只需要知道 $P\bmod 10^4$。每行恰有一项不超过 1666，依次强迫 4、7、0 循环。所有被排除的距离至少是 1692。
+Only $P\bmod10^4$ affects the last five digits of $2142(10P+d)$. Exactly one choice in each row has distance at most 1666, forcing the cycle $4,7,0$. Every rejected choice has distance at least 1692.
 
-## 实际平方保持切线数字到什么位置
+## How long the square follows the tangent
 
-现在允许整数 $x$ 使用所有四种数位。令
-$$K=2142t+10^{-e}t^2,\qquad
-  (1071+10^{-e}t)^2=1071^2+10^{-e}K.$$
-当 $e\ge5$ 时 $0<K<10^e$，因此平方合格会使 $K$ 从整数部分到小数部分的所有数位都属于 $D$。若 $t$ 首位为 1，则 $\lfloor K\rfloor$ 处于 2142 至 3809 之间。若首位为 7，则它处于 14994 至 16661 之间。这两个区间都无许可整数。因此首位必须为 4。若下一位是 0、1、4，则分别有 $8568\le K<8735$、$8782<K<8949$、$9424<K<9592$，也都不行。所以下一位必须为 7。
+Now allow all four digits in $x$. Put
 
-事实上对 $1\le e\le4$ 也能排除首次新增非零数字为 7。令 $P=1071\cdot10^e+7$，平方截断整数需要落在 $[P^2,(P+7/9)^2]$ 内。四种情况下，$\lceil P^2\rceil_D$（不小于 $P^2$ 的首个许可整数）依次是 117000000、11474000000、1147070000000、114704400000000，而相应上端向下取整是 114870760、11472076060、1147057660060、114704266600060。所以对一切距离，以 1071 开头的合法实数不能以 7 作为此后第一个非零数字。
+$$
+ K=2142t+10^{-e}t^2,\qquad
+ (1071+10^{-e}t)^2=1071^2+10^{-e}K.
+$$
 
-若 $e\ge5$ 且在位置 $e,\ldots,2e$ 都没有数字 1，则这 $e+1$ 个位置必精确等于 $470470\ldots$ 的开头。事实上，$t<43/9$，所以 $t^2<23$。对第 $j$ 个小数位，$j\le e$，整数 $\lfloor10^jK\rfloor$ 介于 $2142P$ 与 $2142P+1666+23$ 之间，右端严格不到。上表中错误的选项至早在距离 1692 处才可能留下合法末五位。因 $1666+23<1692$，前 $e$ 个小数位仍然被同一表逐个强迫。
+For $e\ge5$ we have $0<K<10^e$, so every digit of $K$ must be admissible for a solution. Leading digit 1 in $t$ would put $\lfloor K\rfloor$ between 2142 and 3809, and leading digit 7 between 14994 and 16661. Neither interval has an admissible integer. Thus $t$ starts with 4. A next digit 0, 1 or 4 gives respectively $8568\le K<8735,\ 8782<K<8949,\ 9424<K<9592$, also impossible. The next digit must be 7.
 
-## 由高端求出中部精确进位
+A first new nonzero digit 7 is impossible even at $1\le e\le4$. Set $P=1071\cdot10^e+7$. The truncated square must be an admissible integer in $[P^2,(P+7/9)^2]$. The least admissible integers at or above the four lower endpoints are 117000000, 11474000000, 1147070000000 and 114704400000000. The floors of the corresponding upper endpoints are 114870760, 11472076060, 1147057660060 and 114704266600060. This excludes 7 as the first new nonzero digit of any solution beginning with 1071, including real decimals.
 
-令 $d=m-2e$，$B=10^m$。中间进位的真实值为
-$$H=\left\lfloor\frac{Z^2}{B}\right\rfloor
-    =\lfloor 10^d t^2\rfloor.$$
-若 $t$ 与 $R$ 的前 $r=d+7$ 个小数位及整数位一致，其中 $d\ge0$，则
-$$10^d|t^2-R^2|\le (t+R)(7/9)10^{d-r}
- <8\cdot10^{-7}<1/998001.$$
-而 $R^2=22090000/998001$ 为最简分数，分母和 10 互质且大于 1；所以 $10^dR^2$ 与任何整数至少相距 $1/998001$。从而 $H=\lfloor10^dR^2\rfloor$。对 $d=-1$，只要前两位为 47，直接有 $H=\lfloor t^2/10\rfloor=2=\lfloor R^2/10\rfloor$。
+If $e\ge5$ and positions $e,\ldots,2e$ contain no 1, those $e+1$ digits equal the beginning of $470470\ldots$. Indeed $t<43/9$, so $t^2<23$. At fractional position $j\le e$, writing $P=\lfloor10^jt\rfloor$, we have $2142P\le\lfloor10^jK\rfloor<2142P+1666+23$. As $1666+23<1692$, the rejected choices in the table remain impossible through those positions.
 
-这个 $H$ 不能与实际的末十五位共存。写 $Z^2=HB+L$，$0\le L<B$，得到
-$$x^2=1071^2B^2+(2142Z+H)B+L.$$
-因此 $Z^2\bmod B$ 和 $(2142Z+H)\bmod B$ 都须有合法的 $m$ 位（高处补零）。假设中 $m\ge15$，足以测试每个量的末十五位。
+## An exact carry from the high end
 
-下面的有限证书覆盖无界的 $d$。当 $d=-1,0,\ldots,14$，直接分别代入有理数取整。当 $d\ge15$ 时，令 $r$ 为 $22090000\cdot10^{d-15}\bmod998001$，有
-$$H\bmod10^{15}=\lfloor10^{15}r/998001\rfloor.$$
-余数 $r$ 恰有 2997 个相位。因为 10 模 999 的阶为 3，而 $10^{3j}=(1+999)^j\equiv1+999j\bmod999^2$，模 $999^2$ 的阶恰为 $3\cdot999$。
+Write $d=m-2e,\ B=10^m$. The middle carry is
 
-对每个 $H$ 从末位 $Z_0=1$ 开始，测试 $(2142+H)\bmod10$；之后每延伸一位，穷举新增的四个许可数字，立即检查 $Z^2$ 和 $2142Z+H$ 的该位。更高位对已决定的位没有影响，因而剪枝保留所有可能。宽度 1 至 15 的存活相位数依次为
+$$
+ H=\lfloor Z^2/B\rfloor=\lfloor10^d t^2\rfloor .
+$$
+
+For $d\ge0$, suppose $t$ agrees with $R$ in its integer digit and first $r=d+7$ fractional digits. Then
+
+$$
+ 10^d|t^2-R^2|\le(t+R)(7/9)10^{d-r}<8\cdot10^{-7}<1/998001 .
+$$
+
+The reduced fraction $R^2=22090000/998001$ has denominator coprime to 10 and greater than 1. Hence $10^dR^2$ is at distance at least $1/998001$ from an integer, and $H=\lfloor10^dR^2\rfloor$. For $d=-1$ the initial digits 47 alone give $H=\lfloor t^2/10\rfloor=2=\lfloor R^2/10\rfloor$.
+
+No such $H$ is compatible with the last fifteen digits. In fact, writing $Z^2=HB+L,\ 0\le L<B$, gives
+
+$$
+ x^2=1071^2B^2+(2142Z+H)B+L.
+$$
+
+Both $Z^2\bmod B$ and $(2142Z+H)\bmod B$ must have admissible padded $m$-digit expansions. The hypotheses give $m\ge15$.
+
+For $d=-1,0,\ldots,14$, take the rational floor directly. For $d\ge15$ put $r=22090000\cdot10^{d-15}\bmod998001$; then $H\bmod10^{15}=\lfloor10^{15}r/998001\rfloor$. There are exactly 2997 phases: the order of 10 modulo 999 is 3, and $10^{3j}=(1+999)^j\equiv1+999j\pmod{999^2}$, giving order $3\cdot999$ modulo $999^2$.
+
+Start each phase at $Z_0=1$, requiring $(2142+H)\bmod10\in D$. At each additional position try the four admissible input digits and check the newly fixed digit of both $Z^2$ and $2142Z+H$. Higher digits cannot alter it. The counts of surviving phases for widths 1 to 15 are
 
     1198, 719, 468, 242, 183, 96, 66, 42, 23, 18, 10, 9, 7, 3, 0.
 
-在倒数第二步仅余以下三行。对每行把第十五位依次取 0、1、4、7，均无法让平方及中间块的这一位同时合格。
+The three penultimate cases below all fail for each fifteenth digit 0, 1, 4 or 7.
 
-| $d\bmod2997$ | $H$ 的末十五位 | $Z$ 唯一可用的末十四位 |
+| $d\bmod2997$ | Last 15 digits of $H$ | Unique last 14 digits of $Z$ |
 |---:|---:|---:|
 | 1726 | 381502623744865 | 14000707000001 |
 | 1924 | 375496617738859 | 77700707000001 |
 | 2833 | 075196317438559 | 77700707000001 |
 
-对于 $d=-1,0,\ldots,14$，首次没有合法后缀的宽度依次为
+For $d=-1,0,\ldots,14$, the first widths with no suffix are
 
     4, 5, 1, 1, 1, 2, 1, 1, 1, 5, 6, 1, 1, 1, 3, 7.
 
-例如 $H=2$ 时前一、二、三位各只留下后缀 1、01、001，到四位消失。$H=22$ 时依次仅剩 1、71、071、1071，到五位消失。其余相位和切线表可运行同目录的 [Python 整数验算器](./a136863_periodic_contact.py) 复核。
+For example, $H=2$ successively leaves only 1, 01, 001 and then no suffix. For $H=22$ the survivors are 1, 71, 071, 1071 and then none. The [integer verifier](./a136863_periodic_contact.py) checks the phases and the tangent table.
 
-周期片段定理中的最后匹配位置正是 $e+(d+7)=m-e+7$，上述进位排除足以得证。对于新数字 1 的推论，若 $m\le2e$，个位的 1 自己就在所述区间内。若 $2e<m\le3e-7$，并假定该区间无 1，则切线表强制一直匹配到 $2e\ge m-e+7$，与周期片段定理矛盾。
+The required final match is $e+(d+7)=m-e+7$, which proves the first exclusion. For the forced 1, if $m\le2e$, the units digit 1 already lies in the stated range. If $2e<m\le3e-7$ and there were no 1, the tangent would force agreement through $2e\ge m-e+7$, a contradiction.
 
-## 等长尾部的证明
+## Leaving the final $e$ digits free
 
-现在只要求 $t$ 和 $R$ 的整数位及最初 $d=m-2e$ 个小数位相等。于是 $10^d|t^2-R^2|<8$。记 $H_0=\lfloor 10^dR^2\rfloor$，真实进位落在 $\{H_0-8,\ldots,H_0+8\}$。本节的假设保证 $m\ge22$，故可检验末 21 位。
+Now require agreement only through the integer digit and first $d=m-2e$ fractional digits of $t$. Then $10^d|t^2-R^2|<8$, so the true carry differs from $H_0=\lfloor10^dR^2\rfloor$ by at most 8. Here $m\ge22$, permitting a check of 21 low digits.
 
-对 $d=0,\ldots,20$ 及 17 个可能误差一共 357 种情况，上述相同的低位递推最多在第十三位排尽。对 $d\ge21$，先把 21 位的有理数窗口化为 2997 个相位，再分别加入 17 种误差。一共 50949 种情况，宽度 14 至 21 时依次剩下 44、15、14、14、14、4、4、0 种。即使误差导致前一位改变，按模 $10^{21}$ 相加仍然正确。验算器末段覆盖这些情况。这证明了等长尾部的结论。当 $m\le3e$ 时，假设位置 $e,\ldots,2e$ 都无 1 则整个所需周期片段都已被强迫，得到所述推论。
+For $d=0,\ldots,20$ the 17 possible errors give 357 cases, all rejected by width 13. For $d\ge21$, use the 2997 phases of the 21-digit rational window and add each error. Among the 50,949 cases, the numbers remaining at widths 14 through 21 are 44, 15, 14, 14, 14, 4, 4, 0. Addition modulo $10^{21}$ is valid even if an error changes a higher digit. The final section of the verifier checks these cases. If $m\le3e$, absence of 1 through position $2e$ forces the entire required periodic segment and gives the last corollary.
 
-本文给出了对两段长度同时无上界的数位族的排除。更早偏离周期并出现 1 的任意整数仍未分类，未得到 A136863 的完整解。
+These exclusions allow both segment lengths to be unbounded. Integers departing earlier from the period by using 1 remain unclassified, and A136863 remains open.

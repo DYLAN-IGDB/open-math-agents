@@ -1,59 +1,48 @@
-# A136863 的首次重合怎样迫使后续位置重合
+# How the first collision forces another in A136863
 
-设 $D=\{0,1,4,7\}$。下文的 $x$ 和 $x^2$ 都只用 $D$，且 $x$ 已去掉末尾零，个位为 1。位置从个位的 0 起算，$d_j$ 是输入数字，$A$ 是非零位置集。正位置之间的关系 $i+j=k$（允许 $i=j$）会使位置和 $k$ 至少有两种表示 $(i,j),(0,k)$。本文考察在[第一次重合](./A136863-Sidon.md)之后还必须产生哪些关系。
+Let $D=\{0,1,4,7\}$, with $x,x^2$ admissible and $x$ normalized to end in 1. Index positions from zero, write $d_j$ for an input digit, and let $A$ be the support. A relation $i+j=k$ among positive positions, with $i=j$ allowed, gives two representations of column $k$: $(i,j),(0,k)$. We study what follows the [first collision](./A136863-Sidon.md).
 
-**两次重合定理。** 把至少有两种无序表示 $i+j,\ i,j\in A$ 的数称为重合列。任何不同于 1、1071 的规范解都存在前两次不同的重合列 $r<r'$，并且
-
+**Two-collision theorem.** Call a column a collision if it has at least two unordered representations as $i+j$ for $i,j\in A$. Every normalized solution other than 1 and 1071 has distinct first and second collision columns $r<r'$, with
 $$
-r<r'\le 2r+2.
+ r<r'\le2r+2.
 $$
+This classifies inputs with at most one collision column, regardless of its multiplicity, support size or length. The second collision may involve two positive pairs and need not use the units.
 
-这就分类了全体至多有一个重合列的输入，允许这个列有任意重数，也没有非零位数或总长度上限。证明在后面的“第二次重合的统一上界”一节。第二次重合可由两对正位置产生，不一定用到个位。
+## When the first two positive positions are $a,2a$
 
-## 首两个正位置是 $a,2a$ 时
-
-设 $a\ge2$ 是最低的正非零位置，且开区间 $(a,2a)$ 中没有非零位置。则
-
+Let $a\ge2$ be the first positive nonzero position, with no nonzero position in $(a,2a)$. Then
 $$
-d_a=7,\qquad d_{2a}\in\{1,4\},\qquad d_{2a+1}=1,\qquad
-\{3a,3a+1\}\cap A\ne\varnothing .
+ d_a=7,\quad d_{2a}\in\{1,4\},\quad d_{2a+1}=1,\quad \{3a,3a+1\}\cap A\ne\varnothing .
 $$
+Thus $a+a=2a$ is followed by $a+2a=3a$ or $a+(2a+1)=3a+1$, without assumptions on higher digits.
 
-因此第一个关系 $a+a=2a$ 之后，还要在下一层出现 $a+2a=3a$ 或 $a+(2a+1)=3a+1$。两者的右端都严格大于首个关系的右端。这些结论不限制更高处的任何数字。
+The square digit $2d_a\bmod10$ forces 7. The carry into $2a$ is zero, since $a\ge2$ and the interval is empty. The only allowed units of $49+2d_{2a}$ occur for totals 51 or 57. The next column $5+2d_{2a+1}$ forces input 1, output 7, carry zero. From $2a+2$ through $3a-1$, only $2d_j$ contributes, so the carry into $3a$ is 0 or 1. If $d_{3a}=d_{3a+1}=0$, raw column $3a$ is $14d_{2a}=14$ or 56. If admissible, it sends 1 or 5, respectively. Column $3a+1$ then has the unique positive pair $(a,2a+1)$ of weight 14 and total 15 or 19. Both fail.
 
-第 $a$ 列的平方数字为 $2d_a\bmod10$，从而 $d_a=7$。由于 $a\ge2$ 且其后到 $2a$ 之间没有其他非零位，到 $2a$ 列时进位为 0。总数 $49+2d_{2a}$ 的个位只有在 $d_{2a}=1,4$ 时合法，分别得到 51、57。第 $2a+1$ 列于是为 $5+2d_{2a+1}$，只能取 $d_{2a+1}=1$，输出数字 7，出列进位 0。
+## First collision at $2a$ with other nonzero digits below it
 
-从 $2a+2$ 到 $3a-1$，每列只有个位与新输入位相乘，原始系数为 $2d_j$。所以 $3a$ 列的入列进位为 0 或 1。假设 $d_{3a}=d_{3a+1}=0$。第 $3a$ 列原始系数为 $14d_{2a}$，只有 14 或 56。若该列合法，送出的进位分别为 1 或 5。第 $3a+1$ 列只有 $a$ 与 $2a+1$ 的输入相乘，原始系数是 14，实际总数只能为 15 或 19，均不合法。矛盾。
-
-## 首次重合在 $2a$，且 $(a,2a)$ 已有其他非零位
-
-仍设 $a\ge2$。令 $b$ 为 $a$ 之后的最低非零位置，且 $b<2a$。首次重合前的计算给出 $d_b=7$、$b\ge a+2$。除以下必须同时成立的特殊情形以外，$d_{a+b}\ne0$，因而出现第二个关系 $a+b\in A$：
-
+Again $a\ge2$. Let $b$ be the next nonzero position after $a$, with $b<2a$. The first-collision calculation gives $b\ge a+2,\ d_b=7$. Then $d_{a+b}\ne0$, forcing another relation, except possibly when all three conditions
 $$
-b=a+2,\qquad d_{2a-1}=d_{2a}=d_{2a+1}=7.
+ b=a+2,\qquad d_{2a-1}=d_{2a}=d_{2a+1}=7
 $$
+hold together.
 
-为证此断言，注意 $a+b$ 是除 $2a$ 外第一个由两个正位置得到的和，其唯一双正表示为 $(a,b)$。若 $d_{a+b}=0$，该列的原始系数是 98。直到这列之前，除 $2a$ 列外，各列都只有个位与单个输入位置的贡献。进入 $2a$ 列的进位是 0 或 1，后一种恰来自 $d_{2a-1}=7$。由于 $d_{2a}\ne0$，合法的总数只有 51、57、64；其中 64 来自 $d_{2a-1}=d_{2a}=7$。
+The next positive-pair sum after $2a$ is $a+b$, represented uniquely by $(a,b)$ among positive pairs. If $d_{a+b}=0$, its raw coefficient is 98. Earlier columns other than $2a$ contain at most a contribution from the units and a new digit. The incoming carry at $2a$ is 0 or 1, with 1 occurring exactly for $d_{2a-1}=7$. Since $d_{2a}\ne0$, the only admissible totals are 51, 57, 64, the last requiring $d_{2a-1}=d_{2a}=7$.
 
-在 $2a+1$ 列，入列 5 只允许 $d_{2a+1}=1$ 并输出进位 0；入列 6 只允许 $d_{2a+1}=4,7$，分别输出进位 1、2。因此 $2a+2$ 列的入列进位至多 2，等于 2 必须有上面所列的三个连续 7。若该列早于 $a+b$，再处理一笔 $2d_{2a+2}$ 后进位至多 1，而且随后在 $a+b$ 前始终如此。由于 98 加 0 或 1 都不合法，唯一可能免去 $d_{a+b}$ 的情形是 $a+b=2a+2$ 且入列进位为 2，结论得证。
+At $2a+1$ incoming 5 allows only input 1 and sends zero. Incoming 6 allows input 4 or 7 and sends 1 or 2. Thus the carry into $2a+2$ is at most 2, attaining 2 only after the three sevens above. If this precedes $a+b$, processing $2d_{2a+2}$ reduces the carry to at most 1, and it stays so until $a+b$. Neither 98 nor 99 is admissible. Thus only the stated exception can avoid $d_{a+b}\ne0$.
 
-## 首次重合在 $3a-1$ 的分支
+## The branch with first collision $3a-1$
 
-设 $a\ge4$，首次重合在 $3a-1$。由首次重合定理，第二个正非零位置是 $b=2a-1$，$d_b=7$，$d_{2a}=0$、$d_{2a+1}=1$，且 $3a-1$ 列的总数为 100、101 或 107。于是 $d_{3a+1}\ne0$ 强制给出另一个关系 $a+(2a+1)=3a+1$。
+For $a\ge4$, the first-collision theorem gives $b=2a-1,\ d_b=7,\ d_{2a}=0,\ d_{2a+1}=1$, with total 100, 101 or 107 at $3a-1$. A further relation $a+(2a+1)=3a+1$ is forced. Indeed column $3a$ receives 10 and has no positive pair; its total $10+2d_{3a}$, when admissible, sends 1 or 2. At $3a+1$ the sole positive pair is $(a,2a+1)$, since $2b=4a-2>3a+1$. Its contribution 14 plus either carry is forbidden, forcing $d_{3a+1}\ne0$.
 
-事实上进入第 $3a$ 列的进位为 10；该列没有双正表示，故总数为 $10+2d_{3a}$，合法时送出进位 1 或 2。在 $3a+1$ 列，只有 $(a,2a+1)$ 是双正表示，因为 $2b=4a-2>3a+1$。它贡献 14，加上进位 1 或 2 仍然不合法，所以必须有个位与 $d_{3a+1}\ne0$ 的额外贡献。
+## Repeated distance-three encounters above a low 1071
 
-## 以 1071 为低块时，位置差 3 的重合会反复出现
+If $x>1071$ ends in 1071, let $e$ be the first higher nonzero position. The first-collision classification gives $e\ge7,\ d_e=7,\ d_{e+1}\in\{1,4\}$. Among **any four successive nonzero positions in $[e,2e-1]$**, some $j$ has $d_{j-3}\ne0$. Since position 3 is occupied, this gives $3+(j-3)=j$.
 
-若 $x$ 低四位为 1071 且 $x>1071$，令 $e$ 为第一个更高的非零位置。由首次重合的分类 $e\ge7$，且 $d_e=7$、$d_{e+1}\in\{1,4\}$。在整段 $[e,2e-1]$ 内，**任意依次出现的四个非零输入位置中，至少一个位置 $j$ 同时满足 $d_{j-3}\ne0$。** 原数的第 3 位本就是 1，因此每次出现这种情形就给出一个关系 $3+(j-3)=j$。
-
-写 $x=1071+10^e w$。由于 $1071^2=1147041<10^e$，平方在 $[e,2e-1]$ 内的数字恰为 $2142w$ 的低 $e$ 位。于是这整段由固定整数 2142 的十进制乘法决定，不依赖更高的数位。读 $w$ 时，状态 $(c,m)$ 记乘法进位 $c$ 和最近三个输入位的占位情况，$m$ 的最低位对应刚读的输入位，初始状态为 $(0,0)$。新读 $d\in D$，只有 $(c+2142d)\bmod10\in D$ 的转移合法；新状态为
-
+Write $x=1071+10^e w$. Since $1071^2=1147041<10^e$, the square digits in the window are the lowest $e$ digits of $2142w$, independent of higher inputs. Read $w$ from below. A state $(c,m)$ records the carry and the occupancy of the last three inputs, most recent in the lowest bit. Start at $(0,0)$. Accept digit $d\in D$ only if $(c+2142d)\bmod10\in D$, and move to
 $$
-\left(\left\lfloor(c+2142d)/10\right\rfloor,\ (2m+[d\ne0])\bmod8\right).
+ \left(\lfloor(c+2142d)/10\rfloor,\ (2m+[d\ne0])\bmod8\right).
 $$
-
-从初始状态反复应用转移得到 141 个可达状态。删去所有 $d\ne0$ 且 $m$ 的最高位是 1 的边，就只保留本步没有位置差 3 重合的读法。再删全零状态的零输入自环（它读不到非零位）。剩下一个有向无环图，完整的最长路径有 9 步。从任意可达状态出发，不触发位置差 3 时，最多能读到 0、1、2、3 个非零数字的起始状态分别有 104、23、7、7 个。这证明不论从整段的哪一处开始观察，在读到第四个非零数字之前或当时，必已触发位置差 3 的关系。以下是只需 Python 标准库的完整穷尽证明，图的大小与 $e$ 无关。
+There are 141 reachable states. Delete edges where the new digit is nonzero and the top bit of $m$ is set, so surviving reads have no new distance-three encounter. Remove the zero-input loop at the all-zero state, which reads no nonzero digits. The resulting directed graph is acyclic with longest path nine. The counts of starting states from which at most 0, 1, 2, 3 nonzero digits can be read are respectively 104, 23, 7, 7, grouped by their exact maximum. Thus an encounter occurs by the fourth nonzero digit, even starting partway through the window. The following complete standard-library calculation is independent of $e$.
 
 ~~~python
 from collections import Counter
@@ -93,53 +82,47 @@ assert max(step_count.values()) == 9
 assert Counter(nonzero_count.values()) == {0: 104, 1: 23, 2: 7, 3: 7}
 ~~~
 
-在这一段的起点还能强迫两种不同的关系。去掉首次相邻的 $e,e+1$ 后，若不再允许相邻非零位，则从 $e$ 起按低到高读，长度 2 到 6 的所有合法前缀分别是
+Two distinct kinds of relation are already forced near the start. Once the initial adjacent $e,e+1$ have been read, forbid further adjacent nonzero digits. The complete lists of prefixes, written from low to high, are:
 
-| 长度 | 低到高的输入前缀 |
+| Length | Input prefixes |
 |---:|---|
-| 2 | 71、74 |
+| 2 | 71, 74 |
 | 3 | 710 |
-| 4 | 7104、7107 |
+| 4 | 7104, 7107 |
 | 5 | 71040 |
-| 6 | 710404、710407 |
-| 7 | 无 |
+| 6 | 710404, 710407 |
+| 7 | None |
 
-若改为禁止距离 3，则长度 2 到 5 的前缀为 $\{71,74\},\{710,744,747\},\{7440,7470\},\{74700\}$，长度 6 时为空。均按上述整数转移逐位得到。由于 $e\ge7$，读到 $e+6$ 仍在有效窗口。故此分支除了 $1+e=e+1$，至少还出现一个新的以 1 为加数的关系，以及一个以 3 为加数的关系。即使右端相同，也是不同的无序位置对。
+If instead one forbids distance three, the lists at lengths 2 through 5 are $\{71,74\},\{710,744,747\},\{7440,7470\},\{74700\}$; at length 6 the list is empty. Both tests use the same integer transitions. Since $e\ge7$, the window reaches $e+6$. Besides $1+e=e+1$, there is another relation with summand 1 and a relation with summand 3. Even if their right sides coincide, the unordered pairs differ.
 
-## 第二次重合的统一上界
+## Uniform bound on the second collision
 
-用首次重合分类记 $a$ 为最低正非零指数。下面在每个分支找到某个位于 $(r,2r+2]$ 的重合，因而真正的第二次重合至迟也在这里。
+In every branch of the first-collision classification we exhibit a collision in $(r,2r+2]$.
 
-**$a=1$。** 若 $d_2=7$，首列 $r=2$ 的总数为 64。如果 $d_3\ne0$，位置和 3 已有两种表示。否则第 3 列的总数为 $2\cdot7^2+6=104$；若 $d_4=0$，第 4 列的总数为 $49+10=59$，不合法。所以在 3 和 4 中已有第二次重合。另一分支是续写 1071，此时 $r=e+1$。上面的六位或七位转移表已经给出 $r<r'\le e+6\le2r+2$。这一步只需表中的短前缀。
+**Case $a=1$.** If $d_2=7$, column $r=2$ has total 64. If $d_3\ne0$, 3 has two representations. Otherwise column 3 totals $2\cdot7^2+6=104$; $d_4=0$ would give the forbidden $49+10=59$ at 4. Thus either 3 or 4 is a second collision. The remaining branch extends 1071 and has $r=e+1$. The short prefix tables give $r<r'\le e+6\le2r+2$.
 
-**$a\ge2,\ r=2a$。** 如果 $(a,2a)$ 中没有非零位，本文第一个引理给出 $3a$ 或 $3a+1$ 的第二个位置关系。如果有非零位，则第二个引理给出 $a+b$ 这一关系，唯一的剩余情况要求 $2a-1,2a,2a+1$ 全部非零。这三个位置本身给出另一个重合列 $4a$，因为 $(2a-1)+(2a+1)=2a+2a$。这些列均大于 $r$ 且不超过 $2r+2$。
+**Case $a\ge2,\ r=2a$.** If $(a,2a)$ contains no nonzero position, the first lemma gives a collision at $3a$ or $3a+1$. Otherwise the next lemma gives $a+b$ except when $2a-1,2a,2a+1$ are all occupied. In that event $(2a-1)+(2a+1)=2a+2a$ collides at $4a$. Each column is in the required interval.
 
-**$a\ge2,\ r=a+b>2a$。** 首次重合定理给出 $a+2\le b\le 2a-1$，并强制 $2a-1,2a+1\in A$、$2a\notin A$。若 $b=2a-1$ 且 $a\ge4$，前面的引理给出 $3a+1$ 列。$a=3,b=5$ 时，$3,5,7\in A$，所以 $3+7=5+5$ 给出第 10 列。$a=2$ 不存在这个分支。
+**Case $a\ge2,\ r=a+b>2a$.** Here $a+2\le b\le2a-1$, with $2a-1,2a+1\in A$ and $2a\notin A$. If $b=2a-1,\ a\ge4$, the preceding lemma gives $3a+1$. For $a=3,b=5$, positions $3,5,7$ give $3+7=5+5$. This branch does not arise for $a=2$.
 
-现设 $b<2a-1$，取 $c$ 为 $b$ 之后的最小非零位置。因为 $2a-1\in A$，有 $c\le2a-1$，且 $d_a=d_b=d_c=7$。如果 $b-a=2$ 或 $c-b=2$，就有另一对相距 2 的位置 $(u,u+2)$，其中 $u\in\{a,b\}$、$u<2a-1$。于是
-
+For $b<2a-1$, let $c$ be the next nonzero after $b$. Then $c\le2a-1$ and $d_a=d_b=d_c=7$. If $b-a=2$ or $c-b=2$, take the corresponding pair $u,u+2$ with $u\in\{a,b\}$ and $u<2a-1$. Now
 $$
-u+(2a+1)=(u+2)+(2a-1)
+ u+(2a+1)=(u+2)+(2a-1)
 $$
+is a distinct higher collision, at most $2r+2$. Otherwise $b-a,c-b\ge3$, and the next positive-pair sum $t=\min(2b,a+c)$ satisfies $t\ge r+3$.
 
-给出不同于 $r$ 的更高重合，且 $u+2a+1\le 2r+2$。因此只须处理 $b-a\ge3,\ c-b\ge3$。
+Column $r$ sends 10. At $r+1$ only the units pair can contribute, allowing input 0 or 7. A 7 sends 2 to $r+2<t$, where $2+2d_{r+2}$ forces a nonzero input. The three consecutive positions $r,r+1,r+2$ yield a collision at $2r+2$.
 
-在 $a+b$ 之后，两个正位置能产生的下一个和是 $t=\min(2b,a+c)$，故 $t\ge r+3$。首列 $r$ 送出进位 10。第 $r+1$ 列只可能由个位和输入位相乘，合法时 $d_{r+1}=0$ 或 7。如果取 7，则向下一列送 2，而 $r+2<t$。为了使 $2+2d_{r+2}$ 的个位合法，$d_{r+2}$ 必非零。三个连续位置 $r,r+1,r+2$ 由此给出重合列 $2r+2$。
+If $d_{r+1}=0$, it sends 1, forcing $d_{r+2}=0$ and zero outgoing carry. Before $t$ the only terms are $2d_j$, so $t$ receives 0 or 1. If $2b=a+c$, then $t$ itself collides. If $a+c<2b$, its positive-pair contribution 98 cannot work with either carry, forcing $d_t\ne0$ and another representation.
 
-如果 $d_{r+1}=0$，它送出进位 1，第 $r+2$ 列迫使 $d_{r+2}=0$ 并把进位归零。其后直至 $t-1$ 仅有 $2d_j$，因此进入 $t$ 的进位只有 0 或 1。若 $2b=a+c$，则 $t$ 已经是第二次重合。若 $a+c<2b$，第 $t$ 列的双正贡献为 98，入列进位 0 或 1 都不能使它合法，故 $d_t\ne0$，得到第二次重合。
-
-最后考虑 $t=2b<a+c$，并假设第 $t$ 列只有 $(b,b)$，否则已经完成。对角的 49 必须收到进位 1。紧前的 $t-1$ 列原始系数只有 $2d_{t-1}$，能送出 1 必有 $d_{t-1}=7$。对角 49 送出 5。若 $a+c=t+1$，此列双正贡献由唯一一对 $(a,c)$ 给出 98，加上 5 后不合法，必须再有 $d_{t+1}\ne0$，已经重合。若 $a+c>t+1$，第 $t+1$ 列只有 $5+2d_{t+1}$，必取 $d_{t+1}=1$。于是 $2b-1,2b+1$ 同时非零，和已有的 $2a-1,2a+1$ 一起产生
-
+It remains that $t=2b<a+c$ and $(b,b)$ is its sole pair. Its 49 needs an incoming 1, possible only with $d_{t-1}=7$, since raw column $t-1$ has just $2d_{t-1}$. The diagonal sends 5. If $a+c=t+1$, its unique positive pair contributes 98, which fails with 5 and forces $d_{t+1}\ne0$, a collision. If $a+c>t+1$, then $5+2d_{t+1}$ forces input 1. Hence $2b-1,2b+1$ are occupied, giving
 $$
-(2b-1)+(2a+1)=(2b+1)+(2a-1)=2r .
+ (2b-1)+(2a+1)=(2b+1)+(2a-1)=2r
 $$
+with distinct pairs. Both $t,t+1$ are at most $2r+2$. This completes the proof.
 
-这里两对不同，且 $2r>r$。上述 $t,t+1$ 均不超过 $2r+2$。所有分支得证。
-
-一般猜想仍开放。这里的重复强制止于 $2e-1$；到第 $2e$ 列，额外项 $10^{2e}w^2$ 开始影响结果，不能直接再用同一个转移表。[原始问题](https://oeis.org/A136863)
-
-这个界面确实能决定成败。对任意有限的非负整数集 $J$，假设 $0\in J$，取
+The multiplier window ends at $2e-1$, because the new term $10^{2e}w^2$ then enters. For example, for any finite set $J$ of nonnegative integers containing 0, let
 $$
-w=47017\sum_{j\in J}10^{9j},\qquad e\ge9(\max J+1),\qquad x=1071+10^e w.
+ w=47017\sum_{j\in J}10^{9j},\quad e\ge9(\max J+1),\quad x=1071+10^e w .
 $$
-由 $2142\cdot47017=100710414$，在 $w$ 和 $2142w$ 中各九位块均不交，所有数位都合法，且 $2142w<10^e$。因此 $x^2$ 的最低 $2e$ 位都合法，而恰在第 $2e$ 位首次遇到禁用数字 9，它来自 $w^2$ 的个位。这给出任意多个非零输入位、任意长的合法低半部及中部，且精确在新平方项进场时失败。这个族的原数以 47 开头，最高端检验也会将它排除。指数间的重合和低端的全部乘法状态本身尚不足以判定原题。
+Since $2142\cdot47017=100710414$, nine-digit blocks do not overlap in either $w$ or $2142w$, and $2142w<10^e$. The bottom $2e$ square digits are admissible, but digit $2e$ is precisely the first forbidden digit, 9, from the units of $w^2$. This gives arbitrarily many nonzero inputs and arbitrarily long admissible low and middle portions. Its leading prefix 47 also fails at the high end. Support collisions and the complete low multiplier states alone do not solve the [original problem](https://oeis.org/A136863).

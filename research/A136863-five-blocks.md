@@ -1,34 +1,32 @@
-# 五个任意数字块能否封口
+# Necessary conditions on five arbitrary blocks
 
-设有限多项式 $P$ 恰有五个正整数系数。称整数合法，如果其十进制数字都在 $D=\{0,1,4,7\}$ 中。以下不指定五块的内容、长度、指数或尾零。假设 $P$ 和 $P^2$ 的每个系数均合法，则有如下必要条件。
+Let a polynomial $P$ have exactly five nonzero coefficients, all positive integers. An integer is admissible if all its decimal digits lie in $D=\{0,1,4,7\}$. Suppose all coefficients of $P,P^2$ are admissible. No block contents, lengths, exponents or trailing zeros are fixed.
 
-1. 五个非零指数必成等差。把它们依次记为 $s_0,\ldots,s_4$。五个系数除去各自的尾零后记为 $A,B,C,D_1,E$；它们的末三位依次是 **771、417、771、417、771**。
-2. 尾零数依次为 $v_0,v_0+d,v_0+2d,v_0+3d+H,v_0+4d+2H$，其中两段公差之差 $H\ge3$。
-3. $A^2,E^2$ 各自都合法。因 $A,E$ 的末三位都是 771，它们各自都是不同于 1、1071 的规范整数解。因此五块构造如果成立，**任一端块本身就足以给出原猜想的反例**。取已知合法平方作为任一端块的所有五项非自反或自反构造均被排除。
+1. The five exponents $s_0,\ldots,s_4$ form an arithmetic progression. After stripping trailing zeros, the coefficients $A,B,C,D_1,E$ have last three digits **771, 417, 771, 417, 771**, respectively.
+2. Their numbers of trailing zeros are $v_0,v_0+d,v_0+2d,v_0+3d+H,v_0+4d+2H$, with $H\ge3$.
+3. Both $A^2,E^2$ are admissible. Since $A,E$ end in 771, each is a normalized solution distinct from 1 and 1071. Thus either endpoint would itself be a counterexample. This excludes every symmetric or asymmetric five-term construction with a known normalized solution at either endpoint.
 
-这把未解之处限定在两个端点已经是未知解的情形；它没有无条件否定五块模板的存在。此前针对指定一端为 $1071+47017z$ 的证明可见[固定前缀构造](./A136863-polynomial-lift.md)。
+Five blocks with two already unknown endpoints remain open. See also the earlier [fixed-prefix construction](./A136863-polynomial-lift.md) with endpoint terms $1071+47017z$.
 
-## 指数只需检查二十种
+## Twenty candidate exponent supports
 
-去掉最低次的单项式因子，设 $s_0=0<s_1<\cdots<s_4$。考虑所有在 $s_i+s_j=s_k+s_l$ 时同样满足 $f_i+f_j=f_k+f_l$ 的实向量 $f$。这些向量只能是 $f_i=\alpha+\beta s_i$。否则五点 $(s_i,f_i)$ 的凸包是二维的。取其任一条边上的所有支撑点，得到二至四个点组成的真子集。由露出这条边的线性泛函的最大值条件，如果该子集中的一对产生某个整数指数和，则这个和的每一个表示都来自该子集。因此对应的子多项式平方继承了各系数的合法性，而二、三、四块已全部被排除。[四块与二块排除](./A136863-polynomial-blocks.md)　[三块排除](./A136863-three-block-obstruction.md)
+Remove the lowest monomial factor so $s_0=0<s_1<\cdots<s_4$. Every vector satisfying $f_i+f_j=f_k+f_l$ whenever $s_i+s_j=s_k+s_l$ has the form $f_i=\alpha+\beta s_i$. Otherwise the convex hull of $(s_i,f_i)$ is two-dimensional. The points on any edge form a proper subset of two to four support points. A linear functional exposing the edge shows that any exponent sum formed within that subset has *all* its representations within the subset. Its subpolynomial thus inherits admissibility of all square coefficients, which has already been ruled out for two, three and four terms. [Two and four blocks](./A136863-polynomial-blocks.md) · [Three blocks](./A136863-three-block-obstruction.md)
 
-固定 $s_0=0$ 后，等和关系在四个变量上的行秩必为 3。不同的无序位置对若有相等的和，必形如 $s_a+s_b=s_c+s_d,\ a<c\le d<b$。从五个下标写出全部这种行，每组三个行用带符号的三阶子式求核。只保留严格递增的正核向量，再除以公因数；所得支撑恰有 20 种。这是所有可能支撑的上界，尚未假定它们都能实现合法多项式。
+With $s_0=0$, the equal-sum equations in four variables must have row rank three. Every nontrivial equality has the form $s_a+s_b=s_c+s_d,\ a<c\le d<b$. Enumerate these rows on the five indices. For each triple of rows use signed three-by-three minors to compute its kernel direction. Retain strictly increasing positive coordinates and divide out their common factor. Exactly 20 candidate supports result. Their realizability has not been assumed.
 
-## 每个系数的最低非零列
+## Lowest nonzero column in each coefficient
 
-把尾零数记为 $v_i$，去尾零后的个位记为 $d_i$。端点的平方合法给 $d_0=d_4=1$，其与邻块的独占交叉项给 $d_1=d_3=7$，而 $d_2$ 可为 1、4、7。第 $2s_1$ 次的 $p_1^2$、第 $2s_3$ 次的 $p_3^2$ 去尾后都以 9 结尾，因此必须分别有补项。由指数次序只能来自 $\{0,2s_1\}$ 和 $\{2s_3-s_4,s_4\}$。
+Write $v_i$ for the trailing-zero counts and $d_i$ for the stripped units digits. Endpoint squares force $d_0=d_4=1$, and the unique products with their neighbors give $d_1=d_3=7$; $d_2$ can be 1, 4 or 7. The squares of coefficients 1 and 3 at exponents $2s_1,2s_3$ have last nonzero digit 9 and require companion terms. By ordering, these can only come from $\{0,2s_1\}$ and $\{2s_3-s_4,s_4\}$, respectively.
 
-对每个余下的支撑和每个总指数 $r$，取所有 $s_i+s_j=r$ 的无序对 $i\le j$。达到最小尾零数 $v_i+v_j$ 的各对组成非空组 $G_r$。合法性要求
-
+For each remaining support and each $r$, take all unordered pairs $i\le j$ with $s_i+s_j=r$. Let $G_r$ be the nonempty subset attaining the least $v_i+v_j$. Then
 $$
-\sum_{(i,j)\in G_r}(2-[i=j])d_i d_j\bmod10\in D .
+ \sum_{(i,j)\in G_r}(2-[i=j])d_i d_j\bmod10\in D .
 $$
+Residue zero is allowed, since it can carry upwards. Enumerate the choices of $G_r$, imposing equality of weights inside the group and strictly greater weight outside. Adding an affine function of $s_i$ to $v_i$ preserves the groups, allowing the normalization $v_0=v_4=0$ with three real variables. The constraints are homogeneous. Any feasible solution can be scaled until each strict difference is at least 1, after which integer Fourier–Motzkin elimination tests feasibility exactly.
 
-余数 0 仍然保留，以允许向更高十进制位进位。每个 $G_r$ 可以枚举，组内权重相等，组外权重严格更大。向 $v_i$ 加上 $s_i$ 的仿射函数不改变任何组，故检验这些不等式时可规范为 $v_0=v_4=0$，只剩三个实变量。每种模式只含齐次等式与齐次严格不等式；若可行，将一个可行向量充分放大，所有严格差都至少为 1。以此转为非严格不等式后用整数 Fourier–Motzkin 消元，完全避免浮点误差。
+Only $s=(0,1,2,3,4)$ and $d_2=1$ survive. The columns admitting multiple representations have these lowest pairs:
 
-计算只留下 $s=(0,1,2,3,4)$、$d_2=1$。含多个位置对的各列中，达到最低尾零数的无序对分别为
-
-| $r$ | 所有最低对 |
+| $r$ | Lowest pairs |
 |---:|---|
 | 2 | $(0,2),(1,1)$ |
 | 3 | $(1,2)$ |
@@ -36,24 +34,22 @@ $$
 | 5 | $(2,3)$ |
 | 6 | $(2,4),(3,3)$ |
 
-第 2、6 行给出 $2v_1=v_0+v_2,\ 2v_3=v_2+v_4$；第 3 行给出 $v_1+v_2<v_0+v_3$。它们正好说明前后两段分别成等差，后公差比前公差多一个正整数 $H$。
+Rows 2 and 6 give $2v_1=v_0+v_2,\ 2v_3=v_2+v_4$; row 3 gives $v_1+v_2<v_0+v_3$. Thus the two consecutive progressions have common differences differing by a positive integer $H$.
 
-## 中部进位与末三位
+## The middle carries and the last three digits
 
-提出尾零数的公共仿射部分，再按已知的最低幂逐个除去平方各系数中的十进制尾零，下面九个整数必须全都合法，记 $T=10^H$：
-
+Factor out the common affine part of the trailing-zero exponents and remove the known lowest powers of ten from individual square coefficients. For $T=10^H$ all nine integers
 $$
-A^2,\quad 2AB,\quad B^2+2AC,\quad 2BC+2TAD_1,\quad
-C^2+2TBD_1+2T^2AE,\quad 2CD_1+2TEB,\quad
-D_1^2+2CE,\quad 2D_1E,\quad E^2 .
+ A^2,\quad 2AB,\quad B^2+2AC,\quad 2BC+2TAD_1,\quad
+ C^2+2TBD_1+2T^2AE,\quad 2CD_1+2TEB,\quad
+ D_1^2+2CE,\quad 2D_1E,\quad E^2
 $$
+must be admissible. Starting from units $(1,7,1,7,1)$, append allowed tens and then hundreds to each coefficient, retaining candidates whose nine output digits at that position are all allowed. Integer multiplication includes every carry. For $H\ge3$, $T\bmod1000=0$, so a single computation suffices.
 
-初始个位为 $(1,7,1,7,1)$。给每个未知系数添加一个许可的十位，仅保留上述九个整数的相应位也均合法的情形，继而添加百位。运算直接使用整数乘法，所以所有交叉项导致的十进制进位都已计入。$H\ge3$ 时 $T\bmod1000=0$，只须计算一遍。
-
-| $H$ | 唯一可行的末两位向量 | 可行的末三位向量 |
+| $H$ | Unique last-two-digit vector | Last-three-digit vectors |
 |---:|---|---|
-| 1 | $(71,47,11,47,71)$ | 无 |
-| 2 | $(71,17,71,17,71)$ | 无 |
-| $\ge3$ | $(71,17,71,17,71)$ | 仅 $(771,417,771,417,771)$ |
+| 1 | $(71,47,11,47,71)$ | None |
+| 2 | $(71,17,71,17,71)$ | None |
+| $\ge3$ | $(71,17,71,17,71)$ | Only $(771,417,771,417,771)$ |
 
-这给出开头三条结论。运行 `python a136863_five_blocks.py` 可复核 20 种支撑、唯一可行的尾零模式以及末三位证书。[独立精确程序](./a136863_five_blocks.py)　[OEIS 原题](https://oeis.org/A136863)
+This proves the three assertions. Run **python a136863_five_blocks.py** to reproduce the 20 supports, the unique trailing-zero pattern and the last-three-digit certificate. [Exact verifier](./a136863_five_blocks.py) · [OEIS problem](https://oeis.org/A136863)

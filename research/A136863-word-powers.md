@@ -1,55 +1,16 @@
-# A136863 中整数的十进制表示不能是重复词
+# A decimal word power cannot be a positive solution
 
-设 `D={0,1,4,7}`。一个整数与其平方若都只用 D 中的数字，就称其合格。
+Call an integer admissible if it and its square use only $D=\{0,1,4,7\}$. Repeating a nonzero word at least twice never gives an admissible integer, even with leading or trailing zeros in the word. We prove more: if an admissible positive integer $x$ ends in a nonzero digit and is written in $n\ge2p$ places (initial zeros allowed), its first $p$ digits cannot be $W$ while its final $2p$ digits are $WW$. The specified positions may overlap. [OEIS A136863](https://oeis.org/A136863)
 
-**定理。** 若一个非零十进制词 W 重复至少两次，所得整数不合格。W 的长度和重复次数均可任意，词中允许有前导零或末尾零。
+Let $B=10^p$ and let $w$ be the value of $W$. The units digit must be 1 since 4 and 7 square to final digits 6 and 9. Write $w^2=BH+L$, $0\le L<B$. Since $x\equiv(1+B)w\bmod B^2$, the lowest blocks of its square are $L$ and $T=(H+2L)\bmod B$. Both have admissible digits, $L\le7(B-1)/9$, and $L$ ends in 1.
 
-事实上，满足更弱首尾条件的情形也能排除。设合格的正整数 x 已去掉所有末尾零，其十进制表示（允许在最左侧补零）至少有 `2p` 位。如果它的前 p 位组成单词 W，那么它的后 `2p` 位不可能是 WW。首尾所指定的位置可以重叠。
+At the other end $z=x/10^{n-p}=w+e$ with $0\le e\le7/9$ and $w\le7(B-1)/9$. Thus
+$$
+ 0\le z^2/B-H=(L+2we+e^2)/B
+ \le(161B-112)/(81B)<2.
+$$
+Hence $G=\lfloor z^2/B\rfloor=\lfloor x^2/10^{2n-p}\rfloor$ is either $H$ or $H+1$ and has admissible digits. If $G=H$, the units of $G$ and $T$ differ by 2 modulo 10, impossible. If $G=H+1$, the units of $T$ exceed those of $G$ by 1 modulo 10. The only such ordered pair in $D$ is $(0,1)$, so $G$ ends in 0.
 
-## 最高一块与最低两块
+For $w=1$ one gets $T=2$, a contradiction. Otherwise let $a$ be the lowest nonzero digit above the units in $w$. Its digit $d$ gives $L\equiv1+2d\,10^a\bmod 10^{a+1}$. Admissibility forces $d=7$ and digit 4 at position $a$ of $L$. We obtain $T\equiv G+1+8\,10^a\bmod 10^{a+1}$. Adding 1 to $G$ causes no carry. Adding 8 at position $a$ changes its digit to one of $8,9,2,5$, all forbidden.
 
-反设这样的 x 存在。设 `B=10^p`，w 是 W 的数值。x 的个位只能是 1，因为 4、7 的平方分别以 6、9 结尾。因此 w 也以 1 结尾。写
-
-```
-w² = BH+L,       0≤L<B.
-```
-
-因为 `x≡w+Bw (mod B²)`，平方最右边的 p 位是 L，再往左的 p 位是
-
-```
-T = (H+2L) mod B.
-```
-
-两个块按 p 位补零后各位均在 D。因此 `L≤7(B−1)/9`，且 L 的个位是 1。
-
-记 x 的总长度为 n（包括约定补在最高侧的零），置 `z=x/10^(n−p)=w+e`。因为 e 的每个小数位至多为 7，有 `0≤e≤7/9`。单词 W 本身也满足 `w≤7(B−1)/9`。于是
-
-```
-0 ≤ z²/B − H
-  = L/B + (2we+e²)/B
- ≤ 7(B−1)/(9B) + 98(B−1)/(81B) + 49/(81B)
-  = (161B−112)/(81B) < 2.
-```
-
-因而 `G=⌊z²/B⌋` 只能是 H 或 H+1。它等于 `⌊x²/10^(2n−p)⌋`，是从 x² 删去低位得到的整数，各位均在 D。若 `G=H`，则 G 和 T 的个位相差 2（模 10），而 D 中没有这样的数对。因此 `G=H+1`。此时 T 的个位是 G 的个位加 1（模 10），D 中唯一连续的一对是 0 与 1，所以 G 的个位为 0。
-
-## 一个无法消除的禁用位
-
-若 `w=1`，有 `L=1,H=0,T=2`，立刻矛盾。否则设 a 是 w 在个位以上第一个非零数字 d 的下标。因为 W 有 p 位，`1≤a<p`。在模 `10^(a+1)` 的意义下，
-
-```
-w ≡ 1+d·10^a,
-L ≡ w² ≡ 1+2d·10^a.
-```
-
-因为 L 的第 a 位必须合法，`d∈{1,4,7}` 中只有 7 可以取，其加倍的个位是 4。于是
-
-```
-T ≡ H+2L ≡ G+1+8·10^a      (mod 10^(a+1)).
-```
-
-G 的个位为 0，加 1 不产生进位。因此 T 的第 a 位是 G 的第 a 位加 8 再模 10。分别从 0、1、4、7 出发，只会得到 8、9、2、5，这四个数字均禁用。矛盾。
-
-最后考虑任意重复词。若 W 有 j 个末尾零，写 `w=10^j u`。其 t 次重复得到 `10^j u(1+B+⋯+B^(t−1))`，去掉末尾零之后，就是把 u 左补零至 p 位再重复 t 次。对 `t≥2`，该数满足上述一个前缀 W 和两个后缀 W 的重叠条件，故不合格。全零词的重复结果为 0，确实合格。
-
-这一结论覆盖任意有限长度的整词幂。去尾后表示成非重复词的一般整数仍须另作分析。[OEIS A136863](https://oeis.org/A136863)
+Finally, if $w=10^j u$ with $u$ ending in a nonzero digit, $t$ repetitions have value $10^ju(1+B+\cdots+B^{t-1})$. Removing those trailing zeros leaves the $p$-digit zero-padded word for $u$ repeated $t$ times. For $t\ge2$ the prefix and suffix contradiction applies. Repetition of an all-zero word gives the admissible value 0.

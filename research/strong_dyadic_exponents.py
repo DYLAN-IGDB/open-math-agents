@@ -1,4 +1,4 @@
-"""精确计算固定奇数 m 的全部强伪完全指数 a，其中 N=m*2**a。"""
+"""Find all exponents a for which N=m*2**a is strongly pseudoperfect, for fixed odd m."""
 
 import argparse
 from functools import lru_cache
@@ -11,9 +11,9 @@ def divisors(n):
 
 
 def exponent_pattern(m):
-    """返回 (每对层的接受标记, 循环起点)。每项依次对应指数 2k-1、2k。"""
+    """Return the acceptance flags and cycle start. Each pair of flags refers to exponents 2k-1 and 2k, respectively."""
     if m < 1 or m % 2 == 0:
-        raise ValueError("m 必须是正奇数")
+        raise ValueError("m must be a positive odd integer")
     factors = divisors(m)
     bound = sum(factors)
     sums = {(0, 0)}
@@ -48,7 +48,7 @@ def exponent_pattern(m):
 
 def accepts(pattern, a):
     if a < 0:
-        raise ValueError("指数必须非负")
+        raise ValueError("The exponent must be nonnegative")
     flags, start = pattern
     k = (a + 1) // 2
     if k >= len(flags):
@@ -76,7 +76,7 @@ def describe(m):
         if accepts(pattern, a) != direct_check(m, a):
             raise AssertionError((m, a))
     tail = [accepts(pattern, first + i) for i in range(period)]
-    # 缩短输出周期，并将周期起点向前移到可证实的最早位置。
+    # Shorten the output period and move its starting point back as far as the data certify.
     for candidate in range(1, period + 1):
         if period % candidate == 0 and all(
             tail[i] == tail[i % candidate] for i in range(period)

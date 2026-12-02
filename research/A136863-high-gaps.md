@@ -1,23 +1,23 @@
-# 无相邻非零位时的最高位约束
+# Leading constraints when nonzero digits are isolated
 
-设 `v>1` 的个位非零，`v` 与 `v²` 只使用十进制数字 `D={0,1,4,7}`，且 `v` 没有两个非零数字相邻。令 `h` 为最高位指数，`a` 为最低正非零指数，`b` 为从最高位到第二个非零位的距离。从最高位向右数的位置称为距离，最高位距离为 0；超出整数低端的数位按零处理。
+Let $v>1$ have nonzero units, and suppose $v,v^2$ use $D=\{0,1,4,7\}$ and $v$ has no adjacent nonzero digits. Let $h$ be the leading exponent, $a$ the first positive nonzero exponent, and $b$ the distance from the leading digit to the next nonzero digit. Count distances from the leading digit, starting at zero; supply zeros beyond the units.
 
-**纸笔结论。** 最高两个非零数字依次为 1、7。距最高位 `2b−1` 处的输入数字必为 1，距最高位 `2b` 处必为 0。最高 1 和这个强制的内部 1 之间，所有非零数字都是 7。结合另文从低位得到的关系，有 `h≥2(a+b)`。若整个数恰有三个数字 1，则等号成立，其他非零数字全部为 7。[低位推导](./A136863-gaps.md)
+**Proposition.** The two highest nonzero digits are 1 and 7. The input digit at distance $2b-1$ is 1 and that at distance $2b$ is zero. Between the leading 1 and this forced internal 1 all nonzero digits are sevens. In combination with the low-end constraints, $h\ge2(a+b)$. If there are exactly three ones, equality holds and all other nonzero digits are sevens. [Low-end proof](./A136863-gaps.md)
 
-最高数字若为 7，则 `7≤v/10^h<70/9`，平方的最高两位在 49 到 60 之间，均含禁用数字。若最高位为 4，其下一位为零；把其后所有许可的位置尽可能填 7，得 `4≤v/10^h≤4+7/99`。该区间内的数平方均以 16 开头。故最高位为 1。
+A leading 7 gives $7\le v/10^h<70/9$, with square integer part between 49 and 60, all forbidden. A leading 4 is followed by zero and the nonadjacency condition gives $4\le v/10^h\le4+7/99$, whose squares begin with 16. Hence the leading digit is 1.
 
-写 `v/10^h=1+s`，其中 `s=10^(−b)(d+ε)`，`d∈{1,4,7}`，`b≥2`。由于 `d` 后有一个零且非零位不能相邻，`0≤ε≤7/99`。`(1+s)²` 乘 `10^b` 后，其相对 `10^b+2d` 的余量是 `2ε+(d+ε)²/10^b<1`。该列的数字是 `2d mod 10`，从而 `d=7`。
+Write $v/10^h=1+s,\ s=10^{-b}(d+\varepsilon)$, with $d\in\{1,4,7\}$ and $b\ge2$. The zero after $d$ and nonadjacency give $0\le\varepsilon\le7/99$. The excess of $10^b(1+s)^2$ above $10^b+2d$ is $2\varepsilon+(d+\varepsilon)^2/10^b<1$. Thus $2d\bmod10$ must be allowed, giving $d=7$.
 
-记 `X=⌊10^(2b)s⌋`，`f=10^(2b)s−X`。把平方截取到距最高位 `2b` 的位置，得到整数
-```
-10^(2b) + 2X + C,     C = ⌊(7+ε)² + 2f⌋.
-```
-这里 `(7+ε)²<50` 且 `f≤70/99`，于是 `C∈{49,50,51}`。由于 `b≤h`，上式为合格平方的高位截断。设 `B` 为 `X` 的个位。如果 `B≠0`，则 `X` 的十位为零，后面的第一位小数也为零。后者给出 `f≤7/99`，所以 `C≤50`。对 `B=1,4,7`，`2B+C` 的十位均为 5 或 6，矛盾。因此 `B=0`。于是 `C=49` 也不可能，其个位是 9。对 `C=50,51`，若 `X` 的十位为 `A`，则平方截断的十位是 `(2A+5) mod 10`，只有 `A=1` 合格。这就确定了距离 `2b−1` 和 `2b` 的两位。
+Let $X=\lfloor10^{2b}s\rfloor,\ f=10^{2b}s-X$. Truncation of the square at distance $2b$ gives
+$$
+ 10^{2b}+2X+C,\qquad C=\lfloor(7+\varepsilon)^2+2f\rfloor.
+$$
+Since $(7+\varepsilon)^2<50$ and $f\le70/99$, we have $C\in\{49,50,51\}$. The truncation is admissible, since $b\le h$. Write $B$ for the units of $X$. If $B\ne0$, the tens digit of $X$ and its following fractional digit are both zero. Thus $f\le7/99$, giving $C\le50$. For $B=1,4,7$, the tens of $2B+C$ are 5 or 6. Consequently $B=0$. Now $C=49$ has forbidden units. For $C=50,51$, if $A$ denotes the tens of $X$, the output tens are $(2A+5)\bmod10$, allowed only for $A=1$. This fixes the two positions asserted.
 
-最后，`2s` 中每个数位至多为 8。确实，每个孤立输入位加倍只会产生一位或两位，这些小块不重叠。又 `s²<50·10^(−2b)`，加上 `s²` 最远只能向高位进到距离 `2b−2` 处：一个不大于 8 的数字即使收到进位 1 也不会再进位。因此在距离 1 至 `2b−3` 的每个非零输入位，平方相应位必须为该位加倍的个位，故输入位为 7。距离 `2b−2` 的输入位邻接前述强制 1，故为 0。按从低位数的指数，最大内部 1 位于 `h−2b+1`，最小内部 1 位于 `2a+1`，得到所述不等式及等号情形。
+Every digit of $2s$ is at most 8: doubling isolated digits produces one- or two-digit blocks that do not overlap. Since $s^2<50\cdot10^{-2b}$, adding it can propagate a carry at most as far as distance $2b-2$; a digit at most 8 cannot propagate a further incoming 1. At each nonzero input position at distance 1 through $2b-3$, the corresponding square digit is therefore the units digit of its double, so the input digit must be 7. Distance $2b-2$ is adjacent to the forced 1 and is zero. The highest internal 1 has exponent $h-2b+1$, and the lowest has exponent $2a+1$. This proves the inequality and its equality case.
 
-## 对前导零段的有限证书
+## Finite certificates for the initial zero run
 
-这个区间检验不限制总长度。若从高位看已选输入前缀为 `P`，则未来尾部在同一尺度上最多为 `7/99`（前缀末位非零）或 `70/99`（前缀末位为零）。设此上界为 `r`。若某个后代的平方合格，则它截去未来的两倍位数以后，必是区间 `[P²,(P+r)²]` 中的一个合格整数。程序用纯整数运算求不小于 `P²` 的第一个合格整数；该整数越过区间上端时，所有后代同时被排除。
+For a prefix $P$ the remaining tail, at the scale of $P$, is at most $r=7/99$ when the last digit is nonzero or $r=70/99$ when it is zero. The truncated square of any admissible descendant must therefore be an allowed integer in $[P^2,(P+r)^2]$. The exact test computes the least admissible integer at least $P^2$ and prunes the entire branch if it exceeds the upper endpoint.
 
-从已确定的前缀 `10^b+7` 出发，对 `2≤b≤16` 的每棵树逐层展开至完全为空，均未出现合格平方。最大的一棵（`b=16`）共检查 280,975 个前缀，深度计数到 115 时工作队列为空。因此假想的无相邻非零位反例必须满足 `b≥17`，最高 1 与其次的 7 之间至少有 16 个零。运行 `python a136863_nonadjacent.py` 可复核。更大的 `b` 以及整个无相邻位族的非存在性仍未解决。
+Starting from $10^b+7$ for every $2\le b\le16$, the prefix trees all became empty without finding an admissible square. For the largest tree, $b=16$, 280,975 prefixes were examined and the queue was empty by depth 115. Thus a nonadjacent counterexample must have $b\ge17$, with at least 16 zeros before its first 7. Run **python a136863_nonadjacent.py** to reproduce the calculation. Larger $b$ and the full nonadjacent family remain open.

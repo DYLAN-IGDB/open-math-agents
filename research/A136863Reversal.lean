@@ -110,7 +110,7 @@ private theorem reversed_allowed {x y h : Nat} (rev : DecimalReversal x y h)
   · rw [above_top rev.yUpper (by omega : h<j)]
     exact Or.inl rfl
 
-/-- 若 x>1 且 x 和 x² 的每一位都合法，则其十进制反转 y 的平方含禁用位。 -/
+/-- If x > 1 and x and its square have only allowed digits, the square of its decimal reversal y has a forbidden digit. -/
 theorem reversal_exclusion {x y h : Nat} (rev : DecimalReversal x y h)
     (hn : 1 < x) (hx : Admissible x) (hsx : Admissible (x^2)) :
     ¬ Admissible (y^2) := by
@@ -175,7 +175,7 @@ theorem reversal_exclusion {x y h : Nat} (rev : DecimalReversal x y h)
   rw [←repr] at bad
   exact bad.elim (fun f => f (hsy _)) (fun f => f (hsy _))
 
-/-- 对有 h+1 位的正回文数，若原数和平方均合格，则原数等于 1。 -/
+/-- A positive decimal palindrome of h+1 digits with admissible input and square equals 1. -/
 theorem positive_palindrome {x h : Nat} (pal : DecimalReversal x x h)
     (hx : Admissible x) (hsq : Admissible (x^2)) : x=1 := by
   have hp := Nat.pow_pos (n:=h) (by decide : 0<(10:Nat))
@@ -184,10 +184,10 @@ theorem positive_palindrome {x h : Nat} (pal : DecimalReversal x x h)
   · exact (reversal_exclusion pal hn hx hsq hsq).elim
   · omega
 
-/-- 采用通常的十进制表示，并把 0 作为一位回文数。 -/
+/-- Decimal palindrome in the usual representation, including zero as a one-digit palindrome. -/
 def DecimalPalindrome (x : Nat) : Prop := x=0 ∨ ∃ h, DecimalReversal x x h
 
-/-- 回文子情形的完整分类，包括零和两个方向。 -/
+/-- Classification of the palindromic case in both directions, including zero. -/
 theorem palindrome_classification {x : Nat} (pal : DecimalPalindrome x) :
     Admissible x ∧ Admissible (x^2) ↔ x=0 ∨ x=1 := by
   constructor

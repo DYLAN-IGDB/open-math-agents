@@ -1,4 +1,4 @@
-"""穷尽四阶模三半幻方；仅使用 Python 标准库。"""
+"""Exhaust order-four semimagic squares modulo three using the Python standard library."""
 
 from itertools import permutations, product
 
@@ -11,7 +11,7 @@ def encode(digits):
 
 
 def check_order_four():
-    # 前九位是左上 3×3，末位是公共行列和。分成两个五位数以复用加法表。
+    # The first nine digits encode the top-left 3x3 block and the last encodes the common row and column sum. Splitting into halves allows reuse of the addition table.
     halves = list(product(range(3), repeat=5))
     half_base = len(halves)
     addition = [

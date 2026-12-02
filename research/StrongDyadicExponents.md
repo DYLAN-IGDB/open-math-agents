@@ -1,59 +1,59 @@
-# 固定奇数因子时，一次判定全部强伪完全指数
+# Deciding all strongly pseudoperfect exponents for a fixed odd factor
 
-固定一个正奇数 \(m\)，定义
-\[
-E_m=\{a\ge0:\ m2^a\text{ 有一组互补封闭、总和为 }2m2^a\text{ 的正因数}\}.
-\]
-原论文第 38 问关注 \(m=15\)；这个特例已有显式构造。其后续问题问哪些奇数 \(m\) 使所有充分大的指数成立，以及能否从指定指数起全部成立。[原论文](https://arxiv.org/html/2312.11661v4#Thmtheorem38) · [第 38 问现有解答及后续问题](https://www.trureturing.org/research/mccormack-zelinsky-2023-question-38/)
+Fix a positive odd integer $m$ and define
+$$
+E_m=\{a\ge0:\ m2^a\text{ has a complement-closed set of positive divisors of sum }2m2^a\}.
+$$
+Question 38 in the original paper concerns $m=15$, for which an explicit construction is available. The follow-up asks which odd $m$ work for every sufficiently large exponent, and whether all exponents starting at a specified threshold work. [Original paper](https://arxiv.org/html/2312.11661v4#Thmtheorem38) · [Solution of Question 38 and follow-up questions](https://www.trureturing.org/research/mccormack-zelinsky-2023-question-38/)
 
-**定理。** 对任意输入 \(m\)，以下只用 \(m\) 的正因数的有限判据精确给出整个 \(E_m\)。它给出的集合都是最终周期集，能判断 \(E_m\) 是否余有限。若是，还能求出从哪个最小指数起全部成立。这个结论给出有效的必要充分条件；哪些奇数可用简单的整除条件刻画仍是另一个问题。
+**Theorem.** Given $m$, a finite criterion using only the positive divisors of $m$ determines the entire set $E_m$. This set is eventually periodic. The criterion decides whether $E_m$ is cofinite and, if so, finds the least exponent from which all exponents work. This gives an effective necessary and sufficient condition. A simple characterization by divisibility of the odd factor is a separate question.
 
-## 把因数分层
+## Layers of divisors
 
-令 \(B=\sigma(m)\)。每个 \(m2^a\) 的因数唯一写作 \(2^i d\)，其中 \(0\le i\le a,\ d\mid m\)。设第 \(i\) 层选中的奇因数集合为 \(U_i\)，记 \(s_i=\sum_{d\in U_i}d\)。互补封闭恰好要求
-\[
+Put $B=\sigma(m)$. Every divisor of $m2^a$ has a unique expression $2^i d$ with $0\le i\le a,\ d\mid m$. Let $U_i$ be the set of odd parts selected in layer $i$ and put $s_i=\sum_{d\in U_i}d$. Closure under complementation means precisely that
+$$
 U_{a-i}=U_i^*,\qquad U^*=\{m/d:d\in U\}.
-\]
-所需的总和条件 \(\sum_i 2^i s_i=2^{a+1}m\) 又等价于存在整数进位
-\[
+$$
+The required sum $\sum_i 2^i s_i=2^{a+1}m$ is equivalent to the existence of integer carries satisfying
+$$
 c_0=0,\qquad c_i+s_i=2c_{i+1}\ (0\le i\le a),\qquad c_{a+1}=m .
-\]
-正向构造中 \(c_i=(\sum_{j<i}2^js_j)/2^i\)；总和正好时，右端是整数，因为尚未加入的项和目标总数均能被 \(2^i\) 整除。反向蕴含由等式乘 \(2^i\) 后相加消项。由于 \(0\le s_i\le B\)，从 \(c_0=0\) 归纳得 \(0\le c_i\le B\)。
+$$
+In the forward direction take $c_i=(\sum_{j<i}2^js_j)/2^i$. When the total is correct this is an integer, since both the target and every term still to come are divisible by $2^i$. Conversely, multiply each carry equation by $2^i$ and sum to telescope. Since $0\le s_i\le B$, induction from $c_0=0$ gives $0\le c_i\le B$.
 
-## 从两边同时读
+## Reading from both ends
 
-一次选低、高两层。状态 \((p,q)\) 分别是尚未处理区间的左、右边界进位。初始状态为 \((0,m)\)。对每一个 \(U\subseteq\operatorname{Div}(m)\)，令 \(u=\sum U,\ v=\sum U^*\)，加入一条有向边
-\[
+Choose one low and one high layer at each step. State $(p,q)$ records the left and right boundary carries of the unprocessed interval. Start at $(0,m)$. For every $U\subseteq\operatorname{Div}(m)$ put $u=\sum U,\ v=\sum U^*$ and include the directed edge
+$$
 (p,q)\ \longrightarrow\ \big((p+u)/2,\ 2q-v\big)
-\]
-当且仅当这两个新分量都是区间 \([0,B]\) 中的整数。每条边选定低层 \(U\) 与对应的高层 \(U^*\)。反之，任一互补封闭表示也逐对给出一条这样的路径。不同层的 \(2\) 进赋值不同，选取时不存在因数重复。
+$$
+precisely when its two new components are integers in $[0,B]$. The edge selects $U$ for the lower layer and $U^*$ for the upper. Conversely, each complement-closed representation determines such a path, pair by pair. Layers have distinct $2$-adic valuations, so no divisor occurs twice.
 
-令 \(S_0=\{(0,m)\}\)，并将 \(S_{k+1}\) 定为 \(S_k\) 所有一步后继的并集。处理 \(k\) 对层之后有两种收尾方式。
+Let $S_0=\{(0,m)\}$ and take $S_{k+1}$ to be the union of all one-step successors of $S_k$. After processing $k$ pairs of layers there are two possible closing conditions.
 
-- 若 \(a=2k-1\)，所有层都已处理。恰当的条件是 \(S_k\) 含一个 \(p=q\) 的状态。
-- 若 \(a=2k\)，还剩居中一层。恰当的条件是 \(S_k\) 中某个状态满足 \(2q-p\in H\)，其中 \(H=\{\sum U:U=U^*\}\)。计算 \(H\) 时每个互补因数对取整对，遇到平方根只计一次。
+- If $a=2k-1$, all layers are processed. Exactly the states in $S_k$ with $p=q$ can close.
+- If $a=2k$, one central layer remains. A state in $S_k$ can close precisely when $2q-p\in H$, where $H=\{\sum U:U=U^*\}$. To compute $H$, take each complementary pair as a whole, counting a square root once.
 
-在 \(k=0\) 时仅采用第二条，对应 \(a=0\)。这些条件给出的既是必要性也是充分性，因为从两端选好的层可以直接拼成具有指定总和的因数集。
+When $k=0$ only the second rule applies, corresponding to $a=0$. The conditions are sufficient as well as necessary because the layers chosen at both ends combine to give a divisor set with the specified sum.
 
-## 为什么只需有限次迭代
+## Finiteness of the calculation
 
-共有至多 \((B+1)^2\) 个状态，故整个可达集合 \(S_k\) 最多有 \(M=2^{(B+1)^2}\) 个可能值。在 \(S_0,\ldots,S_M\) 中必有 \(S_i=S_j\ (i<j)\)。后继运算确定，于是对所有 \(t\ge0\) 有 \(S_{i+t}=S_{j+t}\)。从 \(k=i\) 起，每一种收尾条件都以 \(j-i\) 为周期，所得指数以 \(2(j-i)\) 为周期。判定余有限等价于在这一整圈内，每个集合都满足两种收尾条件。若要求从给定 \(a_0\) 起全部成立，再检查 \(a\ge a_0\) 的有限前段即可。实际计算在第一次遇到重复集合时停止。
+There are at most $(B+1)^2$ states, so the reachable set $S_k$ takes at most $M=2^{(B+1)^2}$ distinct values. Among $S_0,\ldots,S_M$ there must be $S_i=S_j\ (i<j)$. Successors are determined by the set, so $S_{i+t}=S_{j+t}$ for every $t\ge0$. From $k=i$ on, both closing tests repeat with period $j-i$, giving period $2(j-i)$ in the exponent. Cofiniteness means that both closing tests hold for every set in a full cycle. To test whether every exponent from $a_0$ on works, also check the finite initial segment with $a\ge a_0$. In practice the computation stops at the first repeated reachable set.
 
-## 完整例子
+## Complete examples
 
-| 奇数 \(m\) | 全部允许指数 \(E_m\) |
+| Odd factor $m$ | All admissible exponents $E_m$ |
 |---:|---|
-| 3 | \(\{1\}\) |
-| 9 | \(\{2\}\cup\{a:a\ge6\}\) |
-| 15 | \(\{a:a\ge2\}\) |
-| 21 | \(\{2\}\cup\{a:a\ge4\}\) |
-| 25 | 所有 \(a\ge8\) 的偶数 |
-| 27 | \(\{3\}\cup\{a:a\ge5\}\) |
-| 33 | \(\{a:a\ge5\}\) |
-| 35 | 所有 \(a\ge5\) 的奇数 |
-| 39 | \(\{a:a\ge2\}\) |
-| 45 | \(\{1\}\cup\{a:a\ge4\}\) |
+| 3 | $\{1\}$ |
+| 9 | $\{2\}\cup\{a:a\ge6\}$ |
+| 15 | $\{a:a\ge2\}$ |
+| 21 | $\{2\}\cup\{a:a\ge4\}$ |
+| 25 | Every even $a\ge8$ |
+| 27 | $\{3\}\cup\{a:a\ge5\}$ |
+| 33 | $\{a:a\ge5\}$ |
+| 35 | Every odd $a\ge5$ |
+| 39 | $\{a:a\ge2\}$ |
+| 45 | $\{1\}\cup\{a:a\ge4\}$ |
 
-这些行一直覆盖到无限大的指数，来自可达集合的精确重复。用一百万以内的底数研究一般幂封闭问题时，底数与指数是另一对变量；这里固定的是奇数因子 \(m\)。
+Each row covers arbitrarily large exponents because it follows from exact repetition of the reachable set. Here the odd factor $m$ is fixed. The separate calculation on bases up to one million addressing general power closure varies the base and its power exponent instead.
 
-执行 `python strong_dyadic_exponents.py 3 9 15 21 25 27 33 35 39 45` 可复算。输出四元组依次给出周期开始位置、最小尾周期、该位置以前的所有允许指数、此后的允许剩余类。程序另外直接生成实际整数的全部互补因数对，对 \(0\le a\le8\) 独立比较。[标准库复算程序](./strong_dyadic_exponents.py)
+Run `python strong_dyadic_exponents.py 3 9 15 21 25 27 33 35 39 45` to reproduce the table. The four entries of each output give the start of periodicity, the least eventual period, the accepted exponents before that point, and the accepted residue classes thereafter. The program separately generates complementary divisor pairs of the actual integers and checks all $0\le a\le8$ directly. [Standard-library verifier](./strong_dyadic_exponents.py)

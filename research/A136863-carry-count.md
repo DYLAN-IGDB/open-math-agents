@@ -1,39 +1,26 @@
-# 合法平方中有多少列乘积必须相遇
+# How many product pairs in an admissible square must be close?
 
-设 \(x>0\) 及 \(x^2\) 的十进制数字都在 \(D=\{0,1,4,7\}\)。以个位为下标零，记输入数字为 \(d_i\)，非零位数为 \(s\)，输入各位数字之和为 \(W\)。每个无序非零位对 \(p=(i,j)\)，\(i\le j\)，在平方的第 \(r=i+j\) 列贡献 \(w_p=d_i^2\)（\(i=j\)）或 \(w_p=2d_i d_j\)（\(i<j\)）。两个不同位对可能贡献于同一列。下面统计有其它乘积靠近的**位对数**，同一个位对最多计一次。
+Suppose the decimal digits of $x>0$ and $x^2$ belong to $D=\{0,1,4,7\}$. Write $d_i$ for the input digit at position $i$, with the units at zero. Let $s$ count nonzero digits and $W$ be their sum. Each unordered pair $p=(i,j)$ of nonzero positions, $i\le j$, contributes to column $r=i+j$. Its weight is $d_i^2$ for $i=j$ and $2d_i d_j$ otherwise. The following counts are of pairs, each counted at most once.
 
-**定理。** 令 \(u,v\) 分别为数字 1、7 的个数。
+**Theorem.** Let $u,v$ count digits 1 and 7, respectively.
 
-1. 至少 \(\binom{s+1}{2}-u-uv-W^2/900\) 个位对满足：另有一个位对贡献于第 \(r-2,r-1,r\) 列之一。因此这样的位对至少有 \((44/225)s^2-1/4\) 个。
-2. 至少 \(\binom{s}{2}-uv-W^2/180\) 个位对满足：另有一个位对贡献于第 \(r-1,r,r+1\) 列之一。因此这样的位对至少有 \((5/36)s^2-s/2\) 个。
+1. At least $\binom{s+1}{2}-u-uv-W^2/900$, hence at least $(44/225)s^2-1/4$, pairs have another pair in column $r-2,r-1$, or $r$.
+2. At least $\binom{s}{2}-uv-W^2/180$, hence at least $(5/36)s^2-s/2$, pairs have another pair in column $r-1,r$, or $r+1$.
 
-上述界适用于任意长度、任意首尾形状。第一条只向低位和本列找另一个位对，第二条把半径缩到一列。
+These bounds allow arbitrary length and arbitrary leading and trailing digits. The first looks only backwards or in the same column. The second uses a radius of one.
 
-**进位总量。** 记 \(C_j=\sum_{p:\,r_p=j}w_p\)，即第 \(j\) 列所有原始乘积贡献的总和（等价地，\(C_j=\sum_{i+k=j}d_i d_k\)）。记 \(c_j\) 为从低位进入第 \(j\) 列的进位，\(e_j\) 为平方的第 \(j\) 位，\(c_0=0\)。把等式 \(10c_{j+1}=C_j+c_j-e_j\) 对所有列求和。各数位与进位最终都为零，且 \(\sum_j C_j=W^2\)，故
+**Total carry.** Let $C_j=\sum_{i+k=j}d_i d_k$ be the raw column sum, $c_j$ the incoming carry, and $e_j$ the output digit. Summing $10c_{j+1}=C_j+c_j-e_j$, using $c_0=0$, eventual vanishing, and $\sum C_j=W^2$, gives
+$$
+ 9\sum_jc_j=W^2-\sum_j e_j\le W^2.
+$$
 
-\[
-9\sum_j c_j=W^2-\sum_j e_j\le W^2 .
-\]
+**First bound.** The possible weights are $1,16,49$ on the diagonal and $2,8,14,32,56,98$ off it. Only 1 and 14 have allowed units. Suppose the weight is neither, and there is no other pair in $[r-2,r]$. Column $r$ must receive $c_r\ge1$. This is impossible if $r<2$. Otherwise two empty preceding columns give $c_r=\lfloor c_{r-2}/100\rfloor$, hence $c_{r-2}\ge100$. The isolated pairs have distinct columns, so the total-carry bound allows at most $W^2/900$ of them. Exactly $u+uv$ pairs have weights 1 or 14. Subtraction from $\binom{s+1}{2}$ gives the first estimate. Use $u(v+1)\le(s+1)^2/4$ and $W\le7s$ for the simpler form.
 
-**第一条的证明。** 所有可能的原始贡献值是
+**Second bound.** Consider off-diagonal pairs and remove the $uv$ of weight 14. For each remaining $w=2,8,32,56,98$, the last two digits of both $w$ and $w+1$ include a forbidden digit, with a leading zero supplied if needed. If there is no other pair in $[r-1,r+1]$, the two output digits starting at $r$ represent $(w+c_r)\bmod100$. Thus $c_r\ge2$, and the empty preceding column forces $c_{r-1}\ge20$. Distinct isolated pairs again use distinct carries, giving at most $W^2/180$ exceptions. Finally $v\le s-u$ and $W\le7s-6u$, and
+$$
+ \frac{s(s-1)}2-u(s-u)-\frac{(7s-6u)^2}{180}
+ =\frac{5s^2}{36}-\frac{s}{2}+\frac45\left(u-\frac{s}{3}\right)^2 .
+$$
+Dropping the last square completes the proof.
 
-\[
-1,16,49\quad(i=j), \qquad 2,8,14,32,56,98\quad(i<j).
-\]
-
-其中只有 1、14 的个位合法。设 \(p\) 的贡献不在这两种之内，且在 \([r-2,r]\) 没有另一位对。此时本列的原始贡献仅为 \(w_p\)。为使个位合法，必须有 \(c_r\ge1\)。若 \(r<2\)，初始进位和此前各列贡献均为零，直接矛盾。若 \(r\ge2\)，其前两列均空，所以 \(c_r=\lfloor c_{r-2}/100\rfloor\)，即 \(c_{r-2}\ge100\)。每个这样的孤立位对所在列不同，所用的 \(c_{r-2}\) 也不同。由总量恒等式，它们的个数至多为 \(W^2/900\)。
-
-其余情形中，贡献为 1、14 的位对一共只有 \(u+uv\) 个。位对总数是 \(\binom{s+1}2\)，故得第一条精确下界。再用 \(u(v+1)\le(s+1)^2/4\) 及 \(W\le7s\) 即得简式。
-
-**第二条的证明。** 只考察 \(i<j\) 的位对，略去其中 \(uv\) 个贡献为 14 的位对。其余贡献为 \(w=2,8,32,56,98\)。对这五个数，\(w\) 及 \(w+1\) 的最后两位都至少含一个禁用数字（不足两位补零）。设在 \([r-1,r+1]\) 没有另一位对。因为下一列为空，平方从第 \(r\) 列起的两位就是 \((w+c_r)\bmod100\)。故必有 \(c_r\ge2\)。上一列也为空，因而 \(c_{r-1}\ge20\)。孤立位对的 \(r\) 互异，总量恒等式将它们的个数限制在 \(W^2/180\) 以内。
-
-最后，\(v\le s-u\)，\(W\le7s-6u\)。把这两个上界代入精确下界，整理为
-
-\[
-\frac{s(s-1)}2-u(s-u)-\frac{(7s-6u)^2}{180}
-=\frac{5s^2}{36}-\frac{s}{2}+\frac45\left(u-\frac{s}{3}\right)^2.
-\]
-
-去掉平方项即得结论。∎
-
-一般情形的缺口在于，稠密的输入支撑可以在相同或相邻列产生很多乘积。上述下界说明合法平方必须有多少位对受到其它位对影响；若要由此证明原猜想，还需要控制这些列相遇时的具体贡献值和进位方向。[原问题](https://oeis.org/A136863)
+Dense supports can meet both lower bounds through many products in identical or neighboring columns. The bounds alone do not control the actual weights and directions of carries at these encounters. [Original problem](https://oeis.org/A136863)

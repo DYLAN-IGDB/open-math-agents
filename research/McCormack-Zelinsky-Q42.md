@@ -1,25 +1,25 @@
-# 同时近完全且强伪完全的数
+# Integers that are both near-perfect and strongly pseudoperfect
 
-**最小例子是 \(174592=2^9\cdot11\cdot31\)。** 有 \(\sigma(n)=1023\cdot12\cdot32=392832\)，故 \(\sigma(n)-2n=43648=n/4\)。从全部真约数中删去 \(43648\)，其余真约数之和等于 \(n\)，证明它近完全。
+**The least example is $174592=2^9\cdot11\cdot31$.** We have $\sigma(n)=1023\cdot12\cdot32=392832$ and therefore $\sigma(n)-2n=43648=n/4$. Deleting $43648$ from the set of all proper divisors leaves a sum of $n$, which proves near-perfection.
 
-另从全部正约数中删去七对
-\[
+For a second representation, delete the following seven pairs from all positive divisors.
+$$
 (8,21824),(22,7936),(32,5456),(62,2816),
 (64,2728),(124,1408),(176,992).
-\]
-每一对的乘积是 \(174592\)，七对之和恰为 \(43648\)。因此余下的 26 个正约数在互补下封闭，总和为 \(392832-43648=349184=2n\)，证明它强伪完全。
+$$
+The two entries of each pair have product $174592$. The fourteen entries sum to $43648$. The remaining 26 positive divisors form a complement-closed set of sum $392832-43648=349184=2n$, proving strong pseudoperfection.
 
-最小性也可复算。对每个 \(m\le174592\) 由约数筛计算 \(T=\sigma(m)-2m\)。近完全恰要求 \(0<T<m\) 且 \(T\mid m\)，严格小于条件用于保证删去的是真约数。满足条件的共有 37 个。对每个候选，从零开始逐对计算可删总和：处理权重 \(w=d+m/d\) 时，把每个已有和 \(a\) 的 \(a+w\) 加入，超过 \(T\) 的可丢弃；自配平方根只计一次。由处理对数归纳，这一步穷尽所有互补闭集。37 个候选之中，只有 \(m=174592\) 能删去恰好 \(T\)。存在性只需上面七对；最小性另由这段有限判定给出。[约数筛与证书](./mccormack_zelinsky_examples.py)
+To verify minimality, compute $T=\sigma(m)-2m$ by a divisor sieve for each $m\le174592$. Near-perfection is equivalent to $0<T<m$ and $T\mid m$, with strict inequality ensuring that the deleted divisor is proper. Exactly 37 integers qualify. For each candidate start with the attainable deletion sum zero and process the complementary orbits one at a time. For each weight $w=d+m/d$ and each old sum $a$ also retain $a+w$, discarding sums greater than $T$. Count a fixed square root once. Induction on the number of processed orbits shows that this finds every complement-closed deletion set. Among the 37 candidates only $m=174592$ admits a deletion of sum $T$. The displayed pairs prove existence independently of the minimality computation. [Divisor sieve and certificate](./mccormack_zelinsky_examples.py)
 
-## 邻近问题中两种删法的区别
+## Two deletion conditions in a related question
 
-Aryan 等人的论文第 4 节称，同时具有强伪完全性与 2-near perfect 性，等价于能从全部约数中恰删一对互补约数而余和为 \(2n\)。按该文对这两种性质的定义，\(36\) 就能反驳这个等价。它的全部约数和为 \(91\)，删 \(1,18\) 后总和为 \(72\)，故符合 2-near perfect 条件；又有互补闭集 \(\{1,36,2,18,3,12\}\)，总和同为 \(72\)。若仅删一对互补约数，和必须为 \(19\)、积为 \(36\)，但相应判别式 \(19^2-4\cdot36=217\) 不是平方。该文命题 3 本身已列出 \(36\) 的第一种删法。此例说明为何第 42 问的两种性质必须分别核对。[论文第 4 节及表 2](https://math.colgate.edu/~integers/y61/y61.pdf#page=14)
+Section 4 of a paper by Aryan and coauthors asserts that being both strongly pseudoperfect and 2-near perfect is equivalent to being able to remove exactly one complementary pair from all divisors and leave sum $2n$. Under the paper's definitions, $36$ is a counterexample to this equivalence. Its divisors sum to $91$. Removing $1,18$ leaves sum $72$ and establishes 2-near perfection. The complement-closed set $\{1,36,2,18,3,12\}$ also has sum $72$. A single deleted pair would have to have sum $19$ and product $36$, but the resulting discriminant $19^2-4\cdot36=217$ is not a square. The first deletion for $36$ already appears in Proposition 3 of the paper. Question 42 likewise permits the two properties to use different representations. [Section 4 and Table 2](https://math.colgate.edu/~integers/y61/y61.pdf#page=14)
 
-## 一个奇数例子
+## An odd example
 
-McCormack 和 Zelinsky 的第 42 问有肯定答案。取 `n=173369889=3⁴·7²·11²·19²`。这个数的近完全性已有文献记载。下面给出其强伪完全性的具体约数证书。[第 42 问原文](https://arxiv.org/html/2312.11661v4#Thmtheorem42) · [Ren、Chen 关于这个近完全数的记载](https://doi.org/10.1017/S0004972713000178)
+McCormack and Zelinsky's Question 42 also has the odd example `n=173369889=3⁴·7²·11²·19²`. Its near-perfection is known. The following divisor certificate proves its strong pseudoperfection. [Question 42](https://arxiv.org/html/2312.11661v4#Thmtheorem42) · [Ren and Chen on this near-perfect number](https://doi.org/10.1017/S0004972713000178)
 
-由约数和的乘法公式，
+Multiplicativity of the divisor sum gives
 
 ```
 σ(n) = 121 · 57 · 133 · 381 = 349491681,
@@ -27,11 +27,11 @@ McCormack 和 Zelinsky 的第 42 问有肯定答案。取 `n=173369889=3⁴·7²
 σ(n) − 2n = 2751903 = n/63.
 ```
 
-因此，全部真约数里去掉 `2751903`，剩余约数之和就是 `n`。这验证了近完全性。
+Deleting `2751903` from all proper divisors therefore leaves sum `n`. This verifies near-perfection.
 
-再从全部正约数中去掉下列六对以及平方根 `13167`。右列是每对的和，平方根只算一次。
+Now delete the following six pairs and the square root `13167` from all positive divisors. The last column gives each orbit sum and counts the square root once.
 
-| 较小约数 | 互补约数 | 舍去的和 |
+| Smaller divisor | Complementary divisor | Deleted sum |
 |---:|---:|---:|
 | 77 | 2251557 | 2251634 |
 | 513 | 337953 | 338466 |
@@ -40,15 +40,15 @@ McCormack 和 Zelinsky 的第 42 问有肯定答案。取 `n=173369889=3⁴·7²
 | 8379 | 20691 | 29070 |
 | 10773 | 16093 | 26866 |
 | 13167 | 13167 | 13167 |
-| **合计** | | **2751903** |
+| **Total** | | **2751903** |
 
-每一行的前两列相乘都等于 `n`，所列互补轨道互不相交。剩余集合在 `d ↦ n/d` 下封闭，且剩余总和为 `σ(n)−2751903=2n`。剩余集合还包含 `1` 和 `n`，故该数也是极强伪完全数。两个性质在同一个数上可以使用不同的表示，这符合第 42 问的表述和原文提出该题的动机。
+The first two entries on every row have product `n`, and the listed complementary orbits are disjoint. The remaining set is closed under `d ↦ n/d` and has sum `σ(n)−2751903=2n`. It contains `1` and `n`, so the number is also extremely strongly pseudoperfect. Using two representations of the same number meets the statement and motivation of Question 42.
 
-Tang、Ma、Feng 证明了恰有四种不同素因子的奇近完全数只有这个 n，论文也回顾了较少素因子时的排除。所以上表还给出一个分类：在至多四种不同素因子的奇数中，恰有 `173369889` 同时近完全且强伪完全。[Tang、Ma、Feng 的原论文](https://www.impan.pl/en/publishing-house/journals-and-series/colloquium-mathematicum/all/144/2/91454/on-near-perfect-numbers)
+Tang, Ma and Feng proved that this is the only odd near-perfect number with exactly four distinct prime factors. Their paper also reviews the exclusions with fewer prime factors. The table therefore gives a classification among odd numbers with at most four distinct prime factors. Exactly `173369889` is both near-perfect and strongly pseudoperfect. [Tang, Ma and Feng](https://www.impan.pl/en/publishing-house/journals-and-series/colloquium-mathematicum/all/144/2/91454/on-near-perfect-numbers)
 
-该例还满足 `13167²=n`，但 `2751903≠13167`，所以第 40 问关于舍去平方根的条件仍然独立。第 21 问要求对任意强伪完全底数证明幂次封闭，这个单例只适用 Wang–Zelinsky 已知的第 5 定理。[幂次定理](https://arxiv.org/html/2609.36068v3#Thmtheorem5)
+This example satisfies `13167²=n`, but `2751903≠13167`. Question 40, which requires deleting the square root, therefore imposes a separate condition. Question 21 asks for power closure for an arbitrary strongly pseudoperfect base. For this particular base Wang and Zelinsky's Theorem 5 already applies. [Theorem on powers](https://arxiv.org/html/2609.36068v3#Thmtheorem5)
 
-以下标准库代码从素因数分解枚举全部 135 个约数，直接检查两种表示。
+The following standard-library code enumerates all 135 divisors from the factorization and directly checks both representations.
 
 ```python
 from itertools import product
@@ -69,4 +69,4 @@ kept = divisors - removed
 assert {n//d for d in kept} == kept and sum(kept) == 2*n
 ```
 
-2026 年 12 月 2 日按原问题和整数检索到的公开资料中，Wang 与 Zelinsky 记录了该数的近完全性，没有在给出该记录的段落中给出上表的强表示。这里提供的是独立证书，不据此认定发表优先权。[Wang–Zelinsky 引言](https://arxiv.org/html/2609.36068v3#S1)
+A search by question and by integer on December 2, 2026 found that Wang and Zelinsky record the near-perfection of this number. The passage reporting it does not give the strong representation above. The table is an independent certificate, with no claim to priority. [Wang and Zelinsky's introduction](https://arxiv.org/html/2609.36068v3#S1)

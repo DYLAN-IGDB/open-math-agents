@@ -1,31 +1,31 @@
-# 合法平方的无穷块系数不能由代数生成函数给出
+# An infinite series of admissible blocks and its square cannot be algebraic
 
-令 \(D=\{0,1,4,7\}\)。用固定块系数的多项式 \(P(z)\) 拼接整数 \(P(10^k)\) 时，一个方向是先无限续写低次系数，再设法在某处收口。本节证明这种无限续写若成功，会受到代数性质的限制。
+Let $D=\{0,1,4,7\}$. One possible construction of integers $P(10^k)$ is to extend the low-degree block coefficients indefinitely and then try to terminate the construction.
 
-**定理。** 若 \(P(z)=\sum_{n\ge0}a_nz^n\) 的系数为非负整数，且 \(P\) 与 \(P^2\) 的每个系数都只用 \(D\)，则 \(P\) 或者是多项式，或者在 \(\mathbb C(z)\) 上超越。实际上，证明只用到 \(P,P^2\) 的正系数都不能以 2 开头。
+**Theorem.** Let $P(z)=\sum_{n\ge0}a_n z^n$ have nonnegative integer coefficients. If every coefficient of $P$ and of $P^2$ has all its decimal digits in $D$, then $P$ is a polynomial or is transcendental over $\mathbb C(z)$. It suffices that no positive coefficient of either series begins with 2.
 
-## 随着 \(n^\kappa\) 改变的首位
+## A moving leading digit
 
-设非负实数列 \(b_n\) 有渐近式
-\[
-b_n=\rho^n n^\kappa\left(\sum_{j=1}^m c_j\lambda_j^n+o(1)\right),
-\]
-其中 \(\rho>0\)，不同的 \(\lambda_j\) 在单位圆上，\(c_j\ne0\)，实数 \(\kappa\ne0\)。则无穷多个 \(b_n>0\) 的十进制首个有效数字为 2。
+Suppose a nonnegative real sequence satisfies
+$$
+ b_n=\rho^n n^\kappa\left(\sum_{j=1}^m c_j\lambda_j^n+o(1)\right),
+$$
+where $\rho>0$, the $\lambda_j$ are distinct complex numbers of modulus one, $c_j\ne0$, and $\kappa$ is real and nonzero. Infinitely many positive $b_n$ have leading significant digit 2.
 
-把各 \(\lambda_j^n\) 和 \(\exp(2\pi i n\log_{10}\rho)\) 放进同一个紧环面，令 \(H\) 为这个旋转轨道的闭包。这是紧群，轨道的任意尾部仍然稠密于 \(H\)。在 \(H\) 上，函数 \(F(v)=\sum_j c_j v_j\) 为实且非负：用任意趋于该点的趋无穷下标代入上式即可。它不恒为零，否则最初 \(m\) 个下标就由范德蒙德行列式迫使全部 \(c_j=0\)。
+Include the phases $\lambda_j^n$ and $\exp(2\pi i n\log_{10}\rho)$ in a single torus. Their orbit closure $H$ is a compact group, and every tail of the orbit is dense in $H$. On this group, $F(v)=\sum_jc_jv_j$ is real and nonnegative, by taking subsequences tending to each point and using the asymptotic formula. It is not identically zero, since its first $m$ values would then force $c_j=0$ by the Vandermonde determinant.
 
-选 \(F>0\) 的一个点。写 \(\tau\) 为最后一个圆坐标的相角除以 \(2\pi\)（模 1）。在该点的一个开邻域 \(O\) 上，\(F\) 有正下界，并且 \(\tau+\log_{10} F\) 落在一个任意指定得足够短的小弧内，弧心记为 \(\gamma\)。回访 \(O\) 的间隔有统一上界：轨道旋转的逆像 \(\{R^{-j}O:j\ge0\}\) 覆盖 \(H\)，取有限子覆盖即可。因此存在固定 \(K\)，每一段 \(K+1\) 个连续下标中至少有一个回到 \(O\)。
+Near a point where $F>0$, choose a neighborhood $O$ on which $F$ is bounded away from zero and $\tau+\log_{10}F$ lies in an arbitrarily short arc centered at $\gamma$, where $\tau$ is the last circular coordinate modulo one. If $R$ is the orbit rotation, the sets $R^{-j}O$ for $j\ge0$ cover $H$. A finite subcover yields $K$ such that every $K+1$ consecutive indices include a return to $O$.
 
-选模 1 的角 \(\beta\)，使 \(\beta+\gamma\) 处于开区间 \((\log_{10}2,\log_{10}3)\) 的正中。取无穷多个趋于无穷的实数 \(x\)，使 \(\kappa\log_{10}x\equiv\beta\pmod1\)；\(\kappa\) 为负时让所选整周数趋于负无穷即可。在 \([\lceil x\rceil,\lceil x\rceil+K]\) 取一个回访下标 \(n\)，则 \(\kappa\log_{10}n-\kappa\log_{10}x\to0\)。又因 \(F\) 在 \(O\) 有正下界，渐近式中的 \(o(1)\) 对对数引入的误差趋于零。初始弧取足够小，便有 \(\{\log_{10}b_n\}\in(\log_{10}2,\log_{10}3)\)。这正给出所需首位。
+Choose $\beta$ so that $\beta+\gamma$ is the midpoint of $(\log_{10}2,\log_{10}3)$ modulo one. Take $x\to\infty$ with $\kappa\log_{10}x\equiv\beta\pmod1$, using negative winding numbers if $\kappa<0$. Choose a return $n\in[\lceil x\rceil,\lceil x\rceil+K]$. Then $\kappa(\log_{10}n-\log_{10}x)\to0$. The positive lower bound on $F$ ensures that the error after taking logarithms also tends to zero. With the initial arc sufficiently short, $\{\log_{10}b_n\}$ belongs to $(\log_{10}2,\log_{10}3)$, as claimed.
 
-## 代数函数及其平方
+## Squaring an algebraic function
 
-反设 \(P\) 代数且非多项式。代数幂级数在原点附近收敛；因系数是整数并有无穷多个非零项，收敛半径 \(R\) 满足 \(0<R\le1\)。在收敛圆上只有有限多个奇点，各处有收敛的 Newton–Puiseux 展开。对圆上的所有展开，取真正奇异的幂（指数不属于非负整数）中**最小**的指数 \(\alpha\)。具有该指数的一项 \(c(1-z/\zeta)^\alpha\) 对系数的首项贡献为
-\[
-\frac{c}{\Gamma(-\alpha)}\,\zeta^{-n}n^{-\alpha-1}.
-\]
-合并各个 \(\zeta\) 后，恰得上一节的渐近式，\(\rho=R^{-1}\)、\(\kappa=-\alpha-1\)。不同奇点给出不同相位，无须假设主导奇点唯一。这里用的是 Flajolet–Sedgewick 的代数函数系数渐近定理及多奇点转移定理。[作者教材，第 VI.5、VII.7 节](https://algo.inria.fr/flajolet/Publications/book.pdf) · [作者讲义中的代数渐近定理](https://algo.inria.fr/flajolet/Publications/FlSe01.pdf#page=71)
+Suppose $P$ is algebraic and not a polynomial. Its power series converges near zero, and its infinitely many nonzero integer coefficients give its radius of convergence $0<R\le1$. There are finitely many singularities on the circle of convergence, each with a convergent Newton–Puiseux expansion. Let $\alpha$ be the smallest exponent among the genuinely singular powers, those whose exponents are not nonnegative integers. A term $c(1-z/\zeta)^\alpha$ contributes the leading coefficient asymptotic
+$$
+ \frac{c}{\Gamma(-\alpha)}\,\zeta^{-n}n^{-\alpha-1}.
+$$
+Combining the singularities gives the previous asymptotic with $\rho=R^{-1}$ and $\kappa=-\alpha-1$. Different singularities give distinct phases, so no uniqueness assumption on a dominant singularity is needed. See the algebraic-function and multiple-singularity transfer theorems. [Flajolet and Sedgewick, sections VI.5 and VII.7](https://algo.inria.fr/flajolet/Publications/book.pdf) · [Authors' lecture notes](https://algo.inria.fr/flajolet/Publications/FlSe01.pdf#page=71)
 
-若 \(\kappa\ne0\)，上一节已迫使 \(P\) 的正系数出现禁用首位 2。故只能 \(\alpha=-1\)。这时至少在某个主导奇点，展开以 \(c(1-z/\zeta)^{-1}\) 开头，\(c\ne0\)；允许在后面跟有分数幂，其余主导奇点也都没有更负的幂。平方后，该处必有首项 \(c^2(1-z/\zeta)^{-2}\)，不能被其他项消去。平方在原收敛圆内部仍解析，而该奇点仍在，故 \(P^2\) 的收敛半径也为 \(R\)。其最小奇异指数恰为 \(-2\)，对应的 \(\kappa\) 为 1。再用上一节，\(P^2\) 的正系数无穷多次以 2 开头，矛盾。
+If $\kappa\ne0$, positive coefficients of $P$ must begin with 2 infinitely often. Thus $\alpha=-1$. At some dominant singularity the expansion begins with $c(1-z/\zeta)^{-1}$, $c\ne0$, possibly followed by fractional powers. No other dominant singularity has a more negative power. Squaring gives the noncancelling term $c^2(1-z/\zeta)^{-2}$. The square is analytic inside the same circle and still singular on its boundary, so its radius is $R$ and its least singular exponent is $-2$. Now $\kappa=1$, forcing infinitely many coefficients of $P^2$ to begin with 2. This proves the theorem.
 
-本定理排除了无穷续写的有理函数与代数函数表达式。有限多项式本身正是例外项；它若有至少两个非零系数且平方各系数合法，代入充分大的十次幂仍会给出原猜想的反例。因此这一结论不能单独解决整数原题。[OEIS 原题](https://oeis.org/A136863)
+This obstruction includes rational generating functions. Finite polynomials remain possible: one with at least two nonzero coefficients and admissible coefficients in its square would, on substitution of a sufficiently large power of ten, give a counterexample to the integer conjecture after trailing zeros are removed. [Original problem](https://oeis.org/A136863)

@@ -1,45 +1,45 @@
-# 模三半幻方的置换矩阵分解
+# Decomposing semimagic matrices over the field of three elements
 
-Gerry Myerson 在 2025 年 8 月 11 日提出如下问题。在三元域上，设方阵 \(A\) 的每一行、每一列都有同一个和。若 \(\beta(A)\) 是把 \(A\) 写成置换矩阵线性组合所需的最少项数，是否总有 \(\beta(A)\le\lceil 3n/2\rceil\)？下面给出肯定答案。全过程允许的非零系数是 \(+1,-1\)。[作者原帖第三问](https://mathoverflow.net/a/499014)
+On August 11, 2025, Gerry Myerson asked the following question. Let $A$ be an n-by-n matrix over the field of three elements, with all row and column sums equal. If $\beta(A)$ is the minimum number of terms in a linear combination of permutation matrices equal to $A$, does $\beta(A)\le\lceil 3n/2\rceil$ always hold? The answer is yes. Throughout, the allowed nonzero coefficients are $+1,-1$. [Myerson's third question](https://mathoverflow.net/a/499014)
 
-## 两个分解引理
+## Two decomposition lemmas
 
-**取整引理。** 设每个格子有一种颜色和一个分数 \(F_{ij}\in[0,1]\)，每一行、每一列的分数和均为整数（允许随行或列而变）。可以同时把所有格子改成 \(0,1\)，保持各行、各列总和不变，而且每行每色、每列每色的计数均介于其原分数和的向下与向上取整之间。原本为整数的格子可以固定。
+**Rounding lemma.** Assign each cell a color and a fraction $F_{ij}\in[0,1]$. Suppose every row sum and every column sum is integral, allowing these sums to vary. All entries can be rounded simultaneously to $0,1$, preserving each row sum and column sum. For every color, in each row or column the resulting count lies between the floor and ceiling of its original fractional sum. Entries already integral may be fixed.
 
-证明。建有向网络，格子 \((i,j)\) 的流从行 \(i\) 出发，经过「行 \(i\)、该格颜色」节点，到达「列 \(j\)、该格颜色」节点，然后流向列 \(j\)。中间的每条格子边容量区间为 \([0,1]\)，原值为整数者可将上下界同时固定为原值。按颜色汇总的边，其上下界为该分数总流量的下整和上整。原来的 \(F\) 就是一组可行流，行的供给和列的需求均为给定整数。只看非整数流量的边，任何有此类边的节点至少接两条，否则该点的净流量不可能为整数。因此存在一条无向环。沿环的一个方向调整流量，顺向边增加、逆向边减少，直到第一条边取到整数。所有边界均为整数，故这一步保持可行且至少减少一条非整数边。有限次后即得结论。∎
+**Proof.** Build a directed network. For cell $(i,j)$ route flow from row $i$ to the node for row $i$ and the cell's color, then to the node for column $j$ and the same color, and finally to column $j$. The central edge for each cell has capacity interval $[0,1]$. If its value is integral, both bounds may be fixed to that value. For each edge aggregating a color, use as bounds the floor and ceiling of its original total flow. The original matrix $F$ is a feasible flow with the prescribed integral row supplies and column demands. In the graph of edges carrying nonintegral flow, a vertex of positive degree must meet at least two such edges, since otherwise its net flow could not be integral. Hence there is an undirected cycle. Traverse it, increasing the flow on forward edges and decreasing the flow on backward edges until some edge first reaches an integer. Integral bounds ensure feasibility, and the number of nonintegral edges decreases. Iteration proves the claim. ∎
 
-**整数提升引理。** 若 \(Z\) 是 \(A\) 的一个整数代表矩阵，每行和每列的整数和都等于 \(t\)，而各行、各列的负元素绝对值之和至多为 \(d\)，则 \(\beta(A)\le 2d+t\)（取整数 \(d\ge0\)）。
+**Integer lifting lemma.** Suppose $Z$ is an integer representative of $A$, all of its integer row and column sums are $t$, and the absolute values of its negative entries sum to at most $d$ in each row and each column. Then $\beta(A)\le 2d+t$ for any such integer $d\ge0$.
 
-证明。写 \(Z=P-N\)，其中 \(P,N\) 分别取正部和负部的绝对值。把 \(N\) 每行、每列补足到 \(d\)，所需的行缺额总和与列缺额总和相等。故存在非负整数矩阵 \(C\) 实现这些缺额，只需把有缺额的一行与一列配对，逐次填入二者缺额中的较小者。于是 \(N+C\) 的行列和均为 \(d\)，\(P+C\) 的行列和均为 \(d+t\)。每个行列和均为 \(k>0\) 的非负整数矩阵都能分解为 \(k\) 个置换矩阵。把它看成 \(k\) 正则二部多重图，每组行顶点发出 \(k|S|\) 条边，邻点至少有 \(|S|\) 个，Hall 定理给出完美匹配，去掉后归纳。\(k=0\) 取空和。两个分解相减并按模三约化，即得引理。∎
+**Proof.** Write $Z=P-N$, taking $P,N$ to be the positive part and the absolute negative part, respectively. To bring each row and column sum of $N$ up to $d$, the row deficits and column deficits have equal totals. There is a nonnegative integer matrix $C$ with these margins. Repeatedly pair a deficient row and a deficient column and fill their intersection by the smaller deficit. Now $N+C$ has common sum $d$, and $P+C$ has common sum $d+t$. Any nonnegative integer matrix with common row and column sum $k>0$ decomposes into $k$ permutation matrices. Interpret it as a $k$-regular bipartite multigraph. A set of row vertices S sends out $k|S|$ edges and hence has at least $|S|$ neighbors. Hall's theorem yields a perfect matching, and removing it gives the result by induction. For $k=0$ take the empty sum. Subtract the two decompositions and reduce modulo three. ∎
 
-## 公共和为零
+## Common sum zero
 
-在任意一行或一列，记 \(x,y,z\) 分别为 \(1,2,0\) 的个数。先用整数 \(a=0,1,2\) 表示每个格子，令 \(F=a/3\)。其行列和 \(b=(x+2y)/3\) 均为整数。以原来的剩余类为颜色，应用取整引理，把取整所得的 \(0,1\) 值记为 \(E\)。取 \(Z=a-3E\)，则 \(Z\) 的整数行列和均为零。
+In any row or column let $x,y,z$ be the numbers of entries $1,2,0$, respectively. Initially represent each entry by $a=0,1,2$ and put $F=a/3$. The row and column sums $b=(x+2y)/3$ are integers. Color the cells by the original residue and apply the rounding lemma. Denote the rounded $0,1$ entries by $E$. Set $Z=a-3E$. All integer row and column sums of $Z$ are zero.
 
-固定一行或一列，设其中被选中（\(E=1\)）的 \(1\) 型格数为 \(f\)。零格的 \(F\) 已经为零，保持固定。于是负元素的绝对值之和为 \(2f+(b-f)=b+f\)，且 \(f\le\lceil x/3\rceil\)。所以
+Fix a row or column and let $f$ count its selected ($E=1$) entries of type $1$. Zero cells already have $F$ equal to zero and remain fixed. The sum of the absolute negative entries is $2f+(b-f)=b+f$, with $f\le\lceil x/3\rceil$. Therefore
 
-\[
+$$
 b+f\le\left\lceil\frac{2(x+y)}3\right\rceil
      \le\left\lceil\frac{2n}3\right\rceil .
-\]
+$$
 
-整数提升引理给出 \(\beta(A)\le 2\lceil 2n/3\rceil\)。
+The integer lifting lemma gives $\beta(A)\le 2\lceil 2n/3\rceil$.
 
-## 公共和非零
+## Nonzero common sum
 
-取负保持 \(\beta\)，故只需处理公共和为 \(1\) 的矩阵。暂时禁用这样的零格：它是所在行或所在列唯一的零。其余格子构成的二部图有完美匹配。事实上，每行每列至少有一个非零格，故无孤立点。禁用格也不可能包含一个完整的 \(2\times2\) 矩形，该矩形中的每个零在行、列里都至少出现两次。若 Hall 条件失败，就存在全禁用矩形 \(R\times C\)，满足 \(|R|+|C|>n\)。其一边大小为 1 时会有孤立点，两边大小均至少为 2 时会有上述禁用矩形，均矛盾。
+Negation preserves $\beta$, so it suffices to consider common sum $1$. Temporarily forbid each zero cell that is the only zero of its row or of its column. The bipartite graph of allowed cells has a perfect matching. Indeed, every row and column contains a nonzero entry, so there are no isolated vertices. A completely forbidden $2\times2$ rectangle is also impossible, since each of its zeros would appear in a row and a column each containing at least two zeros. If Hall's condition failed, there would be a completely forbidden rectangle $R\times C$ with $|R|+|C|>n$. A side of size one would give an isolated vertex, and two sides of size at least two would give the forbidden rectangle just excluded.
 
-用 \(M\) 表示此匹配的 \(0,1\) 矩阵。对 \(1,2,0\) 型格分别取整数代表 \(u=1,2,3\)，令
+Let $M$ be the $0,1$ matrix of this matching. Assign entries of types $1,2,0$ the respective integer representatives $u=1,2,3$ and set
 
-\[
+$$
 F=(u-M)/3,\qquad Z=u-3E,
-\]
+$$
 
-其中 \(E\) 是对 \(F\) 按原剩余类颜色应用取整引理的结果。每格 \(F\in[0,1]\)，每行或列的分数和是整数 \(b=(x+2y+3z-1)/3\)。因而 \(Z\) 的整数行列和为 1。
+where $E$ is obtained by applying the rounding lemma to $F$ using residue classes as colors. Every entry has $F\in[0,1]$, and the fractional sum of each row or column is an integer $b=(x+2y+3z-1)/3$. Therefore all integer row and column sums of $Z$ are 1.
 
-设 \(f\) 是选中的 \(1\) 型格数，\(k\) 是**未选中**的零格数。由取整结论，\(f\le\lceil x/3\rceil\)。在零格中，未选中的分数份额之和恰是该行或列匹配到的零格数除以 3，故 \(k\le1\)。若 \(z\le1\)，匹配不会碰到该行或列的零格，故 \(k=0\)。选中的 \(2\) 型格数是 \(b-f-(z-k)\)。负元素的绝对值之和因此至多为
+Let $f$ count selected entries of type $1$ and let $k$ count **unselected** zero cells. Rounding gives $f\le\lceil x/3\rceil$. The sum of the unselected fractional shares on zero cells equals the number of matched zero cells in that row or column divided by 3, so $k\le1$. If $z\le1$, the matching avoids all its zero cells, giving $k=0$. The number of selected entries of type $2$ is $b-f-(z-k)$. The sum of the absolute negative entries is thus at most
 
-\[
+$$
 \begin{aligned}
 2f+b-f-(z-k)
  &= (x+2y-1)/3+f+k\\
@@ -47,42 +47,42 @@ F=(u-M)/3,\qquad Z=u-3E,
           +\mathbf{1}_{z\ge2}
  \le \left\lceil\frac{2n-1}{3}\right\rceil .
 \end{aligned}
-\]
+$$
 
-最后一个不等式中，若 \(z\ge2\)，分子至少减了 4，足以抵消额外的 1。整数提升引理给出 \(\beta(A)\le 2\lceil(2n-1)/3\rceil+1\)。
+For the last inequality, if $z\ge2$, the numerator decreases by at least 4, offsetting the extra 1. The integer lifting lemma gives $\beta(A)\le 2\lceil(2n-1)/3\rceil+1$.
 
-## 小阶数与四阶的解析证明
+## Small orders and the order-four proof
 
-以上两种上界在 \(n\) 增加 6 时各增加 8，而目标上界增加 9。下表代入 \(n=1,\ldots,6\)。表中超出目标的格子均只超出 1，故 \(n\ge7\) 自动成立。
+When $n$ increases by 6, each derived bound increases by 8 while the target increases by 9. Substitution of $n=1,\ldots,6$ gives the table. Every entry exceeding the target does so by only 1, so the target holds automatically for $n\ge7$.
 
-| \(n\) | 1 | 2 | 3 | 4 | 5 | 6 |
+| $n$ | 1 | 2 | 3 | 4 | 5 | 6 |
 |---|---:|---:|---:|---:|---:|---:|
-| 公共和为零所得界 | 2 | 4 | 4 | 6 | 8 | 8 |
-| 公共和非零所得界 | 3 | 3 | 5 | 7 | 7 | 9 |
-| 目标 \(\lceil3n/2\rceil\) | 2 | 3 | 5 | 6 | 8 | 9 |
+| Bound for common sum zero | 2 | 4 | 4 | 6 | 8 | 8 |
+| Bound for nonzero common sum | 3 | 3 | 5 | 7 | 7 | 9 |
+| Target $\lceil3n/2\rceil$ | 2 | 3 | 5 | 6 | 8 | 9 |
 
-一阶矩阵至多需一项。二阶半幻方总有形状 \(\bigl(\begin{smallmatrix}a&b\\b&a\end{smallmatrix}\bigr)\)，至多需两项。只剩四阶、公共和为 1；公共和为 2 可取负处理。
+Order one requires at most one term. Every order-two semimagic matrix has the form $\bigl(\begin{smallmatrix}a&b\\b&a\end{smallmatrix}\bigr)$ and requires at most two terms. Only order four with common sum 1 remains. Negation handles common sum 2.
 
-对四阶的 \(1,2\) 型格分别赋容量 2、1。零格若是所在行或列唯一的零，则容量为 0，其余零格容量为 2。我们先构造容量约束内的非负整数矩阵 \(M\)，使其每行、每列和都为 2。用源点向四行各供给 2，四列向汇点各输出 2，格子容量如上。由最大流最小割定理和整数流性质，存在所需矩阵，当且仅当任意行集 \(R\)、列集 \(C\) 满足
+At order four assign cells of types $1,2$ capacities 2 and 1, respectively. A zero cell has capacity 0 if it is the unique zero of its row or column, and capacity 2 otherwise. First construct a nonnegative integer matrix $M$ respecting the capacities and having every row and column sum equal to 2. Supply 2 from the source to each of the four rows and send 2 from each of the four columns to the sink. Use the given cell capacities. By max-flow min-cut and integrality, the required matrix exists exactly when every row set $R$ and column set $C$ satisfy
 
-\[
+$$
 \operatorname{cap}(R\times C)\ge 2(|R|+|C|-4).
-\]
+$$
 
-这是把 \(R\) 中各行及 \(C\) 外各列放在源点一侧所得的割条件。若一边是全体，逐行或逐列求和即可，因为每条线的非零格容量已经有 \(2x+y\ge2\)（见下表的五种情形）。若两边都不全，右侧为正的情形只有 \(2\times3,3\times2,3\times3\)。禁用零格的图中每条边至少有一个端点在该图的度为 1，因此每个非孤立的连通分量都是星。一个 \(2\times3\) 矩形至少有两个允许格，否则其中有全禁用的 \(2\times2\) 矩形。一个 \(3\times3\) 矩形至多有四个禁用格，因为六个顶点的星森林若有五条边就必须是一棵星，而每个顶点在此矩形的度至多为 3。因此相应矩形的容量下界分别为 2、2、5，足以满足割条件。
+This cut places the rows in $R$ and the columns outside $C$ on the source side. If one side is full, sum over individual rows or columns. The nonzero cells alone have capacity $2x+y\ge2$ on each line, as the five types in the table below show. With neither side full, the right side is positive only for $2\times3,3\times2,3\times3$. In the graph of forbidden zeros every edge has an endpoint of degree one, so every nontrivial component is a star. A $2\times3$ rectangle has at least two allowed cells, since otherwise it contains a completely forbidden $2\times2$ rectangle. A $3\times3$ rectangle has at most four forbidden cells. A forest of stars with five edges on six vertices would have to be a single star, whereas each vertex has degree at most three in this rectangle. The respective capacity lower bounds are 2, 2 and 5, sufficient for the cuts.
 
-这次用代表 \(u=1,2,0\)，令 \(F=(u+M)/3\)。容量选择保证 \(0\le F\le1\)。每行或列的 \(F\) 总和是整数 \(b=(x+2y+2)/3\)。同样取整得到 \(E\)，令 \(Z=u-3E\)，它的整数行列和为 \(-2\)。记选中的三类格数为 \(f_1,f_2,f_0\)，有 \(f_1+f_2+f_0=b\)。一行或一列可能出现的类型和正元素之和如下，五种类型来自 \(x+y+z=4,\ x+2y\equiv1\pmod3\)。
+Now take representatives $u=1,2,0$ and put $F=(u+M)/3$. The capacities ensure $0\le F\le1$. In a row or column the sum of $F$ is an integer $b=(x+2y+2)/3$. Round as before to obtain $E$ and set $Z=u-3E$, whose integer margins are $-2$. Write $f_1,f_2,f_0$ for the numbers selected in the three types, so $f_1+f_2+f_0=b$. The possible row or column types, and the sums of the positive entries, follow from $x+y+z=4,\ x+2y\equiv1\pmod3$.
 
-| \((x,y,z)\) | \(b\) | 正元素之和及其上界 |
+| $(x,y,z)$ | $b$ | Sum of the positive entries and its bound |
 |---|---:|---|
-| \((0,2,2)\) | 2 | \(2(2-f_2)=2f_0\le2\)。零型分数和至多为 \(\sum M/3=2/3\)，故 \(f_0\le1\)。 |
-| \((1,0,3)\) | 1 | \(1-f_1\le1\)。 |
-| \((1,3,0)\) | 3 | \(1-f_1+2(3-f_2)=1+f_1\le2\)。 |
-| \((2,1,1)\) | 2 | 唯一的零格容量为零，故 \(f_0=0\)。正元素之和为 \(2-f_1+2(1-f_2)=f_1\le2\)。 |
-| \((4,0,0)\) | 2 | \(4-f_1=2\)。 |
+| $(0,2,2)$ | 2 | $2(2-f_2)=2f_0\le2$. The fractional sum on zero cells is at most $\sum M/3=2/3$, giving $f_0\le1$. |
+| $(1,0,3)$ | 1 | $1-f_1\le1$. |
+| $(1,3,0)$ | 3 | $1-f_1+2(3-f_2)=1+f_1\le2$. |
+| $(2,1,1)$ | 2 | The unique zero cell has capacity zero, so $f_0=0$. The positive sum is $2-f_1+2(1-f_2)=f_1\le2$. |
+| $(4,0,0)$ | 2 | $4-f_1=2$. |
 
-因此正元素之和至多为 2，负元素的绝对值之和至多为 4。以 \(t=-2,d=4\) 应用整数提升引理，得到 \(\beta(A)\le6\)。这就证明了任意阶数的原命题。∎
+Thus the positive entries sum to at most 2, and the absolute negative entries sum to at most 4 on each line. The integer lifting lemma with $t=-2,d=4$ gives $\beta(A)\le6$, completing the proof for every order. ∎
 
-## 独立的四阶复算
+## Independent enumeration at order four
 
-每个四阶半幻方由左上 \(3\times3\) 块的九个剩余类和公共和唯一确定。利用公共和补上前三行和前三列的末格后，右下角由末行和末列求出的值相等，故所有 \(3^{10}\) 组坐标都有效。在这些坐标上从零矩阵出发，每一步加或减 24 个置换矩阵之一，逐层枚举。距离为 \(0,1,\ldots,6\) 的状态数依次为 \(1,48,996,10400,37540,10016,48\)，合计 \(59049=3^{10}\)。以上解析证明也说明为什么最多只需六项。复算命令为 `python myerson_f3_check.py`。[独立复算脚本](./myerson_f3_check.py)
+An order-four semimagic matrix is determined by the nine residues in its upper-left $3\times3$ block and its common sum. Complete the last cells of the first three rows and columns using that sum. The two values computed for the bottom-right cell agree, so all $3^{10}$ coordinate vectors are valid. Enumerate these vectors in breadth-first order from zero, adding or subtracting one of the 24 permutation matrices at each step. The numbers at distances $0,1,\ldots,6$ are respectively $1,48,996,10400,37540,10016,48$, totaling $59049=3^{10}$. This confirms independently that at most six terms suffice. Run `python myerson_f3_check.py` to reproduce the enumeration. [Independent verifier](./myerson_f3_check.py)

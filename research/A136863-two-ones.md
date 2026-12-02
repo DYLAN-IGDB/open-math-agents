@@ -1,117 +1,72 @@
-# A136863 的四个高位与两端为 1 的数位族
+# Four leading positions, reconstruction of a middle block, and solutions with at most two 1s
 
-设 $D=\{0,1,4,7\}$。称整数合格，如果它自己与它的平方都只用 $D$ 中的数位。以下工作不限制整数长度，也不限制数字 7 的出现次数和排列顺序。
+Let $D=\{0,1,4,7\}$. An admissible integer and its square both use only $D$. If an admissible nonnegative integer contains no 4 and at most two 1s, then it is $0$, $10^j$, or $1071\cdot10^j$ ($j\ge0$). There is no limit on the number or placement of 7s. Conversely $1071^2=1147041$.
 
-**分类。** 一个合格的非负整数，如果它不含数字 4，且数字 1 最多出现两次，那么它必为 $0$、$10^j$ 或 $1071\cdot10^j$，其中 $j\ge0$。反向成立，因为 $1071^2=1147041$。
+## Restrictions measured from the leading 1
 
-## 所有首位为 1 的解都有的高端限制
+Normalize by stripping trailing zeros. Suppose $x>1$ has highest exponent $h$ and leading digit 1. Write $x/10^h=1+s$, $s=t10^{-b}$, where $b$ is the distance to the next nonzero digit $d$, and $d\le t\le d+7/9$. Pad beyond the units digit with zeros. Then $b\ge2,d=7$. Indeed, prefixes 11, 14 and 17 give squares in $[1.21,1.39),[1.96,2.19),[2.89,3.17)$ respectively, each forcing a forbidden digit. For $b\ge2$ the expression $10^b((1+s)^2-1)=2t+10^{-b}t^2$ has integer part 2 or 3 for $d=1$, and 8 or 9 for $d=4$.
 
-设一个去尾零的非平凡解 $x$ 的最高位为 1，最高位指数为 $h$。从最高位向右数，最高位距离为零；小数点移到最高位之后，写 $x/10^h=1+s$。设下一非零数位距离为 $b$，数字为 $d$，故 $s=10^{-b}t$，$d\le t\le d+7/9$。超出原整数低端的距离位置补零。
+**Four positions.** At least one input position at distance $b+1,2b-2,2b-1,2b$ from the top contains 1 or 4. The highest 7 cannot be immediately followed by 7, and 77 cannot start at any distance $q\le2b-3$.
 
-必有 $b\ge2,d=7$。事实上，若 $b=1$，输入以前两位 11、14、17 开头，则平方分别落在 $[1.21,1.39)$、$[1.96,2.19)$、$[2.89,3.17)$，均出现禁用位。若 $b\ge2$，则 $10^b((1+s)^2-1)=2t+10^{-b}t^2$。当 $d=1,4$ 时，其整数部分分别为 2 或 3、8 或 9，亦不合法。
-
-**四个位。** 在距离 $b+1,\,2b-2,\,2b-1,\,2b$ 的四个输入位置上，至少有一处数字为 1 或 4。此外，最高的 7 后面不能紧跟另一个 7。对所有距离 $q\le2b-3$，输入从该位起也不能连续出现两个 7。
-
-若最高的 7 后紧跟 7，则 $7.7\le t\le7+7/9$，于是 $15<2t+10^{-b}t^2<17$。整数部分 15 或 16 均有禁用数字。因此要证明四位结论，只需考虑距离 $b+1$ 处为零的情况。这时 $7\le t\le7+7/90$。写 $A=\lfloor10^{2b}s\rfloor$、$f=10^{2b}s-A$，则缩放后的平方截断为
+If the highest 7 is followed by 7 then $7.7\le t\le7+7/9$ and $15<2t+10^{-b}t^2<17$. Hence for the four-position claim only digit 0 at $b+1$ needs consideration. Now $7\le t\le7+7/90$. Put $A=\lfloor10^{2b}s\rfloor$, $f=\{10^{2b}s\}$. Then
 $$
-\lfloor10^{2b}(1+s)^2\rfloor=10^{2b}+2A+K,
-\qquad K=\lfloor t^2+2f\rfloor\in\{49,50,51\},
+ \lfloor10^{2b}(1+s)^2\rfloor=10^{2b}+2A+K,\qquad
+ K=\lfloor t^2+2f\rfloor\in\{49,50,51\}.
 $$
-因为 $0\le f\le7/9$。这个截断从 $x^2$ 删去末位或在右边补零得到，故每一位都合法。
+This truncation has only legal digits. With $F,E,J$ the three input digits at $2b-2,2b-1,2b$, its last three digits are $200F+20E+2J+K\bmod1000$. Suppose $F,E,J\in\{0,7\}$. For $(E,J)=(0,0),(0,7),(7,0)$ the final two digits come from 49–51, 63–65, 89–91 respectively; none is legal. For $(7,7)$ the part $20E+2J+K$ is 203–205, making the hundreds digit 2 or 6. Finally, if 77 starts at $q\le2b-3$, then
+$$
+ 1.4\le2\{10^q s\}+10^q s^2\le14/9+(7+7/9)^2/1000<2.
+$$
+The first 7 gives square digit $(14+1)\bmod10=5$.
 
-记 $F,E,J$ 为距离 $2b-2,2b-1,2b$ 的三个数字，则截断模 1000 等于 $200F+20E+2J+K$ 模 1000。假设三者全在 $\{0,7\}$。当 $(E,J)$ 分别为 $(0,0),(0,7),(7,0)$ 时，相应最低两位分别在 49 至 51、63 至 65、89 至 91 之间，均不合法。当 $(E,J)=(7,7)$ 时，$20E+2J+K$ 在 203 至 205 之间；$F=0$ 给出百位 2，$F=7$ 给出百位 6，仍不合法。四个位的结论得证。
+## Classification allowing arbitrarily many internal 7s
 
-若 $q\le2b-3$ 且距离 $q,q+1$ 两处均为 7，则 $2\{10^qs\}\ge1.4$，而
-$$2\{10^qs\}+10^q s^2\le 14/9+(7+7/9)^2/1000<2.$$
-所以 $\lfloor10^q(1+s)^2\rfloor$ 在该位的数码为 $(2\cdot7+1)\bmod10=5$，矛盾。这一相邻位限制允许输入的其他位置出现任意数字。
+The units digit of a normalized solution is 1. Leading 7 would give square integer part in 49–60 after scaling, all forbidden. Under our digit hypotheses a nontrivial solution therefore begins and ends in 1; all internal nonzero digits are 7. Let $a$ be the lowest exponent of a 7.
 
-## 两端合用以排除任意多个内部 7
+Suppose there are at least two 7s. The highest is followed by 0, since the units digit is farther away. If $h>2b$ all four positions above are internal and none is 1 or 4. Thus $h\le2b$. In particular adjacent 7s whose higher exponent $i$ is at least 3 are impossible: their starting distance is $h-i\le2b-3$.
 
-正整数可以先去尾零。个位必须为 1，因为 $4^2,7^2$ 的个位都不合法。首位为 7 时，按最高位缩放后的平方从 49 至小于 61，可能的整数部分均不合法。分类题设中没有 4，因此非平凡解的首位也必须为 1。既然只有两个 1，所有内部非零位都是 7。设 $a$ 是从个位向上第一个 7 的指数。
+Suppose $a\ge2$ and $h>2a+1$. Write $x=1+w$. At positive positions below $2a$ only $2w$ contributes. A 7 emits carry 1; another 7 would yield forbidden 5, whereas a 0 exhausts the carry. Thus $d_{a+1}=0$. If $d_{2a-1}=0$, column $2a$ totals 49 or 63, both illegal. Hence $d_{2a-1}=7$. If $d_{2a}=0$, the total is 50, emitting 5. Column $2a+1$ has no raw term from $w^2$ (only $a,a+1$ could contribute); its total of 5 or 19 is illegal. This forces adjacent 7s with higher exponent $2a\ge4$. If instead $h\le2a+1$, the highest 7 has exponent $h-b\le\lfloor h/2\rfloor\le a$, leaving at most one.
 
-先假设至少有两个 7。最高 7 后一位必为 0，因为它不能跟 7，且唯一的低端 1 在至少两个 7 之后。若 $h>2b$，则上述四个位全是内部位置，且其数字只可能是 0 或 7，与高端结论矛盾。故 $h\le2b$。由相邻位限制，**任何较高指数 $i\ge3$ 的相邻两个 7 都不可能**，因为该较高数位距最高位 $q=h-i\le2b-3$。
+For $a=1$ and $h\ge5$, if $d_2=0$, the thousands digit of $71^2=5041$ becomes 5 or 9 upon adding digit 0 or 7 at 3. If $d_2=7$, the adjacent-7 condition forces $d_3=0$; in $771^2=594441$ the digit at exponent 4 becomes 9 or 3 after the new contribution. If $h\le4$, two internal 7s would have to occupy exponents 1 and 2 because $b\ge2$, again forbidden at the highest 7.
 
-若 $a\ge2$ 且 $h>2a+1$，就得到相反的低端要求。写 $x=1+w$，$w$ 的首个非零位置是 $a$。在第 $2a$ 位之前，$x^2=1+2w+w^2$ 的正指数数位只由 $2w$ 决定。每个输入 7 后向上一位送进位 1，下一位若仍为 7 就会产生禁用的 5；下一位为 0 则进位耗尽。特别地，$d_{a+1}=0$。第 $2a-1$ 位若为 0，则第 $2a$ 位的总数为 49 或 63（该输入位为 0 或 7），个位均不合法。故第 $2a-1$ 位必须为 7；若第 $2a$ 位为 0，列和为 50、送进位 5。第 $2a+1$ 位没有 $w^2$ 的原始贡献，因为唯一可能的一对指数是 $a,a+1$；于是这一列只可能为 5 或 19，均不合法。结论是第 $2a-1,2a$ 两位都是 7，较高的指数至少为 4，已与高端限制矛盾。若 $h\le2a+1$，则 $h\le2b$ 保证最高的 7 的指数 $h-b\le\lfloor h/2\rfloor\le a$，这又意味着至多有一个 7。
+With exactly one 7, $x=10^h+7\cdot10^a+1$, $h\ge a+2$. For $a\ge2$, if $h<2a$ digit $h$ of the square is 2; if $h>2a$ digit $2a$ is 9; if $h=2a$ the total $49+2=51$ leaves digit 5 at $2a+1$. Thus $a=1$. The total at 2 is $49+1=50$, leaving an unrepairable 5 at 3 if $h>3$. Hence $h=3$. If there is no internal 7, a nontrivial solution lacks the required first positive digit 7. This proves the classification.
 
-最后若 $a=1$ 且 $h\ge5$，第 2 位只能为 0 或 7。若是 0，$71^2=5041$，第 3 位加上输入 0 或 7 的贡献后是 5 或 9。若是 7，第 3 位因不能出现较高指数至少为 3 的相邻 7 而必须为 0。由 $771^2=594441$，第 4 位加上输入 0 或 7 的贡献后是 9 或 3。两种均不合法。若 $h\le4$，因为 $b\ge2$，最高 7 的指数不大于 2；此时两个内部 7 只能占第 1、2 位，恰使最高 7 后面紧跟 7，亦不可能。
+## Bounds on both end gaps for arbitrary solutions
 
-至此仅余一个 7。写 $x=10^h+7\cdot10^a+1$，其中 $h\ge a+2$。若 $a\ge2$，$h<2a$ 时平方第 $h$ 位是 2；$h>2a$ 时第 $2a$ 位是 9；$h=2a$ 时第 $2a$ 列贡献 $49+2=51$，第 $2a+1$ 位是 5。因此 $a=1$。第 2 列收到 $49+1=50$，若 $h>3$，送到第 3 位的 5 无法改变。故 $h=3$，即 $x=1071$。若根本没有内部 7，非平凡输入的第一个正非零位无法为 7，也不可能。这样便得到了全部所列解。
+The following arguments allow all four digits. Every normalized solution other than 1 and 1071 has $h\ge2a+2$, and if it begins in 1 it has $h>2b$. For $1\le q\le2b-3$ the earlier estimate gives $c=\lfloor2\{10^q s\}+10^q s^2\rfloor\in\{0,1\}$. The output $(2d+c)\bmod10$ rules out $d=1,4$. If $h\le2b$ this covers every internal position of exponent at least 3. The lowest two positive positions also admit only 0 or 7: after determining digit 1, the hundreds digits of both $1^2$ and $71^2$ are zero. The preceding classification now applies.
 
+At the low end, $[a,2a-1]$ contains only zeros and nonadjacent 7s by doubling. If $h<2a$ the top would be 7. At $h=2a$, leading 4 lacks its required following 1, and leading 1 is already classified. At $h=2a+1$, leading 1 must have following 0, again classified. Leading 4 requires prefix 414 or 417 to give the square prefix 17. Digit $2a-1$ is in the doubling range and would have to be 7, making column $2a$ total $49+2\cdot1+1=52$.
 
-## 对任意合格数的两端临界位置
+First prove $h\ge2(a+b)-1$ for a new leading-1 solution. For $a\ge2$, $d_{a+1}=0$. Put $E=d_{2a-1},J=d_{2a}$. Testing $49+2J+[E=7]$ modulo ten leaves $(E,J)=(0,1),(0,4),(7,0),(7,7)$. In the first three cases carry 5 and absence of a positive-pair event at $2a+1$ force $d_{2a+1}=1$. The last case gives adjacent 7s at $2a-1,2a$. The same dichotomy holds at $a=1$: $d_2=0$ forces $d_3=1$, while $d_2=7$ gives 77. If $h\le2a+2b-2$, digit $2a+1$ is internal and at distance at most $2b-3$, so cannot be 1. For 77 beginning at $q\le2b-2$, the slightly weaker bound
+$$
+ 1.4\le2\{10^q s\}+10^q s^2\le14/9+(7+7/9)^2/100<3
+$$
+gives carry 1 or 2, hence square digit 5 or 6. This excludes the other branch.
 
-仍记 $h$ 为最高指数、$a$ 为从个位向上的首个正非零指数。若首位是 1，$b$ 仍表示从最高位到下一个非零数字的距离。下面的结论允许其余位置任意使用 $D$，也不限制非零数字数目。
+If equality $h=2a+2b-1$ holds with $a\ge2$, the only possible triple is $(d_{2a-1},d_{2a},d_{2a+1})=(7,7,4)$. In the first three branches the 1 at $2a+1$ is at distance $2b-2$, with next digit at most 4. Its carry is below 2 since $2(4/10+7/90)+(7+7/9)^2/100<2$, so its square digit fails. The remaining branch sends carry 6 from $2a$, giving 4 or 7 at $2a+1$; another 7 would start forbidden 77 at distance $2b-2$. The shallow restrictions from both ends cover every other internal position. The input therefore contains just this one 4, with every other internal nonzero digit a 7.
 
-**两个半区。** 对任何 $1,1071$ 以外的规范解，必有 $h\ge2a+2$。若首位是 1，还必有 $h>2b$。
+## Reconstructing the second block from the third
 
-先看高端。当 $1\le q\le2b-3$，写
-$$ c=\lfloor2\{10^q s\}+10^q s^2\rfloor .$$
-前文的界给出 $c\in\{0,1\}$。该位置的平方数字为 $(2d+c)\bmod10$，如果输入 $d$ 是 1 或 4，则必出现 2、3、8 或 9。因此这一高端区间的输入只可能是 0 或 7。在 $h\le2b$ 时，这包括全部指数至少为 3 的内部数字。任一规范解的第 1、2 位本来都只可能是 0 或 7：第 1 位只受加倍约束；确定第 1 位后，低数是 1 或 71，而 $1^2$ 和 $71^2=5041$ 的百位都是 0，故第 2 位也只受加倍约束。于是 $h\le2b$ 的首 1 解自动落入前文已分类的族，非平凡者只能是 1071。
+With $B=10^a$ write $x=1+BU+B^2 V$, $0<U<B$. The units digit of $U$ is 7, and the rest are zeros and isolated 7s because the corresponding square block is $2U\bmod B$. Put $c=\lfloor2U/B\rfloor$. The next square block is $(U^2+2V+c)\bmod B$. Legality of its units digit $(49+2V+c)\bmod10$ forces $c=0$ when $V$ ends in 1 or 4 and $c=1$ when it ends in 0 or 7. Given $V\bmod B$, there is at most one $U$. At the first differing digit $m$ of two choices, the difference is $\pm7$. Multiplying by $U+U'$ shows that their square block digits there differ by $\pm98\bmod10$, impossible for digits in $D$. Trying 0 and 7 successively thus reconstructs the block without fixing any square digits in advance.
 
-再看低端。$a,\ldots,2a-1$ 范围内，平方的数字只来自 $2(x-1)$。加倍在无进位时只允许输入 0 或 7，而进位 1 时只允许输入 0。故这些位置只出现互不相邻的 7 与 0。如果 $h<2a$，最高位会被迫为 7，非法。若 $h=2a$，首位为 4 时下一位不能是必需的 1；首位为 1 时所有内部非零数字都是 7，已被分类。若 $h=2a+1$，首 1 时下一位必须是 0，仍属已分类情形。若首位是 4，前三位只能是 414 或 417（平方的整数前两位必须为 17）。受低端加倍约束的第 $2a-1$ 位只能为 7，故第 $2a$ 列的原始贡献加进位为 $49+2\cdot1+1=52$，不合法。
+## Excluding the boundary, giving $h\ge2(a+b)$
 
-**两端空档的联合界。** 每个未知首 1 规范解满足
-$$ h\ge2(a+b)-1. $$
+Suppose $h=2a+2b-1$. If $a=1,d_2=0$ the forced $d_3=1$ is at distance $2b-2$ followed by 0, so its carry is at most 1. If $a=1,d_2=7$, the thousands digit of $771^2$ is 4, forcing $d_3=0$. For $b=2$ this would be the highest 7. For $b=3$ the highest 7 is followed by this zero; for $b\ge4$ its next digit is in the shallow range and cannot be 7. Hence $K\in\{49,50,51\}$ and the digits $0,7,7$ at distances $2b-2,2b-1,2b$ give a truncation ending in 203, 204 or 205.
 
-先设 $a\ge2$，令 $E=d_{2a-1},J=d_{2a}$，由加倍规则 $E\in\{0,7\}$，$d_{a+1}=0$。在第 $2a$ 位，可能的 $(E,J)$ 恰被限制在 $(0,1),(0,4),(7,0),(7,7)$。这是把 $49+2J+[E=7]$ 模 10 与 $D$ 比较所得。在前面三种分支，该列送出进位 5，第 $2a+1$ 列没有 $(x-1)^2$ 的原始贡献，因此 $d_{2a+1}=1$。在最后分支，第 $2a-1,2a$ 两位相邻且同为 7。若 $a=1$，$d_1=7,d_2\in\{0,7\}$；$d_2=0$ 时 $71^2$ 的千位是 5，迫使 $d_3=1$，而 $d_2=7$ 就在指数 1、2 处得到相邻 7。故对一切 $a$，要么 $d_{2a+1}=1$，要么在 $2a-1,2a$ 出现相邻的 7。
+For $a\ge2$ we already know the three digits in descending exponent order are $4,7,7$. Exponent $2a+2$ is at distance $q=2b-3$. Its tail starts with $.477$ and $10^qs^2=t^2/1000\ge.049$, so $1<2\{10^qs\}+10^qs^2<2$. Its digit is 0 or 7 and carry 1 rules out 7. When $b=2$ the highest 7 would coincide with the 4; when $b=3$ it would coincide with this 0. For $b\ge4$ the highest 7 is followed by zero. The truncation with digits $4,7,7$ ends in $(954+K)\bmod1000$; only $K=50$ works.
 
-由两个半区结论，$2a+1$ 严格低于最高位。若 $h\le2a+2b-2$，则 $2a+1$ 所对应的高端距离至多为 $2b-3$，该位为 1 已不可能。对另一个分支，还须多看一位：在任何高端距离 $q\le2b-2$，若从该位起连续输入 77，则
-$$1.4\le2\{10^q s\}+10^q s^2\le14/9+(7+7/9)^2/100<3.$$
-因此当前的 7 加倍后收到进位 1 或 2，输出 5 或 6，均禁用。$2a$ 对应的高端距离至多为 $2b-2$，正排除第二个分支，由此得到联合界。
+The block $U$ begins and ends in 7, so $c=1$. The top exponent of $V$ is $j=h-2a=2b-1\ge7$. It begins 10, ends 047, and all other internal 7s are isolated. Therefore
+$$
+ K_0=7^2+2V+1=144+2(V-47)=2\cdot10^j+L,\quad 0\le L<10^j,
+$$
+where $L$ is legal: doubling the isolated internal 7s gives disjoint 14s and the only forbidden digit is the 2 at $j$. Inserting a new 7 at position $m$ of $U$ first affects digit $m$ of $U^2$ by $98\equiv8\bmod10$. Since $(D+8)\cap D$ is empty modulo 10, the next 7 must be at the lowest current bad digit, up to the block end. Starting at $U=7$ this forces a 7 at $j$, since there must be another at its highest position. The term $98\cdot10^j$ repairs the initial 2 to $10^{j+2}$ and adds $49\cdot10^{2j}$. If another 7 is needed it must be at $2j$, giving
+$$
+ L+10^{j+2}+147\cdot10^{2j}+98\cdot10^{3j}+49\cdot10^{4j}.
+$$
+The blocks are disjoint. The first bad digit is 8 at $3j$, and adding 8 modulo 10 would still be forbidden. Hence $a-1$ is $j$ or $2j$. In either case the gap below the 7 at $2a-1=h-2b$ is exactly $j$, giving $f=\{10^{2b}s\}\le(7+7/9)10^{-7}$.
 
-为了检验临界等号 $h=2a+2b-1$ 上，若 $a\ge2$，必须有
-$$ (d_{2a-1},d_{2a},d_{2a+1})=(7,7,4). $$
-确实，第 $2a+1$ 位此时对应高端距离 $2b-2$。若前述低端前三个分支成立，它的数位必须为 1，而它在高端方向的下一位 $d_{2a}$ 至多为 4。此时 $2\{10^{2b-2}s\}+10^{2b-2}s^2$ 的上界为 $2(4/10+7/90)+(7+7/9)^2/100<2$，故当前 1 输出 2 或 3，不合格。只剩 $d_{2a-1}=d_{2a}=7$；其第 $2a$ 列向上送进位 6，使 $d_{2a+1}$ 为 4 或 7。若为 7，它会在高端距离 $2b-2$ 开始相邻 77，亦已排除。因此仅留 4。所有更低的内部位置到 $2a-1$ 都受低端加倍条件控制，所有更高的内部位置从 $2a+2$ 起都受高端浅层约束控制，所以**整个输入只有这一个 4，所有其他内部非零数字都是 7**。下一节的唯一重构将用于排除这个仅存的临界形式。
+If $b=4$, the highest 7 is followed by 0,4, so $t<7.05$; if $b=5$ it is followed by 0,0, so $t<7.01$. For $b\ge6$ its first following digit is 0, and its next two are 0 or 7 but cannot both be 7. Hence $t\le7+7/100+7/9000<7.071$ in this case as well. Now $t^2+2f<(7.071)^2+2(7+7/9)10^{-7}<50$, contradicting $K=50$. This proves the bound for arbitrary length.
 
+## Reconstruction at any digit 7
 
-## 第三个输入块唯一决定第二个块
-
-不限制首位，亦不限制 $h$。设已知去尾零的候选有第一个正非零指数 $a$，写
-$$B=10^a,\qquad x=1+BU+B^2V,\qquad 0<U<B.$$
-则 $U$ 的个位为 7，其余数位只用互不相邻的 7 与 0。这来自 $x^2$ 的第 $a$ 至 $2a-1$ 位等于 $2U\bmod B$。置 $c=\lfloor2U/B\rfloor\in\{0,1\}$。从 $2a$ 位开始的连续 $a$ 个平方数字组成
-$$U^2+2V+c\pmod B.$$
-这里 $1+2BU$ 写入上块的进位仍是 $c$，其余交叉项含因子 $B^3$。
-
-**唯一性。** 对给定的 $V\bmod B$，整个 $U$ 至多有一种选择，不用预先指定任何一个平方输出数位。事实上，$(49+2V+c)\bmod10\in D$ 迫使 $V$ 个位为 1、4 时 $c=0$，为 0、7 时 $c=1$。若有两个不同的 $U,U'$，取它们首个不同的数位 $m$，必有 $1\le m<a$ 且数位差为 $\pm7$。两份平方区间模 $10^{m+1}$ 的差为 $(U+U')(U-U')$，由两者个位都为 7，该位之差模 10 为 $\pm 98$，即 2 或 8。允许集 $D$ 中没有数位差模 10 为 2 或 8 的数对。此证也给出一个确定性重构法：逐位尝试 0 和 7，至多一种通过对应的平方位检查。
-
-## 排除最后一个重叠边界
-
-**定理。** 对任何新的首 1 规范解，其最高指数与两端空档必满足
-$$h\ge2(a+b).$$
-因此条件 $h<2(a+b)$ 下的首 1 非平凡规范解只有 1071。此处 $a$ 是个位到下一个非零位的距离，$b$ 是最高位到下一个非零位的距离。
-
-前节已证明 $h\ge2(a+b)-1$。暂设等号成立。先处理 $a=1$。若 $d_2=0$，则 $d_3=1$。它处在高端距离 $2b-2$，且下一位为 0，此时该列输入 1 的加倍进位至多为 1，所以输出 2 或 3。若 $d_2=7$，则由 $771^2=594441$ 在第 3 位为 4，$d_3$ 只可为 0（其余选择会让平方第 3 位非法）。当 $b=2$，第 3 位就是必须为 7 的最高内部非零位，矛盾。当 $b=3$，最高 7 的下一位即为这个 0；当 $b\ge4$，最高 7 的下一位在高端距离 $b+1\le2b-3$，只可能是 0 或 7，且不能为 7。两者均使前文 $K\in\{49,50,51\}$。在距首 $2b-2,2b-1,2b$ 的三位输入为 $0,7,7$，所以平方截断模 1000 在 $203,204,205$ 之中，均有禁用位。
-
-以下取 $a\ge2$。已知低指数 $2a+1,2a,2a-1$ 的输入依次是 $4,7,7$。第 $2a+2$ 位对应高端距离 $q=2b-3$。它下一段小数尾至少为 $.477$，且 $10^qs^2=t^2/1000\ge.049$，故
-$$1<2\{10^qs\}+10^qs^2<2.$$
-上界来自 $2(7/9)+(7+7/9)^2/1000<2$。该位置只可能填 0 或 7，进位 1 排除了 7，因此 $d_{2a+2}=0$。
-
-若 $b=2$，最高 7 的位置恰在距首 $2b-2$ 处，这里却是 4。若 $b=3$，最高 7 的位置恰在距首 $2b-3$ 处，这里刚证明是 0。故 $b\ge4$；于是最高 7 的下一位为 0，$K\in\{49,50,51\}$。距首 $2b-2,2b-1,2b$ 的三位为 $4,7,7$，平方截断末三位就是 $(954+K)\bmod1000$，只有 $K=50$ 合法。
-
-**从低端确定整个 $U$ 的非零位置。** 使用上一节的 $U,V$。$U$ 的最低位和最高位都为 7，$c=1$。$V$ 的最高指数是 $j=h-2a=2b-1\ge7$，最高数字为 1，下一位为 0；低三位按通常从左至右写为 047。其他内部数字都是孤立的 7 或 0，它们不会与最高 1 相邻。因此
-$$K_0=7^2+2V+1=144+2(V-47)=2\cdot10^j+L,\qquad 0\le L<10^j,$$
-且 $L$ 只用允许数位。理由是 $V-47$ 的低三位为零，其内部孤立 7 的加倍值分别为互不相交的 14；最高位加倍才是禁用的 2。
-
-若把 $U$ 的某个新位置 $m>0$ 从 0 改为 7，它对 $U^2$ 的首次改变在位置 $m$，该位改变量模 10 是 $2\cdot7\cdot7=98\equiv8$，引入更高位置不影响这一位。由于 $(D+8)\cap D=\varnothing$（模 10），修复法必须把下一个 7 放在当前最低禁用位，直到考察到 $a-1$ 位为止。
-
-从暂取的 $U=7$ 开始，$K_0$ 首次在 $j$ 位失败。因 $U$ 的最高位 $a-1$ 也为 7，至少还有一个 7，故必须置于 $j$ 位。新增 $98\cdot10^j$ 将原首位 2 修复成 $10^{j+2}$，同时另有 $49\cdot10^{2j}$。现在第一个失败是 $2j$ 位的 9。若尚有 7，只能放在 $2j$ 位，此时交会得到 $49+98=147$，三位都合法。精确展开后，现有块为
-$$L+10^{j+2}+147\cdot10^{2j}+98\cdot10^{3j}+49\cdot10^{4j}.$$
-由于 $j\ge7$，这些块均不重叠；第一个失败是 $3j$ 位的 8。在此前放 7 会破坏合法位，在 $3j$ 位放 7 又将 8 变成 6，仍不合法。因此 $U$ 除个位外只能有 $j$ 位，或有 $j,2j$ 两位。由其最高位为 $a-1$，便得 $a-1=j$ 或 $a-1=2j$。
-
-**从高端矛盾。** 上面两种情况均表明，低指数 $2a-1$ 处的 7 往下到下一个非零数字的距离恰为 $j$。因 $h-2b=2a-1$，这就是 $f=\{10^{2b}s\}$ 的开头，故
-$$0\le f\le(7+7/9)10^{-j}\le(7+7/9)10^{-7}.$$
-若 $b=4$，最高 7 后两位是 0、4，故 $t<7.05$；若 $b=5$，最高 7 后两位是 0、0，故 $t<7.01$。若 $b\ge6$，最高 7 后第一位为 0，第二、三位的距离不超过 $2b-3$，只能为 0 或 7，且不能两位皆为 7。因此
-$$t\le 7+7/100+7/9000<7.071.$$
-这个最后的上界也适用于 $b=4,5$。于是
-$$ t^2+2f<(7.071)^2+2(7+7/9)\,10^{-7}<50,$$
-与 $K=\lfloor t^2+2f\rfloor=50$ 矛盾。至此全部边界都已排除。
-
-
-## 任意切点处的两个中间平方块
-
-上述识别机制也可用于任意一个数字 7 的位置。令 $B=10^p$，按
-$$x=A+BU+B^2V,\qquad 0<A<B,\quad 0\le U<B$$
-分块，$A$ 的个位为 1，$U$ 的个位为 7。置 $H=\lfloor A^2/B\rfloor$、$c=\lfloor(H+2AU)/B\rfloor$。平方在指数 $p$ 和 $2p$ 起的两个宽 $p$ 的块，分别为
-$$ (H+2AU)\bmod B,\qquad (U^2+2AV+c)\bmod B.$$
-固定 $A,V\bmod B,c$，只要求两块的数位均在 $D$，就至多有一个数位也在 $D$、个位为 7 的 $U$。如果 $U\ne U'$，它们首次不同位的差记为 $\delta$。同一位中，前一输出块的差模 10 为 $2\delta$，后一输出块的差为 $4\delta$。对于 $\lvert\delta\rvert\in\{1,3,4,6,7\}$，这两个差至少一个属于禁用的差值 2、8（模 10）。因此两个选择不能都保留。这个一般判据仍需指定交界进位 $c$；低块为 1 的情形中，后一输入块的个位已经决定了它。
-
+Let $B=10^p$ and write $x=A+BU+B^2V$, $0<A<B$, $0\le U<B$, with $A$ ending in 1 and $U$ in 7. Put $H=\lfloor A^2/B\rfloor$, $c=\lfloor(H+2AU)/B\rfloor$. The square blocks beginning at $p,2p$ are $(H+2AU)\bmod B$ and $(U^2+2AV+c)\bmod B$. Given $A,V\bmod B$ and $c$, at most one admissible-digit $U$ ending in 7 makes both blocks legal. At a first differing digit with difference $\delta$, the output differences are $2\delta$ and $4\delta$ modulo 10. For $|\delta|\in\{1,3,4,6,7\}$ at least one is 2 or 8, impossible. In general the joining carry must be specified; when the low block is 1 the next input block's units digit already determines it.

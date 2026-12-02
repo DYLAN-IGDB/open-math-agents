@@ -1,50 +1,55 @@
-# A136863 的回文情形与十进制反转
+# Decimal reversal and the palindrome case of A136863
 
-称非负整数合格，如果它和它的平方都只用数字 $S=\{0,1,4,7\}$。将一个没有末尾零的正整数 $x$ 的数位倒序，所得整数记为 $R(x)$。
+Call a nonnegative integer a solution if it and its square use only $S=\{0,1,4,7\}$. For a positive integer $x$ without trailing zeros let $R(x)$ reverse its decimal digits.
 
-**定理。** 若 $x>1$、末位非零且 $x$ 合格，则 $R(x)^2$ 至少含一个 $S$ 以外的数字。因此，合格的非负十进制回文数恰为 $0$ 和 $1$。证明对整数长度和非零数字数目均无限制，也不依赖计算机搜索。这个结果解决的是 Robert Israel 猜想的回文子情形。[原猜想](https://oeis.org/A136863)
+**Theorem.** If $x>1$ is a solution with nonzero units digit, then $R(x)^2$ contains a digit outside $S$. Consequently the only nonnegative decimal palindromes that are solutions are 0 and 1. The proof allows arbitrary length and support and uses no computer search. It settles the palindrome case of Robert Israel's conjecture. [Original conjecture](https://oeis.org/A136863)
 
-## 低位平方只留下四种可能
+## The low square digits leave four possibilities
 
-从右向左将 $x$ 的数字写为 $d_0,d_1,\ldots,d_h$，规定 $d_j=0$ 对所有 $j>h$ 成立。个位只能是 $d_0=1$，因为 $4^2$ 和 $7^2$ 的个位分别是 $6$ 和 $9$。令 $a>0$ 为下一个非零位的指数。在第 $a$ 列，平方的数字是 $2d_a\bmod10$，故 $d_a=7$。
+Write $x$ from right to left as $d_0,d_1,\ldots,d_h$, setting $d_j=0$ for $j>h$. We must have $d_0=1$, since the squares of 4 and 7 end in 6 and 9. At the smallest other nonzero exponent $a>0$, the square digit is $2d_a\bmod10$, forcing $d_a=7$.
 
-若 $a=1$，反转数以 `17` 开头。将它按最高位缩放所得实数属于 $[1.7,1.8)$，平方的整数部分为 $2$ 或 $3$，结论成立。下设 $a\ge2$。写 $x=1+w$。由于 $10^{2a}\mid w^2$，平方在第 $1$ 至 $2a-1$ 列的数字完全由 $2w$ 决定。进入某列的进位必为 $0$ 或 $1$。
+If $a=1$, the reversal begins with 17. Its leading significand lies in $[1.7,1.8)$, whose square has integer part 2 or 3. Now assume $a\ge2$. Put $x=1+w$; since $10^{2a}\mid w^2$, columns 1 to $2a-1$ of the square come entirely from $2w$. The incoming carry is 0 or 1.
 
-- 进位为 $0$ 时，合法的输入数字仅为 $0$ 或 $7$。输入 $7$ 会送出进位 $1$。
-- 进位为 $1$ 时，$1+2d$ 对 $d=0,1,4,7$ 分别为 $1,3,9,15$，只有 $d=0$ 合法，随后进位归零。
+- With carry 0, the only possible inputs are 0 and 7, and 7 produces carry 1.
+- With carry 1, the possible totals $1+2d$ for $d=0,1,4,7$ are $1,3,9,15$. Only $d=0$ works, resetting the carry to zero.
 
-因此 $d_{a+1}=0$，而第 $1$ 至 $2a-1$ 位中的所有非零位都是互不相邻的 $7$。记 $E=d_{2a-1}$，$D=d_{2a}$。第 $2a$ 列第一次出现来自 $w^2$ 的原始贡献 $49$，该列总和为
-$$49+2D+\mathbf{1}_{E=7}.$$
-要求个位合法，仅有四组可能：$(E,D)=(0,1),(0,4),(7,0),(7,7)$。当 $E=7$ 时，还有 $d_{2a-2}=0$。
+Hence $d_{a+1}=0$, and the nonzero digits from 1 through $2a-1$ are isolated 7s. Set $E=d_{2a-1}$, $D=d_{2a}$. Column $2a$ receives the first contribution of $w^2$, namely 49, so the total is $49+2D+\mathbf1_{E=7}$. Requiring an allowed units digit leaves $(E,D)=(0,1),(0,4),(7,0),(7,7)$. If $E=7$, then also $d_{2a-2}=0$.
 
-## 同样的数字出现在反转数的高端时全部矛盾
+## All four cases fail at the high end of the reversal
 
-令 $z=R(x)/10^h=1+10^{-a}t$。在 $z$ 的小数部分，第 $j$ 位正是 $d_j$。因为 $d_a=7$、$d_{a+1}=0$，再往后的每位至多为 $7$，有
-$$7\le t\le 7+7/90.$$
-令 $M=\lfloor10^{2a}(z-1)\rfloor$、$f=10^{2a}(z-1)-M$。由 $0\le f\le7/9$（所有后续小数位至多为 $7$），可得
-$$K:=\lfloor t^2+2f\rfloor\in\{49,50,51\}.$$
-这里用到了 $(7+7/90)^2+14/9<52$。直接展开平方给出
-$$Q:=\lfloor10^{2a}z^2\rfloor=10^{2a}+2M+K.$$
-由 $M$ 的最后两位为 $E,D$，如今可以逐一排除四组可能。
+Write $z=R(x)/10^h=1+10^{-a}t$, whose $j$-th fractional digit equals $d_j$. From $d_a=7,\ d_{a+1}=0$ and the bound 7 on all later digits,
 
-| $E$ | $D$ | $Q$ 中必有的禁用位 |
+$$
+ 7\le t\le7+7/90.
+$$
+
+Let $M=\lfloor10^{2a}(z-1)\rfloor$ and $f=10^{2a}(z-1)-M$. Since $0\le f\le7/9$ and $(7+7/90)^2+14/9<52$,
+
+$$
+ K=\lfloor t^2+2f\rfloor\in\{49,50,51\},\qquad
+ Q=\lfloor10^{2a}z^2\rfloor=10^{2a}+2M+K.
+$$
+
+The last two digits of $M$ are $E,D$. Thus:
+
+| $E$ | $D$ | Forbidden digit in $Q$ |
 |---:|---:|---|
-| 0 | 1 | 末两位介于 $51$ 与 $53$，十位为 $5$。 |
-| 0 | 4 | 末两位介于 $57$ 与 $59$，十位为 $5$。 |
-| 7 | 0 | 末两位介于 $89$ 与 $91$，十位为 $8$ 或 $9$。 |
-| 7 | 7 | 由 $d_{2a-2}=0$，$M$ 的末三位为 `077`，$Q$ 的末三位介于 $203$ 与 $205$，百位为 $2$。 |
+| 0 | 1 | Last two digits 51–53, tens digit 5. |
+| 0 | 4 | Last two digits 57–59, tens digit 5. |
+| 7 | 0 | Last two digits 89–91, tens digit 8 or 9. |
+| 7 | 7 | $d_{2a-2}=0$, so $M$ ends in 077. The last three digits of $Q$ are 203–205, hundreds digit 2. |
 
-由于 $a\le h$，整数 $Q$ 就是把 $R(x)^2$ 末尾 $2(h-a)$ 位截去的结果。因此 $Q$ 中的禁用位也是 $R(x)^2$ 的禁用位。若 $x$ 为正回文数，其末位必非零，且 $x=R(x)$。上述矛盾排除了所有 $x>1$。直接验证 $0$ 和 $1$ 即得完整分类。
+As $a\le h$, $Q$ is $R(x)^2$ with its last $2(h-a)$ digits removed. The forbidden digit therefore belongs to the actual square. A positive palindrome has nonzero last digit and equals its reversal, ruling out all $x>1$. Both 0 and 1 work.
 
-同一证明还排除了仅在两端对称的一族数。若一个合格数在低端第 $a$ 位首次出现非零数字且 $a\ge2$，任何其他整数只要数位都在 $S$ 中，且其开头 $2a+1$ 位依次是 $d_0,d_1,\ldots,d_{2a}$，其平方就必有禁用位。余下数位只用于估计 $t$ 与 $f$，可以任意选择。一般猜想仍未解决，本文未确认这个子情形的发表优先权。
+The proof also excludes partial symmetry at the ends. Given such a solution with first nonzero positive exponent $a\ge2$, any integer over $S$ whose first $2a+1$ digits are $d_0,d_1,\ldots,d_{2a}$ has a forbidden square digit. The rest of that integer is arbitrary, since only upper bounds on $t,f$ use it. The general conjecture remains open; publication priority for this subcase has not been established here.
 
-## 完整的 Lean 核验
+## Lean verification
 
-上述反转定理和包括 $0$ 在内的回文分类都已通过 Lean 4.33.1 内核检查。形式化将十进制反转定义为两个整数同为 $h+1$ 位，且每一位与另一整数的对应反向数位相等。对一个数要求同样的关系便是回文。主定理分别为 `A136863.reversal_exclusion` 与 `A136863.palindrome_classification`。[主证明](A136863Reversal.lean) · [反转关系与数位](A136863ReversalDigits.lean) · [低位分析](A136863ReversalLow.lean) · [前缀引理](A136863ReversalPrefix.lean) · [高位分析](A136863ReversalHigh.lean) · [数位定义](A136863Gap.lean)
+Lean 4.33.1 checked the reversal theorem and the classification including 0. The formal reversal relation requires two integers of the same length $h+1$ with equal corresponding reversed digits. A palindrome satisfies this relation with itself. The main theorems are **A136863.reversal_exclusion** and **A136863.palindrome_classification**. [Main proof](A136863Reversal.lean) · [Reversal relation and digits](A136863ReversalDigits.lean) · [Low digits](A136863ReversalLow.lean) · [Prefix lemma](A136863ReversalPrefix.lean) · [High digits](A136863ReversalHigh.lean) · [Digit definitions](A136863Gap.lean)
 
-在本目录用配有 elan 的 Bash 执行下面的命令即可从源文件重新编译。六个模块仅依赖 Lean 标准库。实测两条主定理的公理依赖都是 `propext`、`Classical.choice`、`Quot.sound`。
+Rebuild the six modules from this directory using Bash and elan. They use only Lean's standard library. The reported axiom dependencies for both theorems are *propext*, *Classical.choice* and *Quot.sound*.
 
-```sh
+~~~sh
 (
   set -eu
   export LEAN_PATH=$(mktemp -d)
@@ -54,4 +59,4 @@ $$Q:=\lfloor10^{2a}z^2\rfloor=10^{2a}+2M+K.$$
   printf '%s\n' 'import A136863Reversal' '#print axioms A136863.reversal_exclusion' '#print axioms A136863.palindrome_classification' > "$LEAN_PATH/Audit.lean"
   lean +leanprover/lean4:v4.33.1 "$LEAN_PATH/Audit.lean"
 )
-```
+~~~

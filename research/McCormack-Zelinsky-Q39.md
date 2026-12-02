@@ -1,32 +1,32 @@
-# McCormack–Zelinsky 第 39 问的反例
+# A counterexample to McCormack and Zelinsky's Question 39
 
-**163920 是强伪完全数，并且每个强伪完全表示都必须同时舍去 1 和 163920。** 这否定了 McCormack 和 Zelinsky 的第 39 问。按他们的定义，强伪完全表示是一个由正约数组成、在互补运算 $d\mapsto n/d$ 下封闭、元素之和等于 $2n$ 的集合。第 39 问问是否每个拥有这种表示的数也拥有包含 $n$ 的这种表示。包含 $n$ 与包含 1 等价。[原文与问题](https://arxiv.org/html/2312.11661v4#Thmtheorem39)
+**163920 is strongly pseudoperfect, and every strongly pseudoperfect representation of it omits both 1 and 163920.** This gives a negative answer to McCormack and Zelinsky's Question 39. A strongly pseudoperfect representation is a set of positive divisors closed under $d\mapsto n/d$ whose sum is $2n$. Question 39 asks whether every number with such a representation also has one containing $n$. A representation contains $n$ precisely when it contains 1. [Original question and definitions](https://arxiv.org/html/2312.11661v4#Thmtheorem39)
 
-## 一个强伪完全表示
+## A strongly pseudoperfect representation
 
-取 $m=240,\ p=683,\ n=mp=163920$。它也满足通常的伪完全条件，因为 $n=n/2+n/3+n/6$ 是三个互异真因数之和。由于 $p$ 是素数且 $p\nmid m$，所有互补约数对恰好由 $a\mid m$ 一一编号，第 $a$ 对为 $\{a,p(m/a)\}$。特别地，编号 $a=1$ 代表端点对 $\{1,n\}$。
+Take $m=240,\ p=683,\ n=mp=163920$. It is pseudoperfect in the usual sense as well, since $n=n/2+n/3+n/6$ is a sum of three distinct proper divisors. As $p$ is prime and $p\nmid m$, all complementary pairs are indexed exactly once by $a\mid m$. Pair $a$ is $\{a,p(m/a)\}$. In particular, index $a=1$ corresponds to the endpoints $\{1,n\}$.
 
-设 $\sigma(m)=(1+2+4+8+16)(1+3)(1+5)=744$。删去编号 $T=\{1,12,48\}$ 的三对，保留其余各对。删去的编号之和为 61，对应的 $m/a$ 之和为 $240+20+5=265$，所以保留的约数之和为
+Put $\sigma(m)=(1+2+4+8+16)(1+3)(1+5)=744$. Delete the three pairs with indices $T=\{1,12,48\}$ and keep all the others. The deleted indices sum to 61, and their corresponding values of $m/a$ sum to $240+20+5=265$. Thus the retained divisors sum to
 
 $$
 (744-61)+683(744-265)=683(1+479)=2n.
 $$
 
-## 排除所有包含端点的表示
+## Excluding every representation that contains the endpoints
 
-设 $R$ 是任意一个强伪完全表示保留的编号集合，写 $A=\sum_{a\in R} a$ 和 $B=\sum_{a\in R}m/a$。由 $A+pB=2mp$ 可知 $p\mid A$。又 $0<A\le744<2p$，所以 $A=683$、$B=479$。因此其删去集合 $T$ 必满足
+Let $R$ be the indices retained in any strongly pseudoperfect representation, and write $A=\sum_{a\in R} a$ and $B=\sum_{a\in R}m/a$. The equation $A+pB=2mp$ gives $p\mid A$. Since $0<A\le744<2p$, we obtain $A=683$ and $B=479$. Its deleted set $T$ must therefore satisfy
 
 $$
 \sum_{a\in T}a=61,\qquad\sum_{a\in T}240/a=265.
 $$
 
-如果保留端点，则 $1\notin T$，故 $T$ 的可选元素恰为
+If the endpoints are retained, then $1\notin T$. The possible members of $T$ are therefore
 
 $$
 D=\{2,3,4,5,6,8,10,12,15,16,20,24,30,40,48,60\}.
 $$
 
-只在 $a=16$ 或 $48$ 时 $240/a$ 为奇，而 $16+48>61$，因此两者必须恰取一个。再要求互补和模 15 等于 $265\bmod15=10$。下表列出普通和为 61 且通过这两个筛选的所有子集。
+The value of $240/a$ is odd only for $a=16$ or $48$. Since $16+48>61$, exactly one of these two indices occurs. The complementary sum must also equal $265\bmod15=10$ modulo 15. The table lists all subsets with ordinary sum 61 that pass both tests.
 
 | $T$ | $\sum_{a\in T}240/a$ |
 |---|---:|
@@ -35,7 +35,7 @@ $$
 | $\{2,4,5,6,8,16,20\}$ | 325 |
 | $\{2,3,8,48\}$ | 235 |
 
-四个值都与 265 不同，矛盾。以下纯整数枚举可复核表的完备性。
+None of the four values equals 265, a contradiction. The following integer enumeration checks that the table is exhaustive.
 
 ~~~python
 from itertools import combinations
@@ -50,10 +50,10 @@ for k in range(len(D) + 1):
             print(T, b)
 ~~~
 
-独立的通用子集和程序可检验其他底数。对于 $n>1$，如有省去端点的强表示，则必须满足 $\sigma(n)\ge3n+1$。在 $n\le10^6$ 中共有 20,173 个数满足这个必要条件。去掉端点约数对后，用互补约数对的权重做 0-1 子集和，平方根固定点的权重只计一次。可达 $n-1$ 等价于拥有含端点表示，可达 $2n$ 等价于拥有不含端点表示。上述范围内恰有 163920、391320、517020 三个数只可达后者，因此 163920 是第 39 问的最小反例。运行本目录中的 `python strong_pseudoperfect_check.py --through 1000000` 可复核。[证书与通用验证程序](./strong_pseudoperfect_check.py)
+A separate subset-sum computation tests other bases. For $n>1$ an endpoint-free strong representation requires $\sigma(n)\ge3n+1$. In the range $n\le10^6$, exactly 20,173 numbers meet this necessary condition. Remove the endpoint pair and run a 0–1 subset-sum calculation on the weights of the remaining complementary pairs, counting a fixed square root once. Reachability of $n-1$ is equivalent to a representation containing the endpoints. Reachability of $2n$ is equivalent to an endpoint-free representation. Exactly 163920, 391320 and 517020 attain only the latter target in this range. Hence 163920 is the least counterexample to Question 39. Run `python strong_pseudoperfect_check.py --through 1000000` in this directory to reproduce the computation. [Certificate and general verifier](./strong_pseudoperfect_check.py)
 
-## 与幂封闭问题的关系
+## Relation to closure under powers
 
-Wang–Zelinsky 第 21 问问强伪完全数的每个正整数次幂是否也强伪完全。第 5 定理从底数的一个含端点表示出发证明其所有正整数次幂均强伪完全。第 39 问的反例排除了把第 5 定理普遍用于所有底数的办法。对 $N=163920^2$，取较小侧 $1,2,5,8,9,16,900,3840,68300$ 标出的互补轨道，其并集元素之和恰为 $2N$，并含有两端点。因此 $163920$ 的所有正偶次幂均强伪完全。[幂封闭问题和相关定理](https://arxiv.org/html/2609.36068v3#S4)
+Wang and Zelinsky's Question 21 asks whether every positive power of a strongly pseudoperfect number is strongly pseudoperfect. Their Theorem 5 proves this when the base has a representation containing the endpoints. The counterexample to Question 39 rules out applying that theorem directly to every base. For $N=163920^2$, take the complementary orbits specified by their smaller members $1,2,5,8,9,16,900,3840,68300$. Their union sums to $2N$ and includes both endpoints. Consequently every positive even power of $163920$ is strongly pseudoperfect. [Power-closure question and theorem](https://arxiv.org/html/2609.36068v3#S4)
 
-截至 2026 年 12 月 2 日，核对了原文、Wang–Zelinsky 2026 年 10 月第 3 版、OEIS 条目及 Peter Taylor 的 2025 年项目。OEIS 列强伪完全数，其约数轨道检验允许任意端点选择；Taylor 的项目计算奇强伪完全数。所查资料未记录上述偶数区分两类的结论。检索未覆盖未公开手稿，也未确立优先权。[OEIS A334405](https://oeis.org/A334405/internal)　[Taylor 的计算说明与代码](https://cheddarmonk.org/maths/strongly_pseudoperfect_numbers/)
+The sources checked on December 2, 2026 include the original paper, the October 2026 third version of Wang and Zelinsky, the OEIS entry and Peter Taylor's 2025 project. The OEIS orbit test allows either choice of endpoints. Taylor computes odd strongly pseudoperfect numbers. The sources checked do not record the distinction above for these even numbers. The search did not include unpublished manuscripts, and priority remains unestablished. [OEIS A334405](https://oeis.org/A334405/internal) · [Taylor's computations and code](https://cheddarmonk.org/maths/strongly_pseudoperfect_numbers/)

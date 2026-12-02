@@ -1,53 +1,25 @@
-# 三块平方的两端刚性与高位矛盾
+# A three-block obstruction from both ends of a square
 
-设 \(D=\{0,1,4,7\}\)。若一个数的所有十进制数字都在 \(D\)，称其数位合法，实数采用通常的十进制展开。下文不对块长、间隔或非零位数设上界。[A136863 原题](https://oeis.org/A136863)
+Let $D=\{0,1,4,7\}$; call an integer or a real number digit-legal if its ordinary decimal expansion uses only $D$. No polynomial $P\in\mathbb Z_{\ge0}[z]$ with exactly three nonzero coefficients has every coefficient of $P$ and $P^2$ digit-legal. Thus any three fixed positive blocks at fixed distinct exponents, dilated by multiplying all exponents by the same sufficiently large integer, fail either in the input or its square. [OEIS A136863](https://oeis.org/A136863)
 
-**定理。** 不存在恰有三个非零系数的多项式 \(P\in\mathbb Z_{\ge0}[z]\)，使 \(P\) 与 \(P^2\) 的每一个系数都数位合法。因此任意三个固定的正整数块，放在任意三个固定的不同指数上后，把指数共同乘以任意充分大的整数，所得十进制拼接必有一个禁用数字出现在原数或平方中。
+Remove a common monomial and write $P=U+Vz^i+Wz^j$, $0<i<j$. Its end squares force the last nonzero digits of $U,W$ to be 1. Legality of $2UV$ forces the last nonzero digit of $V$ to be 7. Unless $j=2i$, the isolated coefficient $V^2$ ends after stripping zeros in 9. Write $U=10^uA,V=10^vB,W=10^wC$. The two summands in $V^2+2UW$ have last nonzero digits 9 and 2. Their positions must coincide, so $2v=u+w$. We need
+$$
+ A,\ B,\ C,\ A^2,\ C^2,\ 2AB,\ 2BC,\ B^2+2AC
+$$
+all legal. If $A\ne C$, pad with leading zeros and take their first differing digit from the right, of difference $\delta$. At that position the square difference is $2\delta\bmod10$, as $A+C$ ends in 2. Since differences of digits in $D$ cannot be 2 or 8 modulo 10, only $\delta=\pm3,\pm7$ remain. But the digits of $2AB,2BC$ there differ by $4\delta\bmod10$ since $B$ ends in 7, giving 2 or 8 for every remaining choice. Thus $A=C$.
 
-这里先从低位证明两个端块必须相同，再从高位排除剩下的全部情形。论证也给出一个只涉及正实数的独立结论。
+**Leading-digit lemma.** No positive reals $A,B$ make $A,B,A^2,2AB,B^2+2A^2$ all digit-legal. Normalize the first two digits as $A=(a+\alpha)10^r$, $B=(b+\beta)10^s$ with $0\le\alpha,\beta\le7/9$. Each of $a,b$ lies in $\{10,11,14,17,40,41,44,47,70,71,74,77\}$ (pad on the right when necessary). Let $F(L)$ be the smallest digit-legal integer at least $L$. From $A^2,2AB$ we need
+$$
+ 81F(a^2)\le(9a+7)^2,\quad 81F(2ab)\le2(9a+7)(9b+7).
+$$
+The first test leaves $a=10,41$; the second gives respectively $b=47,70,71$ and $b=14,17$. To test the last expression divide it by $10^{2\max(r,s)}$ and take the floor, which must be legal. Put $a'=9a+7,b'=9b+7$. For $s<r,s=r,s>r$ respectively the three intervals are
+$$
+ [2a^2,\lfloor(200a'^2+b'^2)/8100\rfloor],\
+ [2a^2+b^2,\lfloor(2a'^2+b'^2)/81\rfloor],\
+ [b^2,\lfloor(100b'^2+2a'^2)/8100\rfloor].
+$$
 
-## 从第一个不同的低位识别端块
-
-去掉公共的 \(z\) 幂，写成 \(P=U+Vz^i+Wz^j\)，\(0<i<j\)。以下的末位均指去掉十进制尾零后的个位。由 \(U^2,W^2\) 合法，\(U,W\) 的末位都是 1。由 \(2UV\) 合法，\(V\) 的末位必为 7。若 \(j\ne2i\)，\(V^2\) 独占 \(z^{2i}\) 项，其末位 9 禁用，故 \(j=2i\)。
-
-写 \(U=10^u A,\ V=10^v B,\ W=10^w C\)，其中 \(A,B,C\) 的个位依次为 1、7、1。中间系数 \(V^2+2UW\) 的两个加数在其各自首个非零低位上的数字为 9、2，两者都禁用，因此 \(2v=u+w\)。去掉这些公共的十次幂后，以下数全部合法：
-
-\[
-A,\ B,\ C,\ A^2,\ C^2,\ 2AB,\ 2BC,\ B^2+2AC .
-\]
-
-若 \(A\ne C\)，把较短者向左补零，设它们从个位起第一次不同在第 \(j\) 位，数字之差为 \(\delta\)。数字差集 \(D-D\) 模十不含 2、8。由于 \(A+C\) 的个位为 2，\(A^2-C^2\) 在第 \(j\) 位的数字差同余于 \(2\delta\pmod{10}\)。所有可能的非零 \(\delta\) 是 \(\pm1,\pm3,\pm4,\pm6,\pm7\)，据此前一同余只留下 \(\pm3,\pm7\)。另一方面，\(2AB-2BC=2B(A-C)\)，在同一位的数字差同余于 \(4\delta\pmod{10}\)。对所余的 \(\delta\)，结果一律为 2 或 8，矛盾。故 \(A=C\)，中间系数化为 \(B^2+2A^2\)。
-
-## 两位高端判据
-
-**引理。** 不存在正实数 \(A,B\)，使
-\[
-A,\quad B,\quad A^2,\quad 2AB,\quad B^2+2A^2
-\]
-均数位合法。
-
-将 \(A=(a+\alpha)10^r,\ B=(b+\beta)10^s\) 各自缩放到首两位，其中 \(10\le a,b\le77\) 是合法的两位整数，\(0\le\alpha,\beta\le7/9\)，\(r,s\) 可为任意整数。只有一位有效数字时在右侧补零。任何合法实数按十次幂缩放并向下取整，所得整数仍合法。
-
-令 \(F(L)\) 为不小于整数 \(L\) 的最小合法整数。先检查
-\[
-81F(a^2)\le(9a+7)^2,\qquad
-81F(2ab)\le 2(9a+7)(9b+7).
-\]
-这两式是 \(A^2\) 与 \(2AB\) 合法的必要条件。\(a,b\) 各只有 12 种选择，分别从 \(10,11,14,17,40,41,44,47,70,71,74,77\) 中取。第一式只留下 \(a=10,41\)；第二式在这两行中分别只留下 \(b=47,70,71\) 和 \(b=14,17\)。
-
-最后将 \(B^2+2A^2\) 除以 \(10^{2\max(r,s)}\) 再向下取整。它必须是合法整数。记 \(a'=9a+7,\ b'=9b+7\)。依次考虑 \(s<r,\ s=r,\ s>r\)，所得整数分别落在下列三个闭区间内：
-
-\[
-\begin{split}
-&[2a^2,\ \lfloor(200a'^2+b'^2)/8100\rfloor],\\
-&[2a^2+b^2,\ \lfloor(2a'^2+b'^2)/81\rfloor],\\
-&[b^2,\ \lfloor(100b'^2+2a'^2)/8100\rfloor].
-\end{split}
-\]
-
-指数不同的两种情形中，较小的一侧平方至多乘以 \(1/100\)。下表逐行列出实际区间。
-
-| \(a,b\) | \(s<r\) | \(s=r\) | \(s>r\) |
+| $a,b$ | $s<r$ | $s=r$ | $s>r$ |
 |---|---|---|---|
 | 10,47 | 200–255 | 2409–2515 | 2209–2285 |
 | 10,70 | 200–282 | 5100–5241 | 4900–5011 |
@@ -55,6 +27,4 @@ A,\quad B,\quad A^2,\quad 2AB,\quad B^2+2A^2
 | 41,14 | 3362–3492 | 3558–3709 | 196–253 |
 | 41,17 | 3362–3493 | 3651–3806 | 289–350 |
 
-十五个区间内均无合法整数，例如 4900 以上的首个合法整数为 7000。因此引理得证。对前一节的整数 \(A,B\) 应用引理，就得到三块定理。表内全部整除和前缀筛选可用同目录的 [Python 脚本](./a136863_three_block_check.py) 复算。
-
-最后说明定理与原猜想的联系。对于 \(P(10^k)\)，只要 \(10^k\) 大于 \(P,P^2\) 的每个系数，各系数就分别占据互不重叠的十进制块。这个论证还直接适用于任何已经满足不重叠条件的有限 \(k\)。任意整数的竖式平方可以有相邻系数之间的进位，这正是从本定理推到原猜想仍需处理的地方。
+All fifteen intervals omit every legal integer; for instance the first legal integer above 4900 is 7000. This proves the lemma and, with $A=C$ above, the polynomial theorem. The [integer verifier](./a136863_three_block_check.py) reproduces the filters and the table. For $P(10^k)$ it suffices that every coefficient of both polynomials be less than $10^k$: they then occupy disjoint blocks. Overlapping blocks and carries between them remain possible for general integer inputs.

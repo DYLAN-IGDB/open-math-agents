@@ -1,4 +1,4 @@
-"""复核 A136863 中至多五个非零十进制位的全部解。仅需 Python 3。"""
+"""Check all A136863 solutions with at most five nonzero decimal digits using Python 3."""
 
 from itertools import combinations, product
 
@@ -11,12 +11,12 @@ def all_digits_allowed(value):
 
 
 def representative_bound(k):
-    """个位固定在 0，其余 k 个指数中的最大指数界。"""
+    """Bound the largest of the other k exponents when the units have exponent zero."""
     return 4 * k * 2 ** (k - 1)
 
 
 def enumerate_patterns(k, bound):
-    """检查所有 k+1 个非零位的规范代表；最低位固定为 1。"""
+    """Test normalized representatives with k+1 nonzero digits and units digit 1."""
     powers = [10**i for i in range(bound + 1)]
     witnesses = []
     terminal_count = 0
@@ -31,14 +31,14 @@ def enumerate_patterns(k, bound):
                 witnesses.append(prefix)
             return
 
-        # 更高的输入位不会改变平方在该位以下的任何数字。
+        # Higher input digits cannot change any square digit below this position.
         last = bound - remaining + 1
         if first_bad is not None:
             last = min(last, first_bad)
         for pos in range(top + 1, last + 1):
             old = int(square_digits[pos]) if pos < len(square_digits) else 0
             for digit in NONZERO:
-                # 加入 digit * 10**pos 后，该位精确增加 2*digit (mod 10)。
+                # Adding digit * 10**pos increases this square digit by 2*digit modulo 10.
                 if str((old + 2 * digit) % 10) in ALLOWED:
                     visit(prefix + digit * powers[pos], pos, remaining - 1)
 
@@ -47,7 +47,7 @@ def enumerate_patterns(k, bound):
 
 
 def brute_force(k, bound):
-    """独立复核小界；直接枚举位置及数字，不做前缀剪枝。"""
+    """Check small bounds independently by enumerating positions and digits without pruning."""
     powers = [10**i for i in range(bound + 1)]
     witnesses = []
     for pos in combinations(range(1, bound + 1), k):
@@ -59,10 +59,10 @@ def brute_force(k, bound):
 
 
 if __name__ == "__main__":
-    print("非零位数 | 最大指数界 | 终端候选数 | 合格代表")
+    print("Nonzero digits | Maximum exponent bound | Final candidates | Admissible representatives")
     for k in range(1, 5):
         bound = representative_bound(k)
         count, found = enumerate_patterns(k, bound)
         if k <= 3 and found != brute_force(k, bound):
-            raise RuntimeError("直接枚举和前缀枚举不一致")
+            raise RuntimeError("Direct enumeration and prefix enumeration disagree")
         print(f"{k+1:8d} | {bound:10d} | {count:10d} | {found}")

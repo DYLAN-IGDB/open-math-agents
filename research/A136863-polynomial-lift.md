@@ -1,53 +1,53 @@
-# 固定首两项 $1071+47017z$ 的系数延伸
+# Extending the fixed first two coefficients $1071+47017z$
 
-记 $D=\{0,1,4,7\}$，把十进制每一位都在 $D$ 中的非负整数称为合法。设 $A=1071,\ B=47017,\ M=2A=2142$。有 $A^2=1147041,\ 2AB=100710414$。
+Call a nonnegative integer admissible if all its decimal digits lie in $D=\{0,1,4,7\}$. Put $A=1071,\ B=47017,\ M=2A=2142$. Then $A^2=1147041,\ 2AB=100710414$.
 
-**得到两个不同结论。** 若有限多项式 $P(z)=A+Bz+\cdots$ 和 $P(z)^2$ 的所有系数均合法，则 $P$ 至少有六个非零项。这允许其余幂次、系数长度、尾零任意。另一方面，确实可以构造无限形式幂级数 $P$，使 $P$ 和 $P^2$ 的每个系数都合法。因此只从低次端读取任意固定长度的合法前缀，都无法排除这个起点。下文未得到给出反例的有限多项式。
+If every coefficient of a finite polynomial $P(z)=A+Bz+\cdots$ and its square is admissible, $P$ must have at least six nonzero terms. The other exponents, coefficient lengths and trailing zeros are unrestricted. On the other hand, there is an infinite formal power series $P$ all of whose coefficients and square coefficients are admissible. Thus checking any fixed number of coefficients from the low end cannot exclude this start. No finite polynomial yielding a counterexample is obtained here.
 
-## 排除所有至多五项的有限模板
+## Ruling out at most five terms
 
-设 $p_i=[z^i]P$。不写出的项取零。$B^2$ 个位为 9，故 $[z^2]P^2=B^2+2Ap_2$ 必须有 $p_2\ne0$。下面的枚举排除了次数至多 2 的全部模板。于是若有更多项，第四个非零幂次 $i$ 不能大于 4，否则 $z^0,\ldots,z^4$ 的平方系数完全等于前三项自身的平方系数。
+Write $p_i=[z^i]P$, taking missing terms to be zero. Since $B^2$ ends in 9, the coefficient $B^2+2Ap_2$ forces $p_2\ne0$. The enumeration below excludes degree at most 2. Hence if more terms occur, the fourth nonzero exponent $i$ is at most 4: otherwise the first five square coefficients equal those of the three-term polynomial squared.
 
-如果还有第五项，设其幂次为 $j$，且它是最高项。$p_j^2$ 合法，故 $p_j$ 剥去尾零后的个位是 1；$[z^{i+j}]P^2=2p_i p_j$ 合法，故 $p_i$ 剥去尾零后的个位是 7。这样 $p_i^2$ 剥去尾零后的个位为 9，不能独占 $z^{2i}$。所有其他幂次都低于 $i$，唯有 $p_jp_{2i-j}$ 能修复该系数，因此 $j\le2i\le8$。连同三项和四项的情形，只须检查总次数至多 8。
+If a fifth term with exponent $j$ is the highest term, $p_j^2$ admissible implies that $p_j$ stripped of trailing zeros ends in 1. The coefficient $2p_ip_j$ at $i+j$ forces the stripped $p_i$ to end in 7. Its square ends in 9 after stripping and cannot occupy degree $2i$ alone. All other exponents except $j$ are below $i$, so a product involving $p_jp_{2i-j}$ must contribute, forcing $j\le2i\le8$. Thus degrees up to 8 cover the three-, four- and five-term cases.
 
-按个位、十位等逐层提升所有未知 $p_i$。在模 $10^{k+1}$ 下，枚举各 $p_i$ 在上一步模 $10^k$ 的残数上添加的一个许可数字，检查平方每个系数的第 $k$ 位。低次从 $i=2$ 往上读时，只有 $2Ap_i$ 涉及新引入的系数；所有较高乘积留至这一层的输入数字选齐之后再查。表格给出每一层留下的完整余数组数。最高次系数容许零，因此第 8 行的结果也涵盖次数小于 8 的模板。
+Lift the unknown $p_i$ one decimal digit at a time. From residues modulo $10^k$, append each possible admissible digit and test digit $k$ of every square coefficient. Reading the new coefficients from degree 2 upwards, the only occurrence of the newly introduced $p_i$ at degree $i$ is $2Ap_i$. Check the higher products once the whole input layer is fixed. The table counts complete surviving residue tuples. Allowing zero as a leading coefficient includes smaller degrees.
 
-| 允许最高次数 | 末一位 | 末二位 | 末三位 | 末四位 | 末五位 | 末六位 |
+| Maximum degree | 1 digit | 2 digits | 3 digits | 4 digits | 5 digits | 6 digits |
 |---:|---:|---:|---:|---:|---:|---:|
 | 2 | 1 | 1 | 0 | | | |
 | 4 | 1 | 1 | 0 | | | |
 | 8 | 1 | 5 | 5 | 20 | 11 | 0 |
 
-自反四次式 $P=A+Bz+Cz^2+Bz^3+Az^4$ 还有一个直接证书。设 $c=C\bmod10$。由 $B^2+2AC$ 合法可知 $c=1$ 或 4。若 $c=1$，$[z^3]P^2=2B(A+C)$ 个位为 8。若 $c=4$，$[z^4]P^2=2A^2+2B^2+C^2$ 个位为 6。两者均不能成立。
+For the reciprocal quartic $A+Bz+Cz^2+Bz^3+Az^4$ there is a direct certificate. Put $c=C\bmod10$. The units digit of $B^2+2AC$ forces $c=1$ or 4. For $c=1$, $2B(A+C)$ at degree 3 ends in 8. For $c=4$, $2A^2+2B^2+C^2$ at degree 4 ends in 6. Both are impossible.
 
-## 精确判定一个给定系数能否延伸
+## Deciding whether a given step can be completed
 
-若此前已定 $p_1,\ldots,p_{n-1}$，令 $T=\sum_{i=1}^{n-1}p_i p_{n-i}$。下一步要找合法整数 $C$ 使 $T+2142C$ 合法。从初始进位 $t=T$ 开始，选输入数字 $d\in D$，若 $(t+2142d)\bmod10\in D$，就转到 $\lfloor(t+2142d)/10\rfloor$。通过若干步到达 0 恰好等价于有这样的有限 $C$，末尾可用高位零刷出进位。
+For fixed $p_1,\ldots,p_{n-1}$, put $T=\sum_{i=1}^{n-1}p_i p_{n-i}$. We need an admissible $C$ with $T+2142C$ admissible. Start at carry $t=T$. For $d\in D$ with $(t+2142d)\bmod10\in D$, move to $\lfloor(t+2142d)/10\rfloor$. A path to zero is equivalent to a finite completion $C$, allowing leading zero input digits to flush the last carry.
 
-每个 $t\bmod10$ 都有至少一个合法输入。若 $t>1666$，任一边都严格下降；若 $0\le t\le1666$，每条边的终点也在此范围（$2142\cdot7=14994=9\cdot1666$）。从 0 沿反向边穷尽，得到 1659 个状态可以在最多 19 步输出完毕。余下的 8 个状态为
-
-$$
-238,\ 245,\ 308,\ 315,\ 938,\ 945,\ 1008,\ 1015 .
-$$
-
-它们恰好是 $238+7W$，其中 $W$ 由至多三位的 0 和 1 组成。从这些状态只能读入 1，进入 $238+7\lfloor W/10\rfloor$，最终卡在 238 自环。这个论证也显示，$W$ 有任意多位时，$T=238+7W$ 都不能延伸。对于本题的二次项，可取 $p_2=1170471$，给出 $B^2+2142p_2=4717747171$。
-
-## 无限形式幂级数的构造
-
-下面构造的无限级数，以及满足同样数位条件的一切非多项式级数，都在 \(\mathbb C(z)\) 上超越。[首位数字与代数函数的证明](./A136863-algebraic-series.md)
-
-固定 $J=2B^2=4421196578$。使用上述精确判据，可核验全部 1667 个整数 $J+c,\ 0\le c\le1666$ 都有有限补项。这个固定证书使以下归纳可以一直继续。
-
-已构造至第 $n$ 项，$n\ge2$，且平方的 $0,\ldots,n$ 次系数都合法。记 $Q_n=[z^n]P^2$，$T=[z^{n+1}](\sum_{i=0}^n p_i z^i)^2$。先选 $10^m>\max(p_n,Q_n,T)$，然后把尚可调整的最后一项 $p_n$ 改为 $p_n+B10^m$。其两段十进制数位互不重叠，故仍合法。$Q_n$ 只增加 $2AB10^m$，这个高块也合法。平方的更低次项完全保持，下一次系数的已知部分则变为 $T+J10^m$，因为 $p_1p_n$ 的交叉贡献出现两次。
-
-对 $T$ 先任取 $m$ 个合法转换。这部分总有可选数字，且所得进位 $c$ 满足
+Each residue $t\bmod10$ permits an input. For $t>1666$ all edges decrease strictly. For $0\le t\le1666$ the range is invariant because $2142\cdot7=14994=9\cdot1666$. A reverse search from zero in this range gives 1659 states finishing in at most 19 steps. The other eight are
 
 $$
-c\le\left\lfloor T/10^m+1666(1-10^{-m})\right\rfloor\le1666.
+ 238,\ 245,\ 308,\ 315,\ 938,\ 945,\ 1008,\ 1015.
 $$
 
-加上高位预置的 $J$ 后，剩余状态为 $J+c$，由固定证书可沿合法边到 0。把两段输入拼成 $p_{n+1}$，就保证新的 $[z^{n+1}]P^2$ 合法。下一步再把 $p_{n+1}$ 的高处加入一个 $B$ 块，保证最终的这一项也严格为正。每个系数只在它成为当前末项时调整一次，因此得到良定义的 $P\in\mathbb N[[z]]$。
+They are exactly $238+7W$, where $W$ has at most three digits, all 0 or 1. Such a state permits only input 1, leading to $238+7\lfloor W/10\rfloor$ and eventually the self-loop at 238. The same proof excludes $T=238+7W$ for any length of such $W$. For the quadratic coefficient itself we can take $p_2=1170471$, obtaining $B^2+2142p_2=4717747171$.
 
-进一步，对任意给定检查深度 $n$，把这个级数截至 $n$ 次并镜像拼接，就得到自反多项式，其输入系数全合法，且平方从低次端和高次端各看 $n+1$ 项都合法。具体取 $F(z)=\sum_{i=0}^n p_i z^i$，再取 $F(z)+z^{2n+1}F(1/z)$。这一结论留下多项式中央的平方系数，那里仍可能出现非法数字。只有有限多项式的所有平方系数都合法，才可将 $z$ 取为足够大的十的幂，得到原数列的真正新解。
+## An infinite formal series
 
-运行 `python a136863_polynomial.py` 可复核三行提升表、八个无法补出的状态及全部 $J+c$ 的证书。[验证代码](./a136863_polynomial.py)　[OEIS 原题](https://oeis.org/A136863)
+The following infinite series, like every nonpolynomial series with the same digit property, is transcendental over $\mathbb C(z)$. [Proof using leading digits and algebraic functions](./A136863-algebraic-series.md)
+
+Fix $J=2B^2=4421196578$. The exact decision procedure above verifies finite completions for all 1667 integers $J+c,\ 0\le c\le1666$. This single certificate allows the following induction to continue indefinitely.
+
+Suppose through degree $n\ge2$ the square coefficients up to $n$ are admissible. Write $Q_n=[z^n]P^2$ and $T=[z^{n+1}](\sum_{i=0}^n p_i z^i)^2$. Choose $10^m>\max(p_n,Q_n,T)$. Modify the last coefficient to $p_n+B10^m$. The two decimal blocks are disjoint. Now $Q_n$ gains the admissible high block $2AB10^m$, lower coefficients stay fixed, and the known part at degree $n+1$ becomes $T+J10^m$ from the two copies of the product $p_1p_n$.
+
+Apply any $m$ successful steps starting at $T$; a choice is always available. The carry $c$ satisfies
+
+$$
+ c\le\lfloor T/10^m+1666(1-10^{-m})\rfloor\le1666.
+$$
+
+The preassigned higher part $J$ now gives state $J+c$, which can reach zero. Concatenating the input digits produces $p_{n+1}$ with admissible new square coefficient. On the following step a high $B$ is added to this coefficient of $P$, making its final value positive. Every coefficient is modified just once when it is the last one, giving a well-defined $P\in\mathbb N[[z]]$.
+
+For any fixed checking depth $n$, set $F(z)=\sum_{i=0}^np_i z^i$. The reciprocal polynomial $F(z)+z^{2n+1}F(1/z)$ has admissible coefficients and its square has admissible first and last $n+1$ coefficients. Its middle square coefficients remain unchecked. Only a finite polynomial for which *all* square coefficients are admissible yields a new integer solution after substitution of a sufficiently large power of ten for $z$.
+
+Run the [Python verifier](./a136863_polynomial.py) to reproduce the three lifting rows, the eight unsuccessful states and the certificates for all $J+c$. [OEIS A136863](https://oeis.org/A136863)

@@ -1,53 +1,53 @@
-# 强伪完全数 $3\cdot 2^a q$ 的素因子上界
+# A prime-factor bound for strongly pseudoperfect numbers $3\cdot 2^a q$
 
-**定理。** 设 $a\ge2,\ n=2^a$，$q>3$ 是素数。若 $N=3nq$ 有一组正约数在 $d\mapsto N/d$ 下封闭且总和为 $2N$，则
+**Theorem.** Let $a\ge2,\ n=2^a$ and let $q>3$ be prime. If $N=3nq$ has a set of positive divisors closed under $d\mapsto N/d$ and summing to $2N$, then
 
 $$
 q\le 6n-11 .
 $$
 
-对每个 $a\ge2$，取 $q=6n-11$ 都给出这样的表示，可容许这个 $q$ 为合数。等号确实有素数实例，例如 $a=2,3,5$ 分别给出 $q=13,37,181$。构造没有证明 $6\cdot2^a-11$ 有无穷多个素数值。
+For every $a\ge2$, setting $q=6n-11$ produces such a representation, even when this value of $q$ is composite. Equality occurs for primes, for example $a=2,3,5$ give $q=13,37,181$ respectively. Infinitude of prime values of $6\cdot2^a-11$ does not follow from the construction.
 
-## 上界
+## Proof of the bound
 
-写 $M=2n-1$，令 $R$ 表示在固定的 $a+1$ 位二进制宽度内反转位序，高位补零。对素数 $q>3$，全部互补约数对分为两列，均令 $0\le i\le a$：
+Write $M=2n-1$ and let $R$ reverse binary digits at fixed width $a+1$, with leading zeros included. For a prime $q>3$, the following two lists contain every complementary pair exactly once, with $0\le i\le a$ in both.
 
 $$
 \{2^i,\,3q\,2^{a-i}\},\qquad
 \{3\cdot2^i,\,q\,2^{a-i}\}.
 $$
 
-用整数 $A,B$ 的第 $i$ 位记录是否选取各列的第 $i$ 对。于是 $0\le A,B\le M$，所求精确等价于
+The $i$-th bits of the integers $A,B$ record selection of the $i$-th pair in the respective lists. Thus $0\le A,B\le M$, and the representation condition is equivalent to
 
 $$
 A+3B+q\big(3R(A)+R(B)\big)=6nq .
 $$
 
-若 $q\le 4n-2$，则 $a\ge3$ 时已经有 $q\le6n-11$；$a=2$ 时 $q\le14$ 且为奇素数，故 $q\le13=6n-11$。以下取 $q>4n-2$。此时 $A+3B$ 是 $q$ 的正倍数且不超过 $4M<2q$，必有
+Suppose $q\le 4n-2$. When $a\ge3$ this already gives $q\le6n-11$. When $a=2$ we have $q\le14$, and odd primality gives $q\le13=6n-11$. Now assume $q>4n-2$. Then $A+3B$ is a positive multiple of $q$ bounded above by $4M<2q$, so
 
 $$
 A+3B=q,\qquad 3R(A)+R(B)=6n-1 .
 $$
 
-设 $E=M-R(A),\ F=M-R(B)$。由于固定宽度下的逐位取反与位序反转可交换，
+Put $E=M-R(A),\ F=M-R(B)$. Fixed-width bit complementation commutes with reversal, giving
 
 $$
 3E+F=2n-3,\qquad K:=R(E)+3R(F)=4M-q .
 $$
 
-$K$ 为奇数，等价于 $E,F$ 的最高二进制位不同。又 $E\le(2n-3)/3<n$，所以 $F$ 最高位为 1，即 $F\ge n$，因而 $E\le(n-3)/3$。
+The integer $K$ is odd, so the highest binary digits of $E,F$ differ. Since $E\le(2n-3)/3<n$, the highest digit of $F$ is 1. Thus $F\ge n$ and $E\le(n-3)/3$.
 
-如果 $E$ 的最低 $a-2$ 位中有零，记首个零位置为 $j$，从 0 编号。则 $E\equiv2^j-1\pmod{2^{j+1}}$，由 $F=2n-3-3E$ 得 $F\equiv 2^j\pmod{2^{j+1}}$。这说明计算 $K$ 时，反转后的前 $j$ 位从 $(E_i,F_i)=(1,0)$ 各贡献一个位权，下一位从 $(0,1)$ 贡献三倍位权，因此
+If one of the lowest $a-2$ bits of $E$ is zero, let $j$ be the position of the first zero, numbering from 0. Then $E\equiv2^j-1\pmod{2^{j+1}}$, and $F=2n-3-3E$ gives $F\equiv 2^j\pmod{2^{j+1}}$. In $K$ the first $j$ positions after reversal, coming from $(E_i,F_i)=(1,0)$, each contribute their place value. The next position, coming from $(0,1)$, contributes three times its place value. Consequently
 
 $$
 K\ge\sum_{i=0}^{j-1}2^{a-i}+3\cdot2^{a-j}
 =2n+2^{a-j}\ge 2n+8 .
 $$
 
-否则，$E$ 的低 $a-2$ 位全是 1。其最小可能值为 $n/4-1$，下一个可能值为 $n/2-1>(n-3)/3$。因此 $E=n/4-1,\ F=5n/4$；反转可得 $R(E)=2n-8,\ R(F)=5$，故 $K=2n+7$。此论证也适用于 $a=2$，此时低位条件为空且 $E=0$。两种情形均给出 $q=4M-K\le6n-11$。
+Otherwise the lowest $a-2$ bits of $E$ are all ones. The smallest possible value is $n/4-1$ and the next possible value is $n/2-1>(n-3)/3$. Hence $E=n/4-1,\ F=5n/4$. Reversal gives $R(E)=2n-8,\ R(F)=5$ and $K=2n+7$. This includes $a=2$, when the condition on the lowest bits is empty and $E=0$. In either case $q=4M-K\le6n-11$.
 
-## 等号构造
+## Construction attaining equality
 
-取 $q=6n-11$、$A=7$、$B=M-5$。第一列选取 $i=0,1,2$，第二列选取除 $i=0,2$ 外的所有位置。这直接给出 $A+3B=q$。又 $R(A)=7n/4$、$R(B)=M-5n/4$，所以 $3R(A)+R(B)=6n-1$。所有选中约数总和为 $q+q(6n-1)=2N$。即使 $q$ 为合数，上述约数仍存在，且因四个奇部 $1,3,q,3q$ 互不相同，各对依然不重叠。该表示包含 $1,N$。当 $a\ge3$ 且等号给出素数时，上界证明还表明这是唯一的表示。$a=2$ 的 $N=156$ 有两个表示，二进制掩码分别为 $(7,2)$ 和 $(5,7)$。
+Set $q=6n-11$, $A=7$ and $B=M-5$. Select $i=0,1,2$ in the first list and every position except $i=0,2$ in the second. This gives $A+3B=q$. Since $R(A)=7n/4$ and $R(B)=M-5n/4$, also $3R(A)+R(B)=6n-1$. The selected divisors sum to $q+q(6n-1)=2N$. Even if $q$ is composite, the displayed divisors still exist and their four odd parts $1,3,q,3q$ are distinct, so the pairs are disjoint. The representation contains $1,N$. For $a\ge3$ with a prime attaining equality, the proof of the bound also shows uniqueness. For $a=2$ the number $N=156$ has two representations, with binary masks $(7,2)$ and $(5,7)$.
 
-Wang 与 Zelinsky 的命题 4 给出通用必要条件 $q\le \sigma(3n)=4(2n-1)$。他们的命题 8 和定理 9 构造了包括 $q=2n-3$ 的其他族。命题 13 已记录 $156$，命题 15 在恰有四个约数被舍去的附加条件下处理 $a\ge5$。上述上界对所舍约数的数目没有要求。这里没有确立发表优先权。[原文命题 4](https://arxiv.org/html/2609.36068v3#Thmtheorem4)　[命题 8 和定理 9](https://arxiv.org/html/2609.36068v3#Thmtheorem8)　[命题 13–15](https://arxiv.org/html/2609.36068v3#Thmtheorem13)
+Wang and Zelinsky's Proposition 4 gives the general necessary condition $q\le \sigma(3n)=4(2n-1)$. Their Proposition 8 and Theorem 9 construct other families, including $q=2n-3$. Proposition 13 records $156$, and Proposition 15 treats $a\ge5$ under the additional assumption that exactly four divisors are omitted. The bound proved here allows any number of omitted divisors. Publication priority has not been established. [Proposition 4](https://arxiv.org/html/2609.36068v3#Thmtheorem4) · [Proposition 8 and Theorem 9](https://arxiv.org/html/2609.36068v3#Thmtheorem8) · [Propositions 13–15](https://arxiv.org/html/2609.36068v3#Thmtheorem13)

@@ -1,36 +1,36 @@
-# 十二种以内奇素因子的强伪完全数，其全部正整数次幂仍强伪完全
+# Positive powers of odd strongly pseudoperfect numbers with at most twelve distinct prime factors
 
-**定理。** 若奇数 \(n\) 强伪完全且至多有十二种不同素因子，则对每个 \(k\ge1\)，\(n^k\) 也是强伪完全数。素因子及其指数都不设上限。这处理了 Wang–Zelinsky 第 21 问的一类底数。[作者原文](https://arxiv.org/html/2609.36068v3#Thmtheorem21)
+**Theorem.** If the odd integer $n$ is strongly pseudoperfect and has at most twelve distinct prime factors, then $n^k$ is strongly pseudoperfect for every $k\ge1$. The primes and their exponents have no size restrictions. This treats one class of bases in Wang and Zelinsky's Question 21. [Original paper](https://arxiv.org/html/2609.36068v3#Thmtheorem21)
 
-有一个包含 \(1,n\) 的强表示时可直接用原文定理 5。现固定一个不包含端点的强表示 \(S\)。令 \(E=\sigma(n)/n-3\)。除了 \(1,n\)，若还有一组不同的小约数 \(d<\sqrt n\) 未选入 \(S\)，则与它们互补的 \(n/d\) 也都未选。由于 \(S\) 的和为 \(2n\)，必有
-\[
-E>\sum_{d\ {\rm 未选}}\frac1d.
-\]
-特别地 \(E>0\)。以下用这条不等式迫使 \(S\) 包含一对可用的小约数。
+If a strong representation contains $1,n$, apply Theorem 5 of the original paper. Fix instead an endpoint-free strong representation $S$ and put $E=\sigma(n)/n-3$. If, besides $1,n$, distinct small divisors $d<\sqrt n$ are absent from $S$, then their complements $n/d$ are absent as well. Since $S$ has sum $2n$, it follows that
+$$
+E>\sum_{d\ {\rm omitted}}\frac1d.
+$$
+In particular $E>0$. We use this inequality to force a pair of usable small divisors into $S$.
 
-## 六个可直接核对的替换
+## Six replacement identities
 
-记 \(g(t)=t+1/t\)。每行满足 \(g(d_1)+g(d_2)-\sum_{r}g(r)=2\)。
+Write $g(t)=t+1/t$. Each row satisfies $g(d_1)+g(d_2)-\sum_{r}g(r)=2$.
 
-| 行 | 两个小约数 \(d_1,d_2\) | 替换用的三个比 \(r\) |
+| Row | Two small divisors $d_1,d_2$ | Three replacement ratios $r$ |
 |---|---|---|
-| A | 3, 5 | \(7/5,\ 9/5,\ 9/7\) |
-| B | 3, 7 | \(5/3,\ 9/7,\ 35/9\) |
-| C | 3, 11 | \(35/9,\ 35/33,\ 55/9\) |
-| D | 5, 7 | \(7/3,\ 11/5,\ 33/7\) |
-| E | 9, 21 | \(35/11,\ 55/3,\ 55/9\) |
-| F | 3, 13 | \(11/5,\ 39/11,\ 39/5\) |
+| A | 3, 5 | $7/5,\ 9/5,\ 9/7$ |
+| B | 3, 7 | $5/3,\ 9/7,\ 35/9$ |
+| C | 3, 11 | $35/9,\ 35/33,\ 55/9$ |
+| D | 5, 7 | $7/3,\ 11/5,\ 33/7$ |
+| E | 9, 21 | $35/11,\ 55/3,\ 55/9$ |
+| F | 3, 13 | $11/5,\ 39/11,\ 39/5$ |
 
-说明为何一行足够。令 \(A_0=\{d\in S:d<\sqrt n\}\)、\(w=\sum A_0\)，若 \(S\) 含平方根就令 \(z=\sqrt n\)，否则 \(z=0\)。平方的中间区间 \((\sqrt n,n\sqrt n)\) 内，对每个 \(d\in A_0\) 先取一对 \(\{nd,n/d\}\)。它们的和为 \(w(n-1)+2n-z\)。若一行的两个小约数均在 \(A_0\)，去掉其两对，改取表中三对 \(\{nr,n/r\}\)。只要各最简分子和分母都整除 \(n\)，且 \(1<r<\sqrt n\)，它们就都是 \(n^2\) 的不同约数，且不会与原有整数比的轨道重复。总和恰减少 \(2n\)。于是得到一个互补闭集 \(C\)，其和为 \(w(n-1)-z\)。对 \(k\ge2\)，在底层取 \(A_0\)，顶层取 \(n^k/A_0\)，中间取全部 \(n^j C\)（\(0\le j\le k-2\)）；若 \(z>0\) 再取 \(n^jz\)（\(0\le j\le k-1\)）。不同层按上述区间分开，互补映射使各层逆序对应，几何级数给出总和 \(2n^k\)。[逐层求和的完整公式](./StrongPowersMiddle.md)
+To see why one row suffices, put $A_0=\{d\in S:d<\sqrt n\}$ and $w=\sum A_0$. If $S$ includes the square root put $z=\sqrt n$, and otherwise put $z=0$. In the middle interval $(\sqrt n,n\sqrt n)$ for the square, first take the pair $\{nd,n/d\}$ for each $d\in A_0$. These pairs have sum $w(n-1)+2n-z$. If both small divisors of one row belong to $A_0$, remove their two pairs and insert the three pairs $\{nr,n/r\}$ in the table. Provided all reduced numerators and denominators divide $n$ and $1<r<\sqrt n$, these are distinct divisors of $n^2$, disjoint from the orbits with original integral ratios. The total decreases by exactly $2n$. The resulting complement-closed set $C$ has sum $w(n-1)-z$. For $k\ge2$ take $A_0$ in the lowest layer, $n^k/A_0$ in the highest, and all $n^j C$ for $0\le j\le k-2$ in between. If $z>0$ also take $n^jz$ for $0\le j\le k-1$. The intervals described above separate the layers, complementation reverses their order, and summing a geometric series gives $2n^k$. [Full layered sum](./StrongPowersMiddle.md)
 
-## 强迫至少一行适用
+## Forcing an available row
 
-设 \(M=\prod_{p=3,5,\ldots,41}p/(p-1)<3.447\)，这里恰取最小的十二个奇素数。由各素幂约数和的公式，\(\sigma(n)/n<M\)。缺少这十二个素数中的一个 \(p\) 时，还可把 \(M\) 的因子 \(p/(p-1)\) 换成 \(43/42\)；缺少两个时用 \(43/42,47/46\) 换掉两项。若 \(3\) 仅出现一次，还可把对应上界乘以 \(8/9\)。这些均是精确有理乘积上界。少于十二种素因子时同样成立。
+Let $M=\prod_{p=3,5,\ldots,41}p/(p-1)<3.447$, using the twelve smallest odd primes. The geometric-series formula for each prime power gives $\sigma(n)/n<M$. If one of the twelve primes, say $p$, is missing, replace the corresponding factor $p/(p-1)$ of $M$ by $43/42$. If two are missing, replace their two factors using $43/42,47/46$. If $3$ occurs to exponent one, multiply the corresponding upper bound by $8/9$. These exact rational bounds hold also with fewer than twelve primes.
 
-* 若缺 3 或 5，替换后上界小于 3，不可能。
-* 若缺 7，上界小于 \(3.026\)。此时 11、13 都必须存在，因为再缺其中任何一个，上界就小于 3。由于 \(E<1/13\)，小约数 3 和 13 均选入 \(S\)，用 F 行。其分子、分母均整除 \(3\cdot5\cdot11\cdot13\)。
-* 若有 7 而无 9，此时 3 恰出现一次，上界小于 \(3.064\)。11 必须存在，否则结合 \(8/9\) 与缺 11 的替换，上界小于 3。因为 \(E<1/7\)，5、7 都必须选中，用 D 行。
-* 若 \(315=3^2\cdot5\cdot7\mid n\) 而无 11，上界小于 \(10/3\)。因此 3 必须选中，5、7 也不能同时落选，因为 \(1/5+1/7>1/3\)。于是 A、B 中至少一行适用。
-* 若 \(3465=315\cdot11\mid n\)，A 至 E 的全部比值均可用。假如没有一行的两个小约数被同时选中，若 3 落选，D 行还要求 5、7 中至少一个落选，故 \(E>1/3+1/7>0.447\)。若 3 选中，A、B、C 三行要求 5、7、11 全落选，E 行还要求 9、21 中至少一个落选，故 \(E>1/5+1/7+1/11+1/21>0.447\)。两者均与 \(\sigma(n)/n<3.447\) 矛盾。
+* If 3 or 5 is missing, the adjusted upper bound is below 3, an impossibility.
+* If 7 is missing, the upper bound is less than $3.026$. Both 11 and 13 must occur, since losing either as well would give a bound below 3. Because $E<1/13$, the small divisors 3 and 13 both belong to $S$. Use row F. Its numerators and denominators divide $3\cdot5\cdot11\cdot13$.
+* If 7 divides n but 9 does not, 3 occurs to exponent one and the upper bound is below $3.064$. The prime 11 must occur, since combining $8/9$ with the missing-11 adjustment gives a bound below 3. As $E<1/7$, both 5 and 7 must be selected. Use row D.
+* If $315=3^2\cdot5\cdot7\mid n$ but 11 is absent, the upper bound is below $10/3$. Thus 3 must be selected. Also 5 and 7 cannot both be omitted, since $1/5+1/7>1/3$. At least one of rows A and B applies.
+* If $3465=315\cdot11\mid n$, every ratio in rows A through E is available. Suppose no row has both small divisors selected. If 3 is missing, row D forces at least one of 5 and 7 to be missing, so $E>1/3+1/7>0.447$. If 3 is selected, rows A, B and C force the omission of 5, 7 and 11. Row E also forces the omission of at least one of 9 and 21, giving $E>1/5+1/7+1/11+1/21>0.447$. Both cases contradict $\sigma(n)/n<3.447$.
 
-各分支所用的 \(d\) 和 \(r\) 均小于 \(\sqrt n\)：分别用已知整除 \(n\) 的 \(2145,1155,315,3465\) 作下界即可。至此所有可能的奇底数都已覆盖。十二种素因子的限制只用于这节的上界；前节的替换对任意满足该行整除和成员条件的底数仍有效。
+The values of $d$ and $r$ used in each branch are less than $\sqrt n$. In the respective branches use $2145,1155,315,3465$, known divisors of $n$, as lower bounds for the base. This covers every odd base under the theorem's hypothesis. The twelve-prime restriction enters only in the numerical upper bounds of this section. Each replacement remains valid for any base meeting its divisibility and membership conditions.

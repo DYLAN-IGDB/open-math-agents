@@ -1,4 +1,4 @@
-"""用精确整数核验两位十进制前缀的 144 个矩形。"""
+"""Check the 144 rectangles of two-digit decimal prefixes using exact integer arithmetic."""
 
 from a136863_leading import DIGITS, ceiling_allowed
 
@@ -17,7 +17,7 @@ def surviving_pairs():
 
 def square_sum_bounds(a, b):
     a_top, b_top = 9 * a + 7, 9 * b + 7
-    # 以较长输入的首两位为尺度。近的一侧按原尺度，远的一侧至多取百分之一。
+    # Scale to the leading two digits of the longer input. The shorter square contributes at most a hundredth of its unscaled upper bound.
     return (
         (2 * a**2, (200 * a_top**2 + b_top**2) // 8100),
         (2 * a**2 + b**2, (2 * a_top**2 + b_top**2) // 81),

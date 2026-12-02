@@ -1,68 +1,63 @@
-# 最小反例的真实进位怎样联系全部输入位置
+# How actual carries connect the digit positions of a least counterexample
 
-设 \(x\) 的个位非零，其自身及平方的十进制数字都在 \(D=\{0,1,4,7\}\)。如果存在 \(1,1071\) 之外的解，取其中最小的 \(x\)。以下定理直接作用于这个整数，不要求其首尾相同，也不限制总长度、零段或非零位数。[原问题](https://oeis.org/A136863)
+Suppose $x$ has nonzero units and both $x,x^2$ use $D=\{0,1,4,7\}$. If there is a solution other than 1 and 1071, let $x$ be the least such normalized solution. No restriction is imposed on its ends, gaps, length or number of nonzero digits. [Original problem](https://oeis.org/A136863)
 
-**定理一。** 任选 \(x\) 的一些非零输入位置，按下述规则反复加入位置，直至集合不再改变。若起点包含数字 4、两个数字 7，或一对相距超过三位的位置，最终必得到 \(x\) 的全部非零位置。更一般地，一个非空起始集合最终只有三种可能：整个输入；一个数值为 1 的单独数字；或按原位权恰好组成 \(1071\cdot10^q\) 的三个数字。
+**Theorem 1.** Start with any nonempty set of nonzero input positions and apply the closure rule below. Its closure is the entire support, a single digit 1, or the three digits forming $1071\cdot10^q$ at their original positions. In particular a digit 4, two sevens, or two positions more than three places apart generate the entire support.
 
-**定理二。** 给每个非零输入位置赋一个实权。若同一进位段中所有无序位对的两端权和相等，则所有这种赋权组成的向量空间至多二维。常数赋权已经占一维。对任意一个合格整数，如果有一个非常数赋权，则存在无穷多个互异的、末位非零的合格整数。
+**Theorem 2.** Assign a real weight to each nonzero input position. Require all unordered pairs within each carry segment to have the same sum of endpoint weights. For a least counterexample the space of such weights has dimension at most two, including the one-dimensional space of constant weights. For *any* admissible integer, a nonconstant admissible weighting yields infinitely many distinct normalized admissible integers.
 
-## 进位段与删除数字
+## Carry segments and deletion
 
-令 \(S=\{i:d_i\ne0\}\)，\(C_r=\sum_{i+j=r}d_i d_j\) 包含全部有序对，入列进位为 \(c_r\)，其中 \(c_0=0,\ c_{r+1}=\lfloor(C_r+c_r)/10\rfloor\)。把 \(C_r>0\) 的列依次排好。对相邻两列 \(r<s\)，若 \(c_s>0\)，把这两列连起来。由此得到若干连续的非空列段，以下称为进位段。这里“相邻”是指它们之间没有其他非空原始列，可以隔着若干空列。
+Let $S=\{i:d_i\ne0\}$ and $C_r=\sum_{i+j=r}d_i d_j$, counting ordered pairs. Write $c_0=0,\ c_{r+1}=\lfloor(C_r+c_r)/10\rfloor$. List columns with $C_r>0$ in order. Connect consecutive columns $r<s$ in this list if $c_s>0$; empty raw columns may intervene. The connected components are the carry segments.
 
-每一段的原始贡献独立生成平方中的一部分十进制数字。事实上，每段第一列的入列进位为零；下段开始时进位亦为零，所以本段最终的进位在下段前已全部写完。在空列时按通常规则继续写数字即可。**保留任意若干完整段，删去其他段，则所得整数的数字全部合法。**
+Each segment starts with zero incoming carry and has written all of its output before the next segment starts. Continue to write the ordinary carry digits through empty columns. Retaining any collection of whole segments and discarding the others thus produces only allowed digits.
 
-对 \(T\subseteq S\) 使用如下扩张规则。某段若含有位对 \((i,j)\) 且 \(i,j\in T\)（允许 \(i=j\)），就把该段内每一无序位对的两个端点都加入 \(T\)。输入是有限集，重复这一步后一定停止，所得是包含初始集的最小闭集。对闭集 \(T\)，\(y=\sum_{i\in T} d_i10^i\) 的平方恰保留了被 \(T\) 触及的完整段，故 \(y,y^2\) 均合法。若 \(T\) 非空且真包含于 \(S\)，则 \(0<y<x\)，去掉尾零仍是更小解。由 \(x\) 的最小性，\(y\) 必为 \(10^q\) 或 \(1071\cdot10^q\)。定理一得证。因而任意不能放入这两个已知解的起始位置集都必须扩张到全体。
+For $T\subseteq S$, whenever both endpoints of an unordered pair in a segment belong to $T$, add both endpoints of *every* pair in that segment. Repeating this on the finite support gives the least closed superset. For closed $T$, the square of $y=\sum_{i\in T}d_i10^i$ retains precisely the complete segments touched, so $y,y^2$ are admissible. A proper nonempty $T$ gives $0<y<x$ and a smaller normalized solution. Minimality forces $y=10^q$ or $1071\cdot10^q$, proving Theorem 1.
 
-## 权和的秩
+## Rank of the weight equations
 
-对任一进位段、段内任意两对 \((i,j),(u,v)\)，取实线性方程 \(f(i)+f(j)=f(u)+f(v)\)。这些方程只用到实际进入非空列的正进位及各列的位对，不要求把偶然靠近却没有相连的列强行合并。
+For pairs $(i,j),(u,v)$ in the same segment impose $f(i)+f(j)=f(u)+f(v)$. These equations use the actual positive carries into nonempty columns. If the space has dimension at least three, take $f,g$ independent modulo constants. The convex hull of $(f(i),g(i))$ is a polygon of dimension two, since a containing affine line would give dependence. The positions over one edge form a proper subset $T$ with two different endpoint labels. A linear functional exposing the edge has maximum $M$. A pair from $T$ has functional sum $2M$, hence so does every pair in its segment. Each endpoint then attains $M$, so $T$ is closed.
 
-如果解空间维数不少于三，选取模常数独立的两个解 \(f,g\)。点 \((f(i),g(i))\) 的凸包是二维多边形，否则所有点满足一条仿射直线方程。取多边形一条边，以 \(T\) 表示所有落在该边上的输入位置。\(T\) 是真子集，含两个标签不同的位置。取在该边上达到最大值 \(M\) 的线性泛函。若 \(T\) 触及一个段，则触及的位对两端泛函值之和为 \(2M\)。该段所有位对的向量权和相同，故每一对的两端泛函值都为 \(M\)。所以 \(T\) 已闭。
+Theorem 1 forces the digits on $T$ to form $1071\cdot10^q$, with support $q,q+1,q+3$. In $1071^2$ raw columns 1,2,3 are $14,49,2$, with actual totals $14,50,7$. Carries 1 and 5 connect them. Additional nonnegative raw contributions in $x^2$ cannot reduce a carry, so the three translated columns still belong to one segment. Consequently
+$$
+ f(q)+f(q+1)=2f(q+1)=f(q)+f(q+3).
+$$
+All three $f$-weights coincide, as do the $g$-weights, contrary to the different endpoint labels. Thus at least $s-2$ independent equations hold if $|S|=s$.
 
-定理一迫使 \(T\) 对应 \(1071\cdot10^q\)。其支撑为 \(q,q+1,q+3\)。在 \(1071^2\) 中，去掉平移后的第 1、2、3 原始列依次为 \(14,49,2\)，实际总数为 \(14,50,7\)。因此前两列分别送出正进位 1、5，三列连在同一段。在 \(x^2\) 中，添加其他正原始贡献只能增大或保持进位。这三个相邻原始列仍在同一段。其位对给出
-\[
-f(q)+f(q+1)=2f(q+1)=f(q)+f(q+3),
-\]
-故三个 \(f\) 权都相同，\(g\) 权亦然。这与边的两个端点有不同标签矛盾，证得维数上界。等价地，若 \(x\) 有 \(s\) 个非零位置，则这些由实际竖式得到的方程至少有 \(s-2\) 条线性无关。
+For an arbitrary admissible $x$ with nonconstant weights, the integer coefficient matrix admits a nonconstant integer weighting $f$. Subtract its minimum and put
+$$
+ P(z)=\sum_{i\in S}d_i10^i z^{f(i)}.
+$$
+Each coefficient retains some of the original input digits. Each coefficient of $P^2$, grouped by weight sum, consists of entire carry segments and is admissible. For large $m$, $P(10^m)$ and its square concatenate their respective coefficients without overlap. Their fixed nonzero lowest input block has a fixed number of trailing zeros. After removing these, the resulting admissible integers tend to infinity.
 
-对任意合格 \(x\)，如有非常数权，因方程组为整数系数，可取一个非常数整数权，再用常数平移至最小值为零。令
-\[
-P(z)=\sum_{i\in S}d_i10^i z^{f(i)} .
-\]
-每个系数仅由原数若干原样保留的数字构成。按权和收集 \(P^2\) 的系数，每个系数仅由 \(x^2\) 的若干完整进位段构成，故也合法。取 \(m\) 充分大，\(P(10^m)\) 和 \(P(10^m)^2\) 都把各自系数拼成互不相交的十进制块。最低块固定且非零，去掉固定数量的尾零后，所得合法数趋于无穷。至此定理二的第二个断言也得证。
+## Where movement along a nonconstant direction must fail
 
-## 唯一非常数方向必须在哪里遇阻
+For a least counterexample, positions of minimum and maximum integer weight form proper closed sets: two extremal weights sum to a value attained only by two weights at that extremum. Thus each end coefficient of $P$, after normalization, is 1 or 1071. At least five distinct weights occur. Two end coefficients have normalized units 1, making an isolated cross term end in 2 after normalization. Three and four terms have also been excluded. [Three-block proof](./A136863-three-block-obstruction.md) · [Four-block proof](./A136863-polynomial-blocks.md)
 
-若最小反例有非常数权，可取整数权 \(f\)，其最小值与最大值所对应的输入位置分别构成真闭集。这是因为当一对权都在同一极端时，其权和只能由同一极端的两项得到。因此上述 \(P\) 的两个端系数在去尾零后各只能是 \(1\) 或 \(1071\)。而且 \(f\) 至少有五个不同取值：两项时两个端系数的平方均合法，去尾个位皆为 1，独占的交叉项去尾个位却是 2；三、四项的全长排除见[三块高低位证明](./A136863-three-block-obstruction.md)与[四块证明](./A136863-polynomial-blocks.md)。
+Give each nonzero output digit at $r$ the weight $g(r)$ shared by the pair sums in the segment generating it. Shift $f$ so $f(0)=0$ and adjust $g$ accordingly. Every nonconstant integer weighting of a least counterexample satisfies at least one of the following:
 
-给 \(x^2\) 的每个非零输出位 \(r\) 也标整数权 \(g(r)\)，取产生它的进位段内的共同位对权和。将 \(f\) 平移使 \(f(0)=0\)，相应调整 \(g\)。最小反例上，任何非常数整数权都必须满足以下两种情形之一：
+- Consecutive nonzero input positions $i<j$ satisfy $|f(j)-f(i)|\ge j-i$.
+- Consecutive nonzero output positions $r<s$ satisfy $|g(s)-g(r)|\ge s-r$.
 
-- 在 \(x\) 的相邻两个非零位置 \(i<j\) 有 \(|f(j)-f(i)|\ge j-i\)。
-- 在 \(x^2\) 的相邻两个非零位置 \(r<s\) 有 \(|g(s)-g(r)|\ge s-r\)。
+Otherwise both lists $i+\epsilon f(i)$ and $r+\epsilon g(r)$ remain strictly increasing for either $\epsilon=\pm1$. Both start at zero because the units come from $(0,0)$. Substitution $z=10^\epsilon$ into $P,P^2$ proves that the resulting digit lists still represent a number and its square. Negative powers after the weight shift cause no problem: the final digit positions are nonnegative and distinct. Choose the sign moving the highest input position of nonzero weight downward. Higher digits stay fixed and the normalized number decreases. At least five input digits remain, excluding both known solutions. This contradicts minimality.
 
-否则对两个符号 \(\epsilon=\pm1\)，把各输入位置改成 \(i+\epsilon f(i)\)，各输出位置改成 \(r+\epsilon g(r)\)，这两份位置表都仍严格递增。它们首项仍为零，因为两端的个位来自 \((0,0)\)。新的两份数字确实仍是整数与其平方：按 \(f\) 收集输入、按权和收集平方，就等于在上式的 \(P\) 和 \(P^2\) 中代入 \(z=10^\epsilon\)。平移 \(f\) 时允许出现负幂，所得十进制位置仍全部非负。两表严格递增保证原样保留每一位，并且没有重合。选择使**最高一个具有非零权的输入位置**向低处移动的符号，其上方数字固定，所得规范整数严格变小。它仍有至少五个非零位置，因为 \(f\) 至少取五个值，因而不可能是 1 或 1071。这与最小性矛盾。这条不等式给出了利用非常数方向压缩一个反例时，输入或输出中必然发生位置碰撞或换序的具体位置条件。
+## A failing family that passes both end tests and the closure test
 
-## 一个同时通过两端与上述扩张检验的失败族
-
-对任意 \(e\ge10\)，取
-\[
-X_e=10^{12e}+\sum_{i=2e+1}^{10e}10^i+7\cdot10^{2e}
+For $e\ge10$, let
+$$
+ X_e=10^{12e}+\sum_{i=2e+1}^{10e}10^i+7\cdot10^{2e}
        +47017\cdot10^e+1071 .
-\]
-输入全都合法。它唯一的长达 \(2e-1\) 位的连续零段紧跟最高位。因此长度 \(2,\ldots,2e\) 的首块末位为 0，而整串末位是 1；任何更长的首块都含有仅在开头出现的这条零段。故**没有长度至少二的相同真首尾块**。
+$$
+Its input digits are admissible. Its unique run of $2e-1$ zeros follows the leading digit. Prefixes of lengths 2 through $2e$ end in zero, while the number ends in 1; longer prefixes contain this uniquely placed run. Hence there is no common proper prefix and suffix of length at least two.
 
-由 \(1071^2=1147041,\ 2142\cdot47017=100710414<10^e\)，平方最低 \(2e\) 位全都合法。第 \(2e\) 位的数字恰为
-\[
-(47017^2+2\cdot1071\cdot7)\bmod10=3,
-\]
-是从低到高首次失败。高端亦可通过任意多位：记 \(U=X_e-10^{12e}<2\cdot10^{10e}\)，则 \(2\cdot10^{12e}U+U^2<10^{22e+1}\)，所以
-\[
-\left\lfloor X_e^2/10^{22e+1}\right\rfloor=10^{2e-1}.
-\]
+Since $1071^2=1147041,\ 2142\cdot47017=100710414<10^e$, the lowest $2e$ square digits are admissible. The first bad digit is precisely at $2e$, where
+$$
+ (47017^2+2\cdot1071\cdot7)\bmod10=3.
+$$
+Arbitrarily many leading digits also pass. With $U=X_e-10^{12e}<2\cdot10^{10e}$, the inequality $2\cdot10^{12e}U+U^2<10^{22e+1}$ gives $\lfloor X_e^2/10^{22e+1}\rfloor=10^{2e-1}$.
 
-令 \(I=[2e,10e]\cap\mathbb Z\)，\(L=\{0,1,3\}\)，\(J=e+\{0,1,3,4\}\)。非零位置恰为 \(L,J,I,\{12e\}\) 的并。若一个闭集含 \(I\) 的内点 \(i\)，由 \(i+i=(i-1)+(i+1)\) 得到两个邻居，可逐步扩张至整个 \(I\)。边界亦足够，因为 \(2e+2e=0+4e,\ 10e+10e=12e+8e\)。单独取 \(j\in J\)，由 \(j+j=0+2j\) 纳入 \(2j\in I\)。得到 \(I\) 后对每个 \(\ell\in L\cup J\) 用 \(2e+2e=\ell+(4e-\ell)\) 纳入 \(\ell\)，再用 \(8e+8e=12e+4e\) 纳入最高位。若同时含 \(\ell\in L\) 和 \(12e\)，则 \(\ell+12e=6e+(6e+\ell)\) 又引入 \(I\) 的内点。故真非空闭集只能是最高位的单独数字 1，或包含在最低的 \(1071\) 中。后者若含数字 7，上节中的真实进位链便纳入低端三个位置；只含两个 1 时，它们之间的位对也在同一条链。于是它通过定理一的全部扩张检验。
+The support is $L\cup J\cup I\cup\{12e\}$, where $L=\{0,1,3\}$, $J=e+\{0,1,3,4\}$, $I=[2e,10e]\cap\mathbb Z$. A closed set containing an interior point $i$ of $I$ acquires both neighbors by $i+i=(i-1)+(i+1)$, hence eventually all of $I$. Either endpoint suffices too, by $2e+2e=0+4e$ and $10e+10e=12e+8e$. A single $j\in J$ brings in $2j\in I$ via $j+j=0+2j$. Once $I$ is present, $2e+2e=\ell+(4e-\ell)$ adds every $\ell\in L\cup J$, and $8e+8e=12e+4e$ adds the top. A set containing $\ell\in L$ and $12e$ contains an interior point by $\ell+12e=6e+(6e+\ell)$. Thus a proper nonempty closed set is either the top 1 or contained in the low 1071. If it contains the 7, the actual carry chain adds all three low positions. If it contains both ones, their pair is also in that chain. This verifies every closure condition in Theorem 1.
 
-此外，其全部赋权甚至只有常数。中间等式 \(2f(i)=f(i-1)+f(i+1)\) 迫使 \(f\) 在 \(I\) 上成等差数列。第 \(12e\) 列已有 \(8e+1\) 对有序中部位置贡献，必向第 \(12e+1\) 列进位。用两列的位对 \((6e,6e)\)、\((6e,6e+1)\) 即得公差为零。上面 \(4e,16e\) 两列的等式再迫使其余权都等于这个常数。
+In fact every weighting is constant. The equalities $2f(i)=f(i-1)+f(i+1)$ make the weights on $I$ an arithmetic progression. Column $12e$ receives $8e+1$ ordered pairs from $I$ and sends positive carry into $12e+1$. The pairs $(6e,6e)$ and $(6e,6e+1)$ in those columns force the common difference to vanish. The equalities at $4e,16e$ then make all other weights equal to the same constant.
 
-因此，即使没有重复首尾块、所有不能放入已知解的起始集都生成全体、所有权都是常数、平方两端各通过至少 \(2e\) 位，平方仍可在新平方项开始的第 \(2e\) 位产生 3。一般证明还需要从相连列的实际系数与合法输出中得到额外信息。这个失败族不是原猜想的反例。
+Thus a number with no repeated ends, full closure from every seed incompatible with the known solutions, only constant weights, and at least $2e$ admissible square digits at each end can still fail at the new quadratic column $2e$. A general proof requires more information on the coefficients and allowed outputs within connected columns. This family gives no counterexample to the conjecture.

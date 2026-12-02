@@ -1,34 +1,30 @@
-# 两个可继续攻的公开问题
+# Two open problems under investigation
 
-核对日期为 2026 年 12 月 2 日。以下都是公开原文提出的数学问题。两题的现有文献、这次有限实验与可交付的解答标准分别列出。
+Sources checked on December 2, 2026. Each question has a concrete criterion for a solution.
 
-## 首选　有限区间内每个同余类至少出现三次的精确覆盖
+## Exact interval covers with at least three hits per class
 
-是否存在正整数 $n$、互异模数 $2\le m_1<\cdots<m_r$ 和余数 $a_i$，使得每个 $1\le x\le n$ 恰好满足一个 $x\equiv a_i\pmod{m_i}$，并且每个类在这个区间至少出现三次？给出一张可以逐点核对的同余表便能肯定回答。模数大于 1 的条件见 2006 年问题的定义。[会议原题 006:13(vi)](https://westcoastnumbertheory.org/wp-content/uploads/2017/09/wcnt-problems-2006.pdf)　[Myerson 重述的第一个问题](https://mathoverflow.net/a/499017)
+Can distinct moduli $2\le m_1<\cdots<m_r$ and residues $a_i$ partition $[1,n]\cap\mathbb Z$ into complete restricted classes each containing at least three points? A single explicit table verifying every point would answer yes. The 2006 definition requires moduli exceeding 1. [Conference question 006:13(vi)](https://westcoastnumbertheory.org/wp-content/uploads/2017/09/wcnt-problems-2006.pdf) · [Myerson's first question](https://mathoverflow.net/a/499017)
 
-Myerson、Poon、Simpson 研究过允许每类出现两次的情形。Myerson 2026 年更新给出的长度 344 的覆盖解答了另一个问题，其中包含只出现两次的类。对三次版本，2026 年 9 月的公开资料给出长度 108 的分支证书和独立交叉检查，并将此前至 107 的范围标作初步计算。该资料仍把一般存在性列为开放。这里没有逐一重跑其证书。[2009 年论文](https://doi.org/10.1016/j.disc.2009.02.002)　[长度 108 的证书和作者说明](https://zenodo.org/records/22946023)
+The 2009 paper treats the two-hit version. Myerson's 2026 length-344 update solves another question and uses two-hit rows. A September 2026 record reports a branch certificate and independent checks at length 108, describing earlier exclusions through 107 as preliminary; this project did not independently rerun those certificates. [Original paper](https://doi.org/10.1016/j.disc.2009.02.002) · [Length-108 record](https://zenodo.org/records/22946023)
 
-这次优先试公倍数较小的一组模数。对于下面的每个 $n$，保留所有满足 $m\mid360,\ m\ge4$ 且在区间中出现至少三次的同余类。每一步取最小未覆盖整数，依次选择含它且与已有类不交的候选类，每个模数只许用一次。精确枚举与单独的 0–1 整数规划均得到无解。
+For each length below, enumerate complete rows with $m\mid360$, $m\ge4$, and at least three hits. Branch on disjoint candidate rows through the least uncovered integer, using each modulus at most once. The exact recursion and a separate binary integer program both found no cover in this family.
 
-| $n$ | 可选同余类数 | 精确递归调用数 |
+| Length | Candidate rows | Recursive calls |
 |---:|---:|---:|
 | 108 | 243 | 591,121 |
 | 120 | 267 | 518,993 |
 | 144 | 306 | 2,592,137 |
 | 180 | 378 | 10,790,189 |
 
-随后对最短覆盖作了约化。它不能含模数 2 或 3；若含 4，每个奇模数恰好命中三点，其中心在同一条模 4 的余类上，并落在整个区间的中间三分之一。该余类上的两段连续端区只由其他能被 4 整除的模数覆盖。下一步要同时满足两个端区的覆盖与中间缺口的位置限制；任何得到的同余表都可逐点核验。[证明、已有结果与有限检验的适用范围](./MPS-interval.md)
+A shortest example excludes moduli 2 and 3. If it uses 4, every odd step gives a triple with center in a fixed residue modulo 4 in the middle third. Other steps divisible by 4 cover both end runs of that orbit. A separate quadratic-moment argument on three layers shows the long steps (rows hitting at least four times) collectively involve at least two prime divisors. The weights are $g,-2g,g$ for a concave quadratic $g$; a triple contributes minus twice its squared step deviation. Long rows have limited compensation. A finite integer certificate completes the single-prime-power exclusion. Mixed primes remain open. [Interval reduction](./MPS-interval.md) · [Moment proof and certificate](./MPS-three-layers.md)
 
-进一步的三段二次矩给出全长度限制。任何例子中，至少命中四点的模数合起来必须含有两种不同素因子。证明将一个区间三等分，在三个等长区段分别用同一个凹二次函数的 1、−2、1 倍给点赋权。三点类的贡献恰为负的公差偏差平方的两倍，较长的类能补偿的总量有限。单素数幂族由此归约为有限整数证书，已复跑通过。两种及以上素因子共存仍是待处理的部分。[证明与证书](./MPS-three-layers.md)
+## Powers of strongly pseudoperfect integers
 
-## 强伪完全数的正整数次幂
+A positive integer $n$ is strongly pseudoperfect if some subset of its positive divisors is closed under $d\mapsto n/d$ and has sum $2n$. Wang and Zelinsky ask whether $n^k$ is strongly pseudoperfect for every such $n$ and every positive integer $k$. Their Theorem 5 handles numbers with a representation containing $1,n$. A later density paper also identifies Question 21 as open. [Question 21](https://arxiv.org/html/2609.36068v3#S4) · [Theorem 5](https://arxiv.org/html/2609.36068v3#Thmtheorem5) · [Density results](https://www.trureturing.org/research/mccormack-zelinsky-2023-question-43/)
 
-现有一个适用于任意指数的充分条件。它在 \(n^2\) 的中间约数中作一次配对替换，即可写出所有幂的表示。已经证明它与原文定理合起来覆盖至多四种不同素因子的底数，以及至多十二种不同素因子的奇底数。一般情形尚须解释，能否在任意底数的一组强表示中找到所需的配对，或者给出没有任何强表示的幂次。[配对构造](./StrongPowersMiddle.md) · [三素因子手算](./StrongPowersThreePrimes.md) · [四素因子证明与有限证书](./StrongPowersFourPrimes.md) · [奇底数的证明](./StrongPowersOdd.md)
+A sufficient condition uses one paired replacement among the middle divisors of $n^2$, giving representations of every power. Together with the authors' theorem this covers all bases with at most four distinct prime factors, and all odd bases with at most twelve. The missing step is a universal construction of the required replacement or a power admitting no representation. [Construction](./StrongPowersMiddle.md) · [Three distinct primes](./StrongPowersThreePrimes.md) · [Four distinct primes](./StrongPowersFourPrimes.md) · [Odd bases](./StrongPowersOdd.md)
 
-正整数 $n$ 如果有一组正约数 $S$，满足 $d\in S\iff n/d\in S$ 且 $\sum_{d\in S}d=2n$，就称为强伪完全数。Wang 和 Zelinsky 的第 21 问是，**对每个强伪完全数 $n$ 和每个整数 $k\ge1$，$n^k$ 是否也强伪完全？** 论文第 5 定理已处理至少有一种表示包含 $1,n$ 的底数。后续关于自然密度的工作也明确把第 21 问列为开放。[原文第 21 问](https://arxiv.org/html/2609.36068v3#S4)　[原文第 5 定理](https://arxiv.org/html/2609.36068v3#Thmtheorem5)　[密度工作的范围说明](https://www.trureturing.org/research/mccormack-zelinsky-2023-question-43/)
+For $2\le n\le10^6$, a representation omitting both endpoints requires $\sigma(n)\ge3n+1$. Exactly 20,173 bases survive this filter. Subset sum over complementary orbits other than the endpoints tests the two targets $n-1$ and $2n$ (a square root contributes once). Of the survivors 17,429 reach $n-1$. Exactly 163920, 391320 and 517020 reach $2n$ without reaching $n-1$. The smallest answers McCormack and Zelinsky's separate Question 39. [2023 question](https://arxiv.org/html/2312.11661v4#Thmtheorem39) · [Independent verifier](./strong_pseudoperfect_check.py)
 
-这次先找第 5 定理不能处理的底数。对 $2\le n\le10^6$，如有无端点表示，约数总和必满足 $\sigma(n)\ge3n+1$。通过此筛的有 20,173 个。删掉端点轨道后对其余互补约数对做整数子集和，可分别判定目标 $n-1$ 和 $2n$。完全平方数的平方根只计一次。共有 17,429 个通过筛的数可达 $n-1$，恰好 **163920、391320、517020** 可达 $2n$ 且不可达 $n-1$。最小者具有严格反例证书，回答了 McCormack–Zelinsky 独立提出的第 39 问。找到例外底数使第 21 问有明确入口。[2023 年论文第 39 问](https://arxiv.org/html/2312.11661v4#Thmtheorem39)　[独立验证代码](./strong_pseudoperfect_check.py)
-
-最小例外的平方仍有含端点表示。令 $n=163920, N=n^2$，取端点轨道以及由较小侧 $2,5,8,9,16,900,3840,68300$ 指定的 8 个互补轨道。直接求和得到 $2N$。因此第 5 定理适用于 $N$，此底数的所有正偶次幂均成立。
-
-三种底数的平方、立方、五次幂现均有含端点表示，共九份整数证书。由论文第 5 定理，每个正偶指数成立；由第 12 定理把两个均有含端点表示的数 $a,b$ 合成为 $a^2b$，取 $a=n^2,\ b=n^h$，便能从任一已经成立的奇指数 $h$ 推至 $h+4$。从 $3,5$ 出发覆盖所有大于 1 的奇指数。因此这三个底数的每个 $k\ge2$ 都有含端点表示。结合上面有限的底数分类，**对所有不超过一百万的强伪完全底数，原问题对无限多个指数中的每一个都成立**。一般问题仍须应付任意大的无端点底数。下一条可检验的途径，是从底数的一组无端点表示直接构造其二、三、五次幂的含端点表示；目前只有逐个底数的证书。[九份整数证书](./strong_powers_certificates.json)　[验算器与指数递推证明](./check_strong_powers.py)
+For $n=163920,N=n^2$, take the endpoints and the eight orbits with smaller members $2,5,8,9,16,900,3840,68300$. Their sum is $2N$. For each of the three bases, nine certificates in all give endpoint-containing representations of exponents 2, 3 and 5. Theorem 5 gives every even exponent. Theorem 12 combines endpoint-containing representations of $a,b$ into one of $a^2b$; with $a=n^2,b=n^h$ this carries $h$ to $h+4$. Starting at 3 and 5 gives all odd exponents above 1. Thus every strongly pseudoperfect base up to one million has all its positive powers strongly pseudoperfect. The general problem includes arbitrarily large bases admitting only endpoint-free representations. [Integer certificates](./strong_powers_certificates.json) · [Verification and exponent induction](./check_strong_powers.py)

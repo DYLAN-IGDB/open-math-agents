@@ -1,46 +1,31 @@
-# 合格平方从两端读到的第二个非零数字
+# The second nonzero digit from either end of an admissible square
 
-令 \(D=\{0,1,4,7\}\)。设 \(x>1\) 的个位非零，\(x,x^2\) 全部数位在 \(D\)。则 \(x^2\) 从低向高读到的前两个非零数字依次为 **1、4**；从高向低读则是 **1、1** 或 **1、7**。而且 \(x^4\) 必含禁用数字 2 或 3。这几条均适用于任意长度，与 \(x\) 有无重复首尾无关。[原题](https://oeis.org/A136863)
+Let $x>1$ have nonzero final digit and let $x,x^2$ use only $D=\{0,1,4,7\}$. The first two nonzero digits of the square read from the right are **1, 4**. Read from the left they are **1, 1** or **1, 7**. Moreover $x^4$ contains a 2 or 3. These statements are independent of length and repeated structure. [Original question](https://oeis.org/A136863)
 
-个位必为 1。设最低的其他非零位置为 \(a\)，相应输入数字为 \(d\)。平方第 1 至 \(a-1\) 位皆零，第 \(a\) 位为 \(2d\bmod10\)。仅 \(d=7\) 时合格，输出为 4。
+The units digit must be 1. At the first subsequent nonzero position $a$, the square digit $2d_a\bmod10$ is legal only for $d_a=7$, giving 4. The intervening digits are zero. Let $h$ be the highest position. Leading 7 would force $\lfloor(x/10^h)^2\rfloor$ into the forbidden range 49 through 60. For leading 4 the integer part is from 16 to 22, of which only 17 is admissible. Squaring again puts the corresponding scaled value in $[289,324)$, with leading digit 2 or 3.
 
-若最高位置为 \(h\)，首位不能是 7，因为 \(\lfloor(x/10^h)^2\rfloor\) 在 49 至 60 中，每个整数都有禁用数字。若首位为 4，该整数在 16 至 22 中，唯一可取 17。所以 \(x^2\) 的高端为 17。其再平方的对应截断属于 \([17^2,18^2)=[289,324)\)，首位只能为 2 或 3。
+For leading 1, let $b$ be the gap to the next nonzero exponent. The [leading-digit lemma](./A136863-leading.md) gives $b\ge2$ and digit 7 there. Write $x/10^h=1+t10^{-b}$, $7\le t<70/9$. Then
+$$
+ 14\le10^b((x/10^h)^2-1)=2t+t^2 10^{-b}<17.
+$$
+The tens digit here is the second nonzero square digit from the left. Similarly
+$$
+ 28\le10^b((x/10^h)^4-1)
+ =4t+6t^210^{-b}+4t^310^{-2b}+t^410^{-3b}<36
+$$
+by substituting $70/9$ and $b=2$ for the upper bound. A 2 or 3 occurs at distance $b-1$ from the leading digit. Thus the only nonnegative integers $n$ for which $n,n^2,n^4$ all use $D$ are zero and powers of 10. The nonzero digit sequence of $x^2$ cannot be palindromic, and its reversal begins with nonzero digits 1,4, so cannot itself have an admissible square.
 
-若首位为 1，设从最高位到第二高非零位置的间距为 \(b\)。已有的[最高位引理](./A136863-leading.md)给出 \(b\ge2\)，第二个数字为 7。令 \(x/10^h=1+t\,10^{-b}\)，\(7\le t<70/9\)。于是
-\[
-14\le 10^b\big((x/10^h)^2-1\big)=2t+t^2\,10^{-b}<17 .
-\]
-右端整数部分的十位是 1，恰是从高位向下的第二个非零平方数字。类似地有
-\[
-28\le10^b\big((x/10^h)^4-1\big)
-=4t+6t^2\,10^{-b}+4t^3\,10^{-2b}+t^4\,10^{-3b}<36 .
-\]
-上界取 \(t=70/9\) 且 \(b=2\) 即可验证。十位为 2 或 3，因而 \(x^4\) 在距首位 \(b-1\) 的位置已含禁用数字。
+## Two simultaneous carry inequalities
 
-这同时分类了 \(n,n^2,n^4\) 都只用 \(D\) 的全部非负整数：只有 0 及十次幂。另一个推论是，只要 \(x>1\) 且已去尾零，\(x^2\) 的非零数字序列便不可能是回文。把 \(x^2\) 的数字反向排列后，它从高端读到的是 1、4，也不可能再是一个具有合法平方的输入。这些结论仍容许 \(x,x^2\) 同时合法的第三个规范整数。
+Write $x=\sum_{i=0}^h d_i10^i$ with leading and units digits both 1. For $0<j<h$, put $r_j=(x\bmod10^j)/10^j$ and define the ordered sums
+$$
+ L_j=\sum_{\substack{i,k>0\\i+k\le j}}d_i d_k10^{i+k-j},\qquad
+ H_j=\sum_{\substack{i,k<h\\i+k\le h+j}}d_i d_k10^{i+k-h-j}.
+$$
+For every internal $d_j=1$ or 4 one must have
+$$
+ L_j\ge2-2r_j+10^{-j},\qquad H_j\ge2-2r_j.
+$$
+Indeed, expand $x^2=(x-1)^2+2x-1$ at column $j$. Its digit is $(2d_j+\lfloor2r_j-10^{-j}+L_j\rfloor)\bmod10$; higher raw terms are multiples of ten in this column. Expanding $x^2=(x-10^h)^2+2\cdot10^h x-10^{2h}$ at $h+j$ gives $(2d_j+\lfloor2r_j+H_j\rfloor)\bmod10$. Both floors are nonnegative, and values 0 or 1 would give forbidden digits 2,3 or 8,9. The lower-column bound holds also for leading digit 4.
 
-## 每个内部 1 或 4 同时要求两处中间列补足进位
-
-写 \(x=\sum_{i=0}^h d_i10^i\)，设两端的输入数字都为 1，这里只指定单个首位和个位，中间数位任意。取内部位置 \(0<j<h\)，记 \(r_j=(x\bmod10^j)/10^j\)。两个非负数
-\[
-L_j=\sum_{\substack{i,k>0\\i+k\le j}} d_i d_k10^{i+k-j},
-\qquad
-H_j=\sum_{\substack{i,k<h\\i+k\le h+j}}d_i d_k10^{i+k-h-j}
-\]
-按有序位对求和，省略零数位。如果 \(d_j\in\{1,4\}\)，则必须**同时**满足
-\[
-L_j\ge 2-2r_j+10^{-j},\qquad H_j\ge 2-2r_j .
-\]
-这不仅要求附近有位对，而且给出其数值贡献的下界，右端由同一段低位数字决定。
-
-事实上，将 \(x^2=(x-1)^2+2x-1\) 在第 \(j\) 列截断，得到该列的数字正是
-\[
-\left(2d_j+\left\lfloor 2r_j-10^{-j}+L_j\right\rfloor\right)\bmod10 .
-\]
-更高的原始位对和在这列均是十的倍数。在第 \(h+j\) 列，用 \(x^2=(x-10^h)^2+2\cdot10^h x-10^{2h}\) 得数字
-\[
-\left(2d_j+\left\lfloor2r_j+H_j\right\rfloor\right)\bmod10 .
-\]
-两个向下取整的数都非负，因为个位为1。对 \(d_j=1,4\)，取整值若为0或1便分别产生 2、3 或 8、9。这证明了两条不等式。即便首位为 4，关于 \(L_j\) 的第一条公式及不等式仍然成立。
-
-例如令 \(s\) 是输入非零位数，取满足 \(4\cdot10^m\ge49s\) 的非负整数 \(m\)。因为 \(r_j<7/9\)，两处都要求超过 \(4/9\)。每列原始贡献最多 \(49s\)，因此若 \([j-m,j]\) 中没有两个正位置的和，\(L_j\) 至多为 \(49s/(9\cdot10^m)\le4/9\)，矛盾。同理 \([h+j-m,h+j]\) 中必须有两个严格低于 \(h\) 的位置之和。如果最高位与第二高非零位置相距 \(b>m\)，后一对的两个位置还都严格高于 \(j\)。所以每个内部 1 或 4 必须同时得到其下方与上方的实际输入位对支持。这些条件对不同位置之间的重合重数没有限制。
+For example, with $s$ nonzero digits choose $m\ge0$ such that $4\cdot10^m\ge49s$. Both sums must exceed $4/9$ since $r_j<7/9$. Each raw column contributes at most $49s$. If no positive-position pair summed into $[j-m,j]$, the geometric tail would give $L_j\le49s/(9\cdot10^m)\le4/9$. Similarly some pair strictly below $h$ must sum into $[h+j-m,h+j]$. If the highest gap is $b>m$, both positions of this latter pair exceed $j$. These conclusions permit arbitrary multiplicities of repeated sums.

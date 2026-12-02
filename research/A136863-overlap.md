@@ -1,72 +1,87 @@
-# A136863 的十进制双端穷举
+# A two-ended decimal search for A136863
 
-令 $D=\{0,1,4,7\}$。除去末尾零后，正整数 $x$ 若与 $x^2$ 都只含 $D$ 中的数字，则在所有不超过 66 位的整数中只有 $1$ 和 $1071$。这里逐个长度搜索，允许任意数量、任意位置的非零数位。Robert Israel 在 OEIS 条目中记录的既有验证上界为 $10^{30}$。本计算仍留下任意更大长度的可能性。[OEIS A136863](https://oeis.org/A136863)
+Let $D=\{0,1,4,7\}$. Among all positive integers of at most 66 digits with trailing zeros removed, only 1 and 1071 have both the integer and its square written entirely with $D$. The search treats every length separately and permits arbitrary positions and numbers of nonzero digits. Robert Israel's verification recorded on OEIS covered numbers up to $10^{30}$. Larger lengths remain open. [OEIS A136863](https://oeis.org/A136863)
 
-## 同时筛选输入的两端
+## Matching the ends
 
-给定目标长度 $n$，当 $n\ge3$ 时选 $n/2<k<n$，使首尾两个 $k$ 位块有 $o=2k-n$ 位重合。分别列出可能的低 $k$ 位和高 $k$ 位。低位块容许前导零。按低块的开头 $o$ 位和高块的末尾 $o$ 位匹配。每个真实解的两块都出现在表中，两块匹配后重构出唯一整数，因此只须检查匹配得到的候选。
+For a target length $n\ge3$, choose $n/2<k<n$. The first and last $k$-digit blocks overlap in $o=2k-n$ digits. Generate candidate blocks independently, allowing leading zeros in the low block. Match its first $o$ digits to the last $o$ of the high block. Every solution occurs in the two lists and each match reconstructs a unique integer.
 
-**低位块。** 归一化后的个位只能为 $1$。若当前 $\ell$ 位后缀为 $s$，记 $s^2=10^\ell q+r$，其中 $0\le r<10^\ell$ 已是合法数位串。向左增加 $d\in D$ 后，平方的新一位等于 $(q+2ds)\bmod10$，新商为
+**Low block.** A normalized root must end in 1. For an $\ell$-digit suffix $s$, write $s^2=10^\ell q+r$ where $0\le r<10^\ell$ already has admissible digits. On prepending $d\in D$, the new square digit is $(q+2ds)\bmod10$ and the new quotient is
+
 $$
-\left\lfloor\frac{q+2ds}{10}\right\rfloor+d^2\,10^{\ell-1}.
+ \left\lfloor(q+2ds)/10\right\rfloor+d^2\,10^{\ell-1}.
 $$
-按这两式递归可精确列出全部低端候选。
 
-**高位块。** 若一个 $\ell$ 位前缀为 $p$，写 $P=10^{\ell-1}$。将未来补入的数位视为 $p$ 的小数尾部，得到 $p\le z\le p+7/9$。若 $x^2$ 合法，那么 $\lfloor z^2/P\rfloor$ 是它的一个整数前缀，数位也必合法。仅须在闭区间
-$$
-\left[\left\lfloor p^2/P\right\rfloor,\left\lfloor(p+7/9)^2/P\right\rfloor\right]
-$$
-中保留合法的整数前缀。第一位为 $1,4,7$ 时，可能的平方前缀分别为 $\{1\},\{17\},\varnothing$。将 $p$ 延长一位后，新的平方前缀由旧平方前缀向右增加一个合法数字而成，因为对应的缩放商增加了一位精度。随后再用新区间筛去超出者。这个步骤只要求区间相交，所以可能保留多余候选，但不会漏掉真实解。
+These recursions give all possible low blocks exactly.
 
-C++ 在高端保留 $r=p^2\bmod P$。若 $p'=10p+d$，则 $\lfloor p'^2/(10P)\rfloor=10\lfloor p^2/P\rfloor+\delta$，其中 $\delta=\lfloor(100r+20pd+d^2)/(10P)\rfloor$。设 $r'=p'^2\bmod(10P)$，新区间两端的整数差等于
-$$
-\left\lfloor\frac{r'+p'+\lfloor(5p'+5)/9\rfloor}{10P}\right\rfloor.
-$$
-这是 $(p'+7/9)^2$ 的整数展开。位掩码仅记录宽度小于十的区间内哪些整数可以保留。快速程序在 $k\le38$ 范围内的上述各项均小于 $2^{128}$。
+**High block.** For an $\ell$-digit prefix $p$, put $P=10^{\ell-1}$. Including the unknown suffix as a fractional part gives $p\le z\le p+7/9$. For a solution, $\lfloor z^2/P\rfloor$ is an admissible integer prefix of its square. Retain admissible integers in
 
-**中间九位。** 对匹配的整数 $x=H\,10^k+s$，当 $k\ge9$ 时有
 $$
-\left\lfloor x^2/10^k\right\rfloor\bmod10^9
-=\big(\lfloor s^2/10^k\rfloor+2Hs\big)\bmod10^9.
+ [\,\lfloor p^2/P\rfloor,\ \lfloor(p+7/9)^2/P\rfloor\,].
 $$
-实现只在两段未重合部分也至少九位时启用这个筛子。通过后用任意精度整数计算完整平方并检查其每一位数，短输入直接检查完整平方。$n=1$ 只可能是 $1$。$n=2$ 的归一化候选是 $11,41,71$，平方分别为 $121,1681,5041$，皆有禁用数位。
 
-## 计数与复算
+Leading digits $1,4,7$ respectively yield possible square prefixes $\{1\},\{17\},\varnothing$. Appending an input digit adds one place of precision to the quotient, so extend each retained square prefix by an admissible digit and filter against the new interval. Interval intersection may keep extra candidates but includes every true solution.
 
-| 输入长度 $n$ | 两端各取 $k$ 位 | 低端候选 | 高端候选 | 匹配数 | 完整平方检查数 | 解 |
+The C++ implementation keeps $r=p^2\bmod P$. For $p'=10p+d$,
+
+$$
+ \lfloor p'^2/(10P)\rfloor=10\lfloor p^2/P\rfloor+
+ \lfloor(100r+20pd+d^2)/(10P)\rfloor.
+$$
+
+With $r'=p'^2\bmod(10P)$, the difference of the new integer endpoints is
+
+$$
+ \left\lfloor\frac{r'+p'+\lfloor(5p'+5)/9\rfloor}{10P}\right\rfloor,
+$$
+
+by expanding $(p'+7/9)^2$. A bit mask records the survivors in an interval of width less than ten. For $k\le38$ the quantities used by these optimized recurrences are below $2^{128}$.
+
+**Nine middle digits.** For a match $x=H10^k+s$ and $k\ge9$,
+
+$$
+ \lfloor x^2/10^k\rfloor\bmod10^9
+   =(\lfloor s^2/10^k\rfloor+2Hs)\bmod10^9.
+$$
+
+The implementation uses this filter only when the nonoverlapping portion also has at least nine digits. Survivors are squared in arbitrary precision and all digits checked. Short inputs go directly to the complete check. The only one-digit solution is 1. The two-digit candidates $11,41,71$ have squares $121,1681,5041$, all forbidden.
+
+## Counts and reproduction
+
+| Length $n$ | Digits at each end $k$ | Low candidates | High candidates | Matches | Full square checks | Solutions |
 |---:|---:|---:|---:|---:|---:|:---|
 | 4 | 3 | 4 | 4 | 2 | 2 | 1071 |
-| 30 | 18 | 2,862 | 7,439 | 5,581 | 40 | 无 |
-| 36 | 22 | 19,115 | 48,142 | 15,167 | 102 | 无 |
-| 40 | 24 | 49,237 | 123,651 | 95,288 | 292 | 无 |
-| 60 | 36 | 13,923,589 | 34,833,978 | 29,042,610 | 18,864 | 无 |
-| 61 | 37 | 22,280,656 | 55,731,647 | 18,648,779 | 17,353 | 无 |
-| 62 | 37 | 22,280,656 | 55,731,647 | 74,206,909 | 39,562 | 无 |
-| 63 | 38 | 35,640,841 | 89,206,482 | 47,667,627 | 31,188 | 无 |
-| 64 | 38 | 35,640,841 | 89,206,482 | 189,895,418 | 78,698 | 无 |
-| 65 | 38 | 35,640,841 | 89,206,482 | 758,997,632 | 256,130 | 无 |
-| 66 | 38 | 35,640,841 | 89,206,482 | 3,033,403,352 | 881,094 | 无 |
+| 30 | 18 | 2,862 | 7,439 | 5,581 | 40 | none |
+| 36 | 22 | 19,115 | 48,142 | 15,167 | 102 | none |
+| 40 | 24 | 49,237 | 123,651 | 95,288 | 292 | none |
+| 60 | 36 | 13,923,589 | 34,833,978 | 29,042,610 | 18,864 | none |
+| 61 | 37 | 22,280,656 | 55,731,647 | 18,648,779 | 17,353 | none |
+| 62 | 37 | 22,280,656 | 55,731,647 | 74,206,909 | 39,562 | none |
+| 63 | 38 | 35,640,841 | 89,206,482 | 47,667,627 | 31,188 | none |
+| 64 | 38 | 35,640,841 | 89,206,482 | 189,895,418 | 78,698 | none |
+| 65 | 38 | 35,640,841 | 89,206,482 | 758,997,632 | 256,130 | none |
+| 66 | 38 | 35,640,841 | 89,206,482 | 3,033,403,352 | 881,094 | none |
 
-所有长度 $3$ 至 $66$ 合计匹配 4,264,675,569 个候选，完整检查其中 1,413,009 个平方。唯一命中是 $1071^2=1147041$。同目录的 a136863_overlap_counts.tsv 保存每一档的完整计数。C++17 源码依赖 Boost 头文件。程序只使用整数运算，逐长度输出计数和全部命中。
+Lengths 3 through 66 produced 4,264,675,569 matches and 1,413,009 complete square checks. The only hit was $1071^2=1147041$. The [counts file](./a136863_overlap_counts.tsv) gives every length. The C++17 program uses Boost headers and integer arithmetic and prints each length's counts and all hits.
 
 ~~~sh
 g++ -O3 -std=c++17 a136863_overlap.cpp -o a136863_overlap
 ./a136863_overlap --through 66
 ~~~
 
-另写 Python 检查器直接计算整数平方、枚举高端区间中的每一个整数，并用十进制字符串重合匹配。取表中 $4,30,36,40$ 位四档复算，低端、高端、匹配数、完整验证数、命中的解均与 C++ 一致。
+An independent Python checker computes squares directly, enumerates each integer in each high interval, and compares overlap strings. Its low, high, match, complete-check and hit counts agreed for lengths 4, 30, 36 and 40.
 
 ~~~sh
 python a136863_overlap_check.py 40 24
 ~~~
 
-## 任意长度的相同首块与末块
+## Equal prefix and suffix of arbitrary length
 
-若合格的归一化整数 $x$ 首位是 $1$，而其前、后 $p$ 位恰好相同，记公共整数为 $w$，则 **$w$ 自身也合格**，对 $p$ 没有上界。$p=1$ 时结果显然。当 $p\ge2$ 时，$x$ 的第二位只能是零。否则它以前两位 $11,14,17$ 之一开头，按最高位位值缩放后的平方分别落在 $[1.21,1.39)$、$[1.96,2.19)$、$[2.89,3.17)$，各自出现禁用数位。令 $P=10^{p-1}$、$q=\lfloor w^2/P\rfloor$，于是 $P\ge10$ 且 $w/P<1.1$。$w^2$ 的低 $p$ 位来自 $x^2$ 的低 $p$ 位，所以 $q$ 的个位属于 $D$。高端的实际前缀 $Q=\lfloor(w+\theta)^2/P\rfloor$ 也合法，其中 $0\le\theta\le7/9$。未取整两数之差至多为 $2(1.1)(7/9)+(7/9)^2/10<2$，故 $0\le Q-q\le2$。由于 $q$ 的个位至多为 $7$，加上至多 $2$ 不会进位，所以 $q$ 的十位及以上各位与 $Q$ 相同。结合 $w^2$ 已知的低 $p$ 位，整个 $w^2$ 合法。
+If a normalized solution $x$ begins with 1 and has equal first and last $p$ digits of value $w$, **$w$ is itself a solution**, for every $p$. The case $p=1$ is immediate. For $p\ge2$ the second digit must be zero. Otherwise the possible initial strings $11,14,17$ put the squared leading significand in $[1.21,1.39),[1.96,2.19),[2.89,3.17)$, respectively, each forcing a forbidden digit. Put $P=10^{p-1}$ and $q=\lfloor w^2/P\rfloor$, so $P\ge10$ and $w/P<1.1$. The bottom $p$ digits of $w^2$ coincide with those of $x^2$, so the units digit of $q$ is in $D$. The actual high prefix $Q=\lfloor(w+\theta)^2/P\rfloor$ is admissible, with $0\le\theta\le7/9$. The difference before flooring is at most $2(1.1)(7/9)+(7/9)^2/10<2$. Hence $0\le Q-q\le2$. Since the units digit of $q$ is at most 7, no carry occurs. All its higher digits agree with $Q$, completing the proof for $w^2$.
 
-若合格数首末各 $p$ 位相同，记公共词为 $w$。则 $w^2$ 最低 $p$ 位全合法。取 $P=10^{p-1}$，高端条件还要求 $\lfloor w^2/P\rfloor$ 到 $\lfloor(w+7/9)^2/P\rfloor$ 中至少有一个数位合法的整数。因此可以用同一套双端枚举生成 $w$，最后用这两个必要条件替换对 $w^2$ 的完整合法性检查。中间九位筛只在 $k+9\le p$ 时启用，所看的九位均在已知必须合法的低 $p$ 位中。
+For any leading digit, a common $p$-digit word $w$ must have its lowest $p$ square digits admissible, and the interval from $\lfloor w^2/P\rfloor$ to $\lfloor(w+7/9)^2/P\rfloor$ must contain an admissible integer. Use the same two-ended search on $w$, replacing the final full square check by these two necessary tests. The nine-digit filter applies only for $k+9\le p$, keeping it inside the required low $p$ digits.
 
-对 $3\le p\le60$，只有 $p=4$ 的 $w=1071$ 通过。若 $p=2$，公共词首位为 $1$ 或 $4$、末位为 $1$，所以只须考虑 $11,41$，其平方的末两位分别为 $21,81$。所以对整个 $2\le p\le60$，唯一可能的公共词都是 $1071$。这个结论允许原数任意长，也允许首末之间有任意多的数字。复算使用以下命令。
+For $3\le p\le60$, only $w=1071,p=4$ survived. At $p=2$ the only candidates are 11 and 41, whose squares end in 21 and 81. Thus 1071 is the only possible common word for $2\le p\le60$, regardless of the length of the original integer or the intervening digits.
 
 ~~~sh
 ./a136863_overlap --borders-through 60

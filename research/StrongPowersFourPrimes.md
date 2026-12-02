@@ -1,49 +1,49 @@
-# 至多四种素因子时，强伪完全数的所有正整数次幂仍然强伪完全
+# Positive powers of strongly pseudoperfect numbers with at most four distinct prime factors
 
-**定理。** 设 n 为强伪完全数。如果 n 的不同素因子至多有四个，则对每个整数 `k≥1`，`n^k` 强伪完全。至多三个素因子的情形已有十条换项恒等式的手算证明。下面给出恰有四个素因子的证明。[三素因子手算证明](./StrongPowersThreePrimes.md) · [Wang–Zelinsky 第 21 问](https://arxiv.org/html/2609.36068v3#Thmtheorem21)
+**Theorem.** Let n be strongly pseudoperfect with at most four distinct prime factors. Then `n^k` is strongly pseudoperfect for every integer `k≥1`. The case of at most three primes has a hand proof using ten replacement identities. We prove the case of exactly four distinct primes. [Three-prime proof](./StrongPowersThreePrimes.md) · [Wang and Zelinsky's Question 21](https://arxiv.org/html/2609.36068v3#Thmtheorem21)
 
-设 `h(n)=σ(n)/n`，取一个互补封闭、和为 `2n` 的原表示 S。含 `1,n` 的情况依原文定理 5 完成。以下设两端均不在 S，则 `h(n)≥3+1/n`。写 `A={d∈S:d²<n}`，并令 `g(q)=q+1/q`（`q>1`）、`g(1)=1`。上一证明表明，只要能从 A 取一个或两个不同整数 R，并找到一组不同的非整数比 `q>1`（另可取一个 `1`），使
+Write `h(n)=σ(n)/n` and choose a complement-closed divisor set S of sum `2n`. If it contains `1,n`, apply Theorem 5 of the original paper. Assume that S omits both endpoints, giving `h(n)≥3+1/n`. Write `A={d∈S:d²<n}`. Put `g(q)=q+1/q` for `q>1`, with `g(1)=1`. The preceding proof shows that it suffices to take a set R of one or two distinct integers in A and find distinct nonintegral ratios `q>1`, optionally also including `1`, such that
 
 ```
 Σ_(d∈R) g(d) − Σ_(q∈Q) g(q) = 2,
 ```
 
-其中每个 q 在最简分数下的分子、分母均整除 n，且所有 d、q 小于 `√n`，就可以构造所有指数的强表示。其作用是在 `n²` 的中间去掉权重 `2n`，再按 `1,n,…,n^(k−2)` 平移中间约数。具体构造和平方根的处理见[同一换项引理](./StrongPowersThreePrimes.md)。
+where the numerator and denominator of each reduced q divide n, and all d and q are less than `√n`. Such a replacement gives strong representations of every power. It removes a net weight `2n` from the middle of `n²`, after which the middle divisors are scaled by `1,n,…,n^(k−2)`. The replacement lemma covers the construction and the square-root convention. [Replacement lemma](./StrongPowersThreePrimes.md)
 
-## 一个有限的局部下界
+## A finite local lower bound
 
-取 `L|n` 及整数 `D≥2`，并暂设 `n>(2D)²`。用 `2≤d≤D` 且 `d|L` 的整数作候选。可加入的比值为 1，以及所有 `q=a/b>1`，其中 `b>1`、`a,b|L` 且互素。此时 `ab|L`。在以 L 为单位的整数算术中，每个新比值的权是 `L·g(q)`。程序把这些权各用至多一次，判定哪些单个 d 或不重复的两个 d 的权减 `2L` 后还能由新权相加得到。每个被选 q 自动满足 `q≤g(q)≤Σ g(Q)≤2(D+1/D)−2<2D`，故落在中间区间内。
+Choose `L|n` and an integer `D≥2`, initially assuming `n>(2D)²`. The candidate integers are `2≤d≤D` with `d|L`. The possible new ratios are 1 and all `q=a/b>1` with `b>1` and coprime `a,b|L`. Then `ab|L`. Working in integers by scaling by L, each new ratio has weight `L·g(q)`. Using each weight at most once, the program tests which single d or pair of distinct d have total weight minus `2L` representable as a sum of new weights. Every selected q automatically satisfies `q≤g(q)≤Σ g(Q)≤2(D+1/D)−2<2D`, so it lies in the required middle interval.
 
-若所有换项全失效，则每个可单独换的 d 都不在 A，其余 d 中每条可换的二元组至少有一端不在 A。在以二元组为边、顶点 d 的权为 `1/d` 的图上，这给出一个下界 `B(L,D)`：先累加所有可单换点的权，再求删去这些点后剩下的图的最小带权顶点覆盖。每个计入的 d 都小于 `√n`，对应的 `n/d` 是不同的被舍去约数，且异于原本已舍的 `1,n`。因此
+If all replacements fail, each individually replaceable d is absent from A. Every remaining replaceable pair has at least one member absent from A. Form a graph with these pairs as edges and vertex d of weight `1/d`. Define the lower bound `B(L,D)` by summing the weights of all individually replaceable vertices, removing them, and taking a minimum-weight vertex cover in the residual graph. Every counted d is less than `√n`, so its complement `n/d` is a distinct omitted divisor in addition to the endpoints `1,n`. Consequently
 
 ```
-全部换项失效  ⇒  h(n) ≥ 3 + 1/n + B(L,D).
+Failure of every replacement  ⇒  h(n) ≥ 3 + 1/n + B(L,D).
 ```
 
-若已知上界 `h(n)≤H` 并证得 `B(L,D)≥H−3`，就存在可用换项。核验程序对每条图边实际回溯出 Q，以有理数独立验证上式的换项恒等式及各比分子、分母的整除关系，并分别用最小顶点覆盖、最大独立集两种递推复算 B。
+Given an upper bound `h(n)≤H`, the inequality `B(L,D)≥H−3` forces a replacement. For each graph edge the verifier reconstructs Q, independently checks the identity in rational arithmetic and checks numerator and denominator divisibility. It computes B twice, using minimum vertex cover and maximum independent set recurrences.
 
-## 归约四个素因子
+## Reduction to four-prime supports
 
-若 n 为奇数，则 `h(n)<(3/2)(5/4)(7/6)(11/10)<3`，不可能。故 2 整除 n。
+For odd n we have `h(n)<(3/2)(5/4)(7/6)(11/10)<3`, an impossibility. Thus 2 divides n.
 
-1. **3 不整除 n。** 若 5 或 7 任一不整除 n，则 `h(n)≤2(5/4)(11/10)(13/12)<3`。其余情形写作素支撑 `{2,5,7,r}`。因 `h(n)<(35/12)r/(r−1)`，必有 `7<r<36`，仅七种可能。
-2. **3 整除 n。** 写作 `{2,3,q,r}`，`5≤q<r`。当 `q≥53`，有 `h(n)<3(53/52)²<3+1/8`。如果 2 的指数至多为 2，则更有 `h(n)<(7/4)(3/2)(53/52)²<3`，故 `24|n`。那么原表示必选 `8`，因为若再舍 `8,n/8`，就会有 `h(n)>3+1/8`。这里 `n≥8·3·53·59>8²`；由三素因子证明中的 `R={8}` 换项即得结论。
-3. **`q≤47`。** 共有 13 个 q。对 `q<r≤97` 直接分组。对一切素数 `r≥101`，其对 h 的乘法贡献均至多 `101/100`，同时只用前三个素因子提供的 L。故每个 q 的整个无穷尾一次处理。
+1. **Suppose 3 does not divide n.** If either 5 or 7 is absent, `h(n)≤2(5/4)(11/10)(13/12)<3`. Otherwise the support is `{2,5,7,r}`. Since `h(n)<(35/12)r/(r−1)`, we must have `7<r<36`, leaving seven choices.
+2. **Suppose 3 divides n.** Write the support as `{2,3,q,r}` with `5≤q<r`. When `q≥53` we have `h(n)<3(53/52)²<3+1/8`. If the exponent of 2 were at most 2, also `h(n)<(7/4)(3/2)(53/52)²<3`. Hence `24|n`. The original representation must select `8`, since omission of `8,n/8` as well would imply `h(n)>3+1/8`. Here `n≥8·3·53·59>8²`, so the `R={8}` replacement in the three-prime proof applies.
+3. **Assume `q≤47`.** There are 13 possibilities for q. Split the cases `q<r≤97` directly. For primes `r≥101` the contribution to h is at most `101/100`, and L uses only the first three primes. This treats the entire infinite tail for each q at once.
 
-在每个分组里，以升序的四素数 `p₁,p₂,p₃,p₄` 编号。用 `eᵢ=min(v_(pᵢ)(n),cᵢ)` 截断，取 `c=(4,3,1,1)`。所得十二个指数情形覆盖任意大的实际指数。若 `eᵢ<cᵢ`，对该素因子取精确因子 `Σ_(j=0)^eᵢ pᵢ^(−j)`；若相等则取上界 `pᵢ/(pᵢ−1)`。乘积记为 H。在无穷尾的第四项取 `101/100`，不用 101 作整除因子。
+In each group order the primes as `p₁,p₂,p₃,p₄`. Truncate at `eᵢ=min(v_(pᵢ)(n),cᵢ)`, taking `c=(4,3,1,1)`. These twelve exponent cases cover arbitrarily large exponents. When `eᵢ<cᵢ` use the exact factor `Σ_(j=0)^eᵢ pᵢ^(−j)` for that prime. At equality use the upper bound `pᵢ/(pᵢ−1)`. Call the product H. On the infinite tail take `101/100` for the fourth factor without using 101 as a known divisor.
 
-令 `Tᵢ=pᵢ^eᵢ`。有限支撑只需依次试 `L=T₁T₂T₃,T₁T₂T₄,T₁T₃T₄,T₁T₂T₃T₄`，无穷尾只试第一个。先用 `D=24`，最后一个情形用 `D=28`。所有上界、所有丢失权之和、所有比较均为精确有理数。
+Put `Tᵢ=pᵢ^eᵢ`. On finite supports try `L=T₁T₂T₃,T₁T₂T₄,T₁T₃T₄,T₁T₂T₃T₄` in order, and on the infinite tail use only the first. Start with `D=24` and use `D=28` for the final case. All upper bounds, omitted weights and comparisons use exact rationals.
 
-| 四素数支撑 | `H≤3` | `D=24` 给出换项 | `D=28` 给出换项 |
+| Four-prime support | `H≤3` | Replacement from `D=24` | Replacement from `D=28` |
 |---|---:|---:|---:|
 | `{2,5,7,r}` | 69 | 15 | 0 |
-| `{2,3,q,r}`，`q≤47,r≤97` | 1721 | 774 | 1 |
-| `{2,3,q,r}`，`q≤47,r≥101` | 120 | 36 | 0 |
+| `{2,3,q,r}`,`q≤47,r≤97` | 1721 | 774 | 1 |
+| `{2,3,q,r}`,`q≤47,r≥101` | 120 | 36 | 0 |
 
-最后一格是 `{2,3,5,7}` 的截断指数 `(4,3,1,1)`。取 `L=15120`，得 `B(L,28)=4225/3024>11/8=H−3`。
+The final cell has support `{2,3,5,7}` and truncated exponents `(4,3,1,1)`. Taking `L=15120` gives `B(L,28)=4225/3024>11/8=H−3`.
 
-由此处理了全部 `n>56²`。对 `2≤n≤3136` 直接计算全部互补轨道和，仅留 `σ(n)≥3n+1` 的 55 个 n。去掉端点后，能组成 `2n` 的仅 27 个，而这 27 个均可用内部轨道组成 `n−1`，加回 `1,n` 即为含端点表示。故小底数部分已由作者的定理 5 覆盖。各项并未对 k 设置上界。
+This handles every `n>56²`. For `2≤n≤3136` enumerate the complementary divisor orbits directly. Only 55 values of n satisfy `σ(n)≥3n+1`. After removing the endpoints, exactly 27 of these attain `2n`. All 27 can also attain `n−1` using internal orbits, and adding `1,n` gives a representation containing the endpoints. The authors' Theorem 5 thus covers the small cases. None of these arguments bounds k.
 
-## 复算
+## Reproduction
 
-在该目录运行 `python -B strong_four_prime_moves.py`。核验只使用 Python 标准库。小输入筛直接检查互补约数轨道。一般第 21 问仍开放。[分组与小数核验程序](./strong_four_prime_moves.py) · [换项证书与双重图下界核验](./strong_middle_moves.py)
+Run `python -B strong_four_prime_moves.py` in this directory. The program uses the Python standard library. Its small-input sieve checks complementary divisor orbits directly. Question 21 remains open in general. [Case grouping and small-base verifier](./strong_four_prime_moves.py) · [Replacement certificates and two graph-bound checks](./strong_middle_moves.py)

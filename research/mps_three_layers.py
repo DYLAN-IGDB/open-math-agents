@@ -1,4 +1,4 @@
-"""MPS 三点区间覆盖的凹二次矩证书。只用 Python 标准库。"""
+"""Verify the concave quadratic moment certificate for the MPS three-point interval cover using the standard library."""
 
 from itertools import product
 
@@ -125,7 +125,7 @@ def periodic_certificate(period):
                     while True:
                         a, b, c = (deficit(q+j) for j in range(3))
                         if a > 0 and b > a and c-2*b+a >= 0:
-                            break  # 第三差分为正，此后不可能再满足不等式。
+                            break  # The third difference is positive, so no later index can satisfy the inequality.
                         if a <= 0:
                             candidates.append(q)
                         q += 1

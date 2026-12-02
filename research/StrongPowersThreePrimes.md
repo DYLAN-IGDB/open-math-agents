@@ -1,48 +1,48 @@
-# 至多三个素因子的强伪完全数对所有正整数次幂封闭
+# Positive powers of strongly pseudoperfect numbers with at most three distinct prime factors
 
-**定理。** 若 `n` 是强伪完全数且至多有三种不同素因子，则对每个整数 `k≥1`，`n^k` 都是强伪完全数。证明只用下面十条有理数恒等式，不需要逐个检查底数。[Wang–Zelinsky 第 21 问](https://arxiv.org/html/2609.36068v3#Thmtheorem21)
+**Theorem.** If `n` is strongly pseudoperfect and has at most three distinct prime factors, then `n^k` is strongly pseudoperfect for every integer `k≥1`. The proof uses the ten rational identities below and needs no search over individual bases. [Wang and Zelinsky's Question 21](https://arxiv.org/html/2609.36068v3#Thmtheorem21)
 
-### 将一个局部换项提升到全部幂次
+### Lifting one local replacement to every power
 
-若 `n` 有一个包含 `1,n` 的强表示，结论已由 Wang–Zelinsky 定理 5 给出。因此设 `S` 是它的一个无端点强表示，即 `S⊂Div(n)`、`n/S=S`、`ΣS=2n`、`1,n∉S`。令 `A={a∈S:a²<n}`，`w=ΣA`。若平方根属于 S，令 `z=√n`，否则 `z=0`。每个 `a∈A` 都大于 1。写 `g(r)=r+1/r` (`r>1`)，并约定 `g(1)=1`，因为中心约数只出现一次。
+If `n` has a strong representation containing `1,n`, the result follows from Wang and Zelinsky's Theorem 5. Otherwise take an endpoint-free strong representation `S`, so `S⊂Div(n)`, `n/S=S`, `ΣS=2n` and `1,n∉S`. Put `A={a∈S:a²<n}` and `w=ΣA`. If the square root belongs to S put `z=√n`, and otherwise put `z=0`. Every `a∈A` exceeds 1. Write `g(r)=r+1/r` for `r>1`, and set `g(1)=1` because the central divisor occurs once.
 
-在 `Div(n²)` 中，为每个 `a∈A` 取互补对 `{na,n/a}`。由 `S=A∪(n/A)∪{可能的平方根}`，这些互不重叠的轨道之和为 `nw+(2n−w−z)=w(n−1)−z+2n`。现任选一行，下表给出互异的整数 `R` 及互异的分数 `Q`，都满足
+In `Div(n²)` take, for each `a∈A`, the complementary pair `{na,n/a}`. The set S consists of A, the complements n/A, and the square root if present. These disjoint new orbits therefore have sum `nw+(2n−w−z)=w(n−1)−z+2n`. Each row of the table below specifies a set `R` of distinct integers and a set `Q` of distinct ratios satisfying
 
 ```
 Σ_(r∈R) g(r) − Σ_(q∈Q) g(q) = 2.
 ```
 
-如果 `R⊂A`，第一列 `L|n`，且该行各比值都小于 `√n`，就可以把 R 的轨道移除，再对 `q∈Q` 加入 `{nq,n/q}`。约分后的 q 的分子与分母均整除 L，故新加各项是 `n²` 的整数约数。Q 里的非整数比均大于 1，不与原整数比重复；`q=1` 时只加 n。记换项所得集合为 C，它落在 `(√n,n√n)`，互补封闭，且 `ΣC=w(n−1)−z`。
+If `R⊂A`, the first-column condition `L|n` holds, and all ratios in the row are less than `√n`, remove the orbits indexed by R and add `{nq,n/q}` for `q∈Q`. The numerator and denominator of each reduced q divide L, so the new terms are integer divisors of `n²`. All nonintegral ratios in Q exceed 1 and differ from every original integral ratio. For `q=1` add n just once. The resulting set C lies in `(√n,n√n)`, is closed under complementation and satisfies `ΣC=w(n−1)−z`.
 
 | L | R | Q |
 |---:|---|---|
-| 24 | 8 | 1，4/3，8/3 |
-| 36 | 4，6 | 1，9/2，9/4 |
-| 30 | 3，5 | 5/2，10/3 |
-| 30 | 2，6 | 1，6/5，10/3 |
-| 60 | 10 | 5/4，6/5，15/4 |
-| 180 | 9 | 4/3，9/5，20/9 |
-| 60 | 12 | 1，5/3，20/3 |
-| 42 | 2，7 | 7/3，14/3 |
-| 504 | 12 | 1，9/2，9/7，12/7 |
-| 264 | 11 | 4/3，24/11，33/8 |
+| 24 | 8 | 1,4/3,8/3 |
+| 36 | 4,6 | 1,9/2,9/4 |
+| 30 | 3,5 | 5/2,10/3 |
+| 30 | 2,6 | 1,6/5,10/3 |
+| 60 | 10 | 5/4,6/5,15/4 |
+| 180 | 9 | 4/3,9/5,20/9 |
+| 60 | 12 | 1,5/3,20/3 |
+| 42 | 2,7 | 7/3,14/3 |
+| 504 | 12 | 1,9/2,9/7,12/7 |
+| 264 | 11 | 4/3,24/11,33/8 |
 
-对任意 `k≥1`，取 `A`、`n^k/A`，并对 `0≤j≤k−2` 取 `n^j C`。若 `z>0` 再取 `n^j z`（`0≤j≤k−1`）。首末各层分别在所有中间开区间 `(n^j√n,n^(j+1)√n)` 的左侧和右侧，边界点也各不相同，因此无重复。`d↦n^k/d` 交换首末层，反向交换中间层，并在边界点上反向排列。等比求和给出所选约数之和
+For any `k≥1` take `A` and `n^k/A`, and take `n^j C` for `0≤j≤k−2`. If `z>0` also include `n^j z` for `0≤j≤k−1`. The first and last layers lie on opposite sides of all the open middle intervals `(n^j√n,n^(j+1)√n)`. The boundary points are distinct and lie outside those intervals. Thus there is no repetition. The map `d↦n^k/d` exchanges the first and last layers, reverses the order of the middle layers, and reverses the order of the boundary points. A geometric sum gives the total
 
 ```
 w+n^(k−1)(2n−w−z)+(w(n−1)−z)Σ_(j=0)^(k−2)n^j
   + zΣ_(j=0)^(k−1)n^j = 2n^k.
 ```
 
-### 约数和迫使至少一个换项可用
+### The divisor sum forces an available replacement
 
-记 `h(n)=σ(n)/n`。由于 `1,n` 一同舍去，`h(n)≥3+1/n>3`。若一行其余条件满足而其中 R 没有全部出现，便至少舍去了 `n/d`，其中 `d∈R`。若数行的 R 两两不交，这些舍去的互补约数不同，且都区别于端点。于是这些行全失效时
+Write `h(n)=σ(n)/n`. Since `1,n` are both omitted, `h(n)≥3+1/n>3`. When all other conditions for a row hold but R is not contained in the representation, at least one divisor `n/d` with `d∈R` is also omitted. For pairwise disjoint R from different rows these omitted complements are distinct from each other and from the endpoints. Thus simultaneous failure of those rows implies
 
 ```
-h(n) ≥ 3+1/n+Σ_行 (1/max R).
+h(n) ≥ 3+1/n+Σ_over_rows (1/max R).
 ```
 
-素因子至多两种时，`h(n)<(2/1)(3/2)=3`，所以只须研究三种。若三个素因子不含 2，则 `h(n)<(3/2)(5/4)(7/6)<3`。若含 2 但不含 3，也有 `h(n)<2(5/4)(7/6)<3`。故 `n=2^a 3^b p^c`，其中 `p≥5` 是素数，`a,b,c≥1`。由几何级数上界，
+With at most two distinct prime factors, `h(n)<(2/1)(3/2)=3`, so only three distinct primes remain to consider. If all three are odd, `h(n)<(3/2)(5/4)(7/6)<3`. If 2 divides the base but 3 does not, `h(n)<2(5/4)(7/6)<3`. Hence `n=2^a 3^b p^c` with `p≥5` prime and `a,b,c≥1`. Bounding the geometric series gives
 
 ```
 h(n)<3p/(p−1),
@@ -50,11 +50,11 @@ h(n)<[3p/(p−1)](1−1/2^(a+1)),
 h(n)<[3p/(p−1)](1−1/3^(b+1)).
 ```
 
-因此 `2^(a+1)>p`、`3^(b+1)>p`。
+Consequently `2^(a+1)>p` and `3^(b+1)>p`.
 
-- **p≥13。** 有 `a≥3,b≥2`，故 72 整除 n。取 `R={8}` 和 `{4,6}`，都不能用时额外舍去的比例至少 `1/8+1/6=7/24`，而 `h(n)−3<3/(p−1)≤1/4`。
-- **p=11。** 同样 `a≥3,b≥2`，所以 `792|n`。除上述两行，再取 `R={11}`。三行失效时的额外比例至少 `1/8+1/6+1/11=101/264>3/10`，矛盾。
-- **p=7。** 有 `a≥2`。若 `a=2`，则 `h(n)<(7/4)(3/2)(7/6)=49/16`。若 `b=1`，则 `h(n)<2(4/3)(7/6)=28/9`。两种上界均小于 `3+1/7`，故 `R={2,7}` 可用；此时 `n≥84>7²`。若 `a≥3,b≥2`，则 `504|n`。取 `R={8},{4,6},{2,7},{12}`（末行用 L=504）。若四行都失效，额外比例至少 `1/8+1/6+1/7+1/12=29/56>1/2`，而 `h(n)<7/2`。
-- **p=5。** 有 `a≥2`。若 `a=2`，则 `h(n)<(7/4)(3/2)(5/4)=105/32`。若 `b=1`，则 `h(n)<2(4/3)(5/4)=10/3`。取 `R={3,5},{2,6}`，若两行均失效，额外比例至少 `1/5+1/6=11/30`，大于两个上界各自减 3 的结果；此时 `n≥60>6²`。若 `a≥3,b≥2`，则 `360|n`。除前两行还取 `R={8},{9},{10},{12}`（末行用 L=60）。若全部失效，额外比例至少 `1/5+1/6+1/8+1/9+1/10+1/12=283/360>3/4`，与 `h(n)<15/4` 矛盾。
+- **p≥13.** We have `a≥3,b≥2`, so 72 divides n. Use `R={8}` and `{4,6}`. If both fail, the additional omitted proportion is at least `1/8+1/6=7/24`, whereas `h(n)−3<3/(p−1)≤1/4`.
+- **p=11.** Again `a≥3,b≥2`, hence `792|n`. In addition to the previous two rows take `R={11}`. If all three fail, the omitted proportion is at least `1/8+1/6+1/11=101/264>3/10`, a contradiction.
+- **p=7.** We have `a≥2`. If `a=2` then `h(n)<(7/4)(3/2)(7/6)=49/16`. If `b=1` then `h(n)<2(4/3)(7/6)=28/9`. Both bounds are less than `3+1/7`, so `R={2,7}` is available, and `n≥84>7²` here. If `a≥3,b≥2` then `504|n`. Use `R={8},{4,6},{2,7},{12}`, with L=504 in the last row. If all four fail, the additional omitted proportion is at least `1/8+1/6+1/7+1/12=29/56>1/2`, whereas `h(n)<7/2`.
+- **p=5.** We have `a≥2`. If `a=2` then `h(n)<(7/4)(3/2)(5/4)=105/32`. If `b=1` then `h(n)<2(4/3)(5/4)=10/3`. Use `R={3,5},{2,6}`. Their joint failure adds an omitted proportion of at least `1/5+1/6=11/30`, exceeding both upper bounds after subtracting 3. In this case `n≥60>6²`. If `a≥3,b≥2` then `360|n`. Add `R={8},{9},{10},{12}` to the two earlier rows, using L=60 in the last row. Failure of every row would omit an additional proportion of at least `1/5+1/6+1/8+1/9+1/10+1/12=283/360>3/4`, contradicting `h(n)<15/4`.
 
-各高指数分支的最小底数分别为 `72·13,792,504,360`，均大于所用整数比与分数比的平方。至此所有可能性均已覆盖。对更多素因子，上述换项仍是一组与指数无关的充分条件。一般第 21 问仍开放。[原文已解决的含端点情形](https://arxiv.org/html/2609.36068v3#Thmtheorem5)
+The least bases in the respective higher-exponent branches are `72·13,792,504,360`. Each exceeds the square of every integer or fractional ratio used in its branch. This exhausts the possibilities. For more prime factors the same replacements remain exponent-independent sufficient conditions. Question 21 remains open in general. [Known theorem for representations containing the endpoints](https://arxiv.org/html/2609.36068v3#Thmtheorem5)

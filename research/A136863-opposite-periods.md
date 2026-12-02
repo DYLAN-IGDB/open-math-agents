@@ -1,36 +1,43 @@
-# 一个长中段如何同时决定平方的高低两段
+# How a long repeated middle determines both ends of a square
 
-记 \(D=\{0,1,4,7\}\)。设正整数 \(X\) 依次由 \(p\) 位前缀、长度为 \(\ell\) 的词 \(W\) 的若干整次重复、\(s\) 位后缀组成。记前后缀的数值为 \(P,S\)，中段总长为 \(N\)，词的数值为 \(w\)，且 \(0<w<10^\ell-1\)。前后缀可以不同，也可以随着 \(N\) 任意改变。以下只考察平方数位，甚至无需假定前后缀自己的数字合法。
+Let $D=\{0,1,4,7\}$. A positive integer $X$ has a prefix of $p$ digits, an integral number of repetitions of a word $W$ of length $\ell$, and a suffix of $s$ digits. Write $P,S,w$ for their respective numerical values (prefix, suffix, word), and $N$ for the length of the repeated middle. Assume $0<w<10^\ell-1$. The prefix and suffix may differ, vary with $N$, and contain arbitrary digits.
 
-写 \(c=w/(10^\ell-1)\)，最简分母记为 \(q>1\)。令 \(Q=q^2,\ u=\operatorname{ord}_q(10),\ T=\operatorname{ord}_{Q}(10)\)，并取最小正整数 \(h\) 使 \(10^h\ge3Q\)。对最简分母为 \(Q\) 的数 \(y\)，记 \(b(y)\) 为其小数部分一个 \(T\) 位循环中不在 \(D\) 的数字个数。令
-\[
-F=P+c,\quad G=S-10^s c,\quad K=10^sP+S,\quad
-g=\gcd\bigl(q,(10^u-1)/q\bigr).
-\]
+Put $c=w/(10^\ell-1)$, with reduced denominator $q>1$. Set $Q=q^2,\ u=\operatorname{ord}_q(10),\ T=\operatorname{ord}_Q(10)$. Let $h$ be the least positive integer with $10^h\ge3Q$. For $y$ with reduced denominator $Q$, let $b(y)$ count digits outside $D$ in one $T$-digit period of its fractional part. Write
 
-**定理。** \(X^2\) 中的禁用数字数目至少为
-\[
-b(F^2)\left\lfloor{\max(0,N-p-h)\over T}\right\rfloor+
-b(-G^2)\left\lfloor{\max(0,N-s-h)\over T}\right\rfloor .
-\]
-其中两个循环在相位平移以后逐位相加等于 9，当且仅当 \(g\mid K\)。在这种情况下，若 \(N\ge\max(p,s)+h+T\)，平方已有禁用数字；一般下界为 \(T\lfloor\max(0,N-\max(p,s)-h)/T\rfloor\)。因此固定首尾时，平方的禁用数字至少有 \(N-O(1)\) 个。
+$$
+ F=P+c,\quad G=S-10^s c,\quad K=10^sP+S,\quad
+ g=\gcd\bigl(q,(10^u-1)/q\bigr).
+$$
 
-**证明。** 令 \(L=N+s\)。对中段求几何级数即得 \(X=10^L F+G\)。有 \(0<F<10^p,\ |G|<10^s\)。因 \(F,G\) 的最简分母都是与 10 互素的 \(q\)，任意 \(10^j F^2\) 离整数的距离至少为 \(1/Q\)。当 \(1\le j\le N-p-h\) 时，
-\[
-10^j\left|(X/10^L)^2-F^2\right| <3\,10^{j+p-N}\le1/Q .
-\]
-所以 \((X/10^L)^2\) 与 \(F^2\) 的这些小数位完全相同，它们位于 \(X^2\) 的第 \(2L-j\) 位（个位为第零位）。
+**Theorem.** The number of forbidden digits in $X^2$ is at least
 
-再考察 \(X^2\) 最低的 \(L\) 位。写 \(G=b/q\)，取唯一 \(0<r<Q\) 满足 \(r10^L\equiv-b^2\pmod Q\)。只要 \(N-s-h\ge0\)，便有 \(QG^2<10^L\)，所以 \(z=(r10^L+b^2)/Q\) 是区间 \([0,10^L)\) 中的整数。由 \(qX\equiv b\bmod 10^L\) 可知 \(z=X^2\bmod 10^L\)。对 \(1\le j\le N-s-h\) 有
-\[
-10^j\left|z/10^L-r/Q\right|=10^{j-L}G^2<10^{j+s-N}<1/Q.
-\]
-因此这段数位等于 \(r/Q\) 的循环开头，位置为 \(L-j\)。其循环是 \(-G^2\) 的循环的相位平移，因为 \(r10^L\equiv-b^2\pmod Q\)。两个被计数的区域不相交。各自每 \(T\) 位都能取一个完整循环，从而得到第一个下界。
+$$
+ b(F^2)\left\lfloor{\max(0,N-p-h)\over T}\right\rfloor+
+ b(-G^2)\left\lfloor{\max(0,N-s-h)\over T}\right\rfloor.
+$$
 
-最后写 \(10^s F=a/q\)，则 \(a+b=qK\)。乘以十的幂只平移循环。一个非终止纯循环小数与其相反数的小数部分逐位相加为 9。因此两段循环互补等价于 \(b^2/a^2\bmod Q\) 是一个 10 的幂。这个比模 \(Q\) 等于 \(1-2qK a^{-1}\)，其中 \(a^{-1}\) 是模 \(Q\) 的逆元。在由 10 生成的群中，模 \(q\) 为 1 的元素恰是 \(10^u\) 的幂。写 \(10^u=1+qv\)，它们模 \(Q\) 恰是 \(1+jqv\)。因 \(q\) 为奇数且 \(a\) 与 \(q\) 互素，两轨道匹配恰当 \(\gcd(v,q)\mid K\)。集合 \(D\) 与 \(9-D=\{9,8,5,2\}\) 不交，故互补时 \(b(F^2)+b(-G^2)\ge T\)。证毕。
+The two periods can be cyclically shifted to have corresponding digits sum to 9 if and only if $g\mid K$. In that case the bound is at least $T\lfloor\max(0,N-\max(p,s)-h)/T\rfloor$. In particular $N\ge\max(p,s)+h+T$ forces a forbidden digit, and for fixed word and ends satisfying this divisibility condition there are at least $N-O(1)$ forbidden digits.
 
-另有无需 \(g\mid K\) 的限制。记 \(M=T/u=q/g\)。若 \(M\ge5\)，每条周期中按指数模 \(u\) 分组，每组的 \(M\) 个小数部分等距，相距 \(1/M\)。这是因为 \(10^u=1+qv\)，其幂模 \(Q\) 是上段给出的等差集合。每组至少有 \(\lfloor M/5\rfloor\) 个点落在 \([0.8,1)\)，它们的下一位都禁用。因此上下任一段达到完整周期就产生禁用位；只要 \(N\ge\min(p,s)+h+T\) 即可，另一侧可任意长。
+**Proof.** Put $L=N+s$. The geometric series gives $X=10^L F+G$, with $0<F<10^p,\ |G|<10^s$. Both $F,G$ have reduced denominator $q$ coprime to 10, so $10^j F^2$ is at distance at least $1/Q$ from an integer. For $1\le j\le N-p-h$,
 
-若 \(M=3\) 且两个平方循环都合法，必有 \(\{6K\cdot10^s F\}\) 的循环数字全部属于 \(\{4,5,6\}\)。事实上，对一组三等分点写成 \((t+i)/3\)，其中 \(i=0,1,2,\ 0\le t<1\)。令 \(d=\lfloor10t\rfloor\)。逐项比较 \(\lfloor(d+10i)/3\rfloor\)，三数同时在 \(D\) 当且仅当 \(d=2\) 或 3。对每个十进制平移重复这一步，故 \(\{3(10^sF)^2\}\) 与 \(\{-3G^2\}\) 都只含 2、3。它们逐位相加无需进位，所得循环只含 4、5、6；又 \(3((10^sF)^2-G^2)=6K\cdot10^s F-3K^2\)，结论成立。
+$$
+ 10^j\left|(X/10^L)^2-F^2\right|<3\,10^{j+p-N}\le1/Q.
+$$
 
-例如 \(X=4\,1^{N}\,71\) 指在首位 4 和末两位 71 之间写 \(N\) 个 1。数字 4 仅出现一次，故没有非空的相同真首尾块。此时 \(q=9,\ T=9,\ g=1,\ h=3\)，只要 \(N\ge14\) 即有上述互补排除。一般定理容许任意外部数字及任意词长。它尚未排除没有足够长的重复中段的第三个规范解。[OEIS 原题](https://oeis.org/A136863)
+The corresponding fractional digits of $(X/10^L)^2$ equal those of $F^2$, at positions $2L-j$ in $X^2$ (units index zero).
+
+For the lowest $L$ digits, write $G=b/q$. Take $0<r<Q$ with $r10^L\equiv-b^2\pmod Q$. When $N-s-h\ge0$, we have $QG^2<10^L$. Thus $z=(r10^L+b^2)/Q$ is an integer in $[0,10^L)$. Since $qX\equiv b\pmod{10^L}$, it equals $X^2\bmod10^L$. For $1\le j\le N-s-h$,
+
+$$
+ 10^j|z/10^L-r/Q|=10^{j-L}G^2<10^{j+s-N}<1/Q.
+$$
+
+The digits at positions $L-j$ are the initial digits of the period of $r/Q$. By the defining congruence this is a cyclic shift of the period of $-G^2$. The two counted runs of digits are disjoint, and each full $T$-digit block contains a complete period. This proves the first bound.
+
+Write $10^s F=a/q$, so $a+b=qK$. Multiplication by a power of 10 only shifts the period. The fractional parts of a nonterminating purely periodic decimal and its negative have corresponding digits adding to 9. Thus the two periods are complementary up to a shift exactly when $b^2/a^2\bmod Q$ is a power of 10. The ratio equals $1-2qK a^{-1}\pmod Q$. The powers of 10 congruent to 1 modulo $q$ are the powers of $10^u=1+qv$. Modulo $Q$ they are exactly $1+jqv$. Since $q$ is odd and $a$ is a unit modulo $q$, the criterion is $\gcd(v,q)\mid K$. The sets $D$ and $9-D=\{9,8,5,2\}$ are disjoint. Complementarity therefore implies $b(F^2)+b(-G^2)\ge T$, as required.
+
+There is a further restriction without $g\mid K$. Put $M=T/u=q/g$. If $M\ge5$, group the fractional parts within either period by their exponent modulo $u$. In each group the $M$ points are spaced $1/M$ apart, by the description of the powers of $10^u$ above. At least $\lfloor M/5\rfloor$ lie in $[0.8,1)$, with forbidden next digit. Thus either square run reaching a complete period suffices: $N\ge\min(p,s)+h+T$ forces a forbidden digit, however long the other end is.
+
+If $M=3$ and both square periods are admissible, the periodic digits of $\{6K\cdot10^sF\}$ must all lie in $\{4,5,6\}$. Represent a group of three points as $(t+i)/3$, with $0\le t<1$, $i=0,1,2$. For $d=\lfloor10t\rfloor$, the three first digits $\lfloor(d+10i)/3\rfloor$ all lie in $D$ precisely when $d=2$ or 3. Apply this after every decimal shift. Both $\{3(10^s F)^2\}$ and $\{-3G^2\}$ have only digits 2 and 3. Their digitwise sum has no carry and contains only 4, 5 and 6. The claim follows from $3((10^s F)^2-G^2)=6K\cdot10^s F-3K^2$.
+
+For example, $X=4\,1^N\,71$ has $N$ copies of 1 between its initial 4 and final 71. Its unique 4 rules out any nonempty equal proper prefix and suffix. Here $q=9,T=9,g=1,h=3$, and the complementarity criterion excludes $N\ge14$. The theorem allows arbitrary outer digits and word length. It leaves open a third normalized solution without a sufficiently long repeated middle. [OEIS A136863](https://oeis.org/A136863)

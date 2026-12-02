@@ -1,47 +1,49 @@
-# 本地数学研究记录
+# Mathematical research register
 
-更新于 2026 年 12 月 2 日。以下的「已解」指这里给出了原命题的完整证明或可复算反例。文献链接指向提问者的原文，未认定发表优先权。
+December 2, 2026. Results published by **DYLAN-IGDB** with OpenAI Codex assistance. “Answered” means a complete proof or directly checkable counterexample to the stated question is available here. No claim of publication priority is implied.
 
-## 主攻题 A136863
+## Answers to original questions
 
-**一般情形仍开放。** 归一化要求末位非零，目前没有第三个解，也没有任意支撑的一般证明。已逐位核对 \(1^2=1,\ 1071^2=1147041\)。[OEIS 题面](https://oeis.org/A136863)
-
-| 研究内容 | 本轮结论 |
+| Question | Result |
 |---|---|
-| 回文、重复数字块的独立复核 | 正回文解只有 1。正整数的整个十进制表示若由同一非零词重复至少两遍，也不可能合格。检查了首个非零位紧邻个位、反转截断超过有效位数、高低块重叠和去尾补零的情形。[反转复核](./A136863-middle-blocks.md) · [重复词复核](./A136863-middle-invariants.md) |
-| 任意长度的精确进位分类 | 令 \(S\) 是除个位外的非零数位下标集。若 \(S\) 中没有 \(i+j=k\)（允许 \(i=j\)），归一化解恰是 1、1071。这个条件容许不同位对的和相等。对最低正非零位置 \(a\ge2\)，首次重合列 \(r\) 必在 \([2a,3a-1]\)，且恰有一个新输入位在 \(r\) 参与该列。另有只要求平方低半部位对和不重合的独立证明。[无和支撑与首次重合的证明](./A136863-Sidon.md) |
-| 首次重合以后的进位 | 任何第三个归一化解必有第二个不同的重合列 \(r'\)，并且 \(r<r'\le2r+2\)。对低四位是 1071 的延伸，设首次新增的非零位在 \(e\)，则在 \([e,2e-1]\) 中每连续读到四个非零位置，至少有一个位置 \(j\) 满足 \(j-3\) 也非零。[分支证明与独立于长度的证书](./A136863-collision-propagation.md) |
-| 实数高位检验能看多远 | 对任意 \(a\ge5\)，可以强制小数点后第一处非零数字为第 \(a\) 位的 7，同时让平方最初的 \(a\lfloor a/5\rfloor\) 个小数位全部合法。单从高位寻找与间距成线性关系的失败位置，这一路线到此受阻。真实抛物线交集的上盒维数至多 \(\log_{10}(12)/2\)，其可数性仍未知于本研究。[构造、维数证明与适用范围](./A136863-real-prefix.md) |
-| 任意支撑的一般必要条件 | 若有 \(s\) 个非零输入位，至少 \((44/225)s^2-1/4\) 个无序位对，在自己所在列或前两列必须遇到另一对。另得只查同列或相邻一列的界。两条都来自进位总量与局部传播。[乘积列的计数证明](./A136863-carry-count.md) |
-| 精确的中间块约束 | 最低两个平方块至多对应一组合法输入块。对数长度的原始卷积窗口还可在不知道低端精确进位时排除某些中间列。[两块反演](./A136863-middle-blocks.md) · [窗口证明](./A136863-middle-invariants.md) |
-| 用输入反推中间进位 | 设 \(a\) 是个位以上首个非零指数，\(B=10^a,\ x=1+BU+B^2V,\ 0<U<B\)。仅给定 \(V\bmod B\)，中间块 \(U\) 就至多有一个。若未知解首位为 1，\(h\) 为最高指数、\(b\) 是从首位到下一非零位的距离，则 \(h\ge2(a+b)\)。另已完全分类不含 4 且最多含两个 1 的输入，任意多个 7 都允许。[纸笔证明及边界情形](./A136863-two-ones.md) |
-| 中段对平方高低两侧的影响 | 任意前后缀夹住重复词时，平方高、低两块分别跟踪两个有理循环，给出显式禁用数位计数及两块逐位互补的充要条件。固定多个词、各重复次数独立时，全部合格参数组成可有效判定的半线性集合。对高端 1071 另证长串跟踪 470470… 会迫使实际中间进位失败，可在末端自由留出任意多位。[双侧循环定理](./A136863-opposite-periods.md) · [多参数定理与四位交界](./A136863-periodic-seams.md) · [1071 高端证明](./A136863-periodic-contact.md) |
-| 同一内部位影响的两列 | 两端为 1 时，每个内部的 1 或 4 都分别对第 \(j\) 和第 \(h+j\) 列的低位进位贡献给出必要下界。对所有首位，还证明若 \(x,x^2,x^4\) 数位全合法，则 \(x\) 只能为 0 或 10 的非负整数次幂。[逐列推导](./A136863-square-ends.md) |
-| 真实中间进位产生的下降 | 在最小反例中，任何无法放入单个 1 或平移的 1071 的输入位置集，沿位对和真实进位段扩张，最终必含全部非零输入位。由实际进位给出的权和方程至少有 \(s-2\) 条线性无关。若有非常数权，则一个反例能生成无穷多个规范反例。[下降证明、移动位数的判据和失败族](./A136863-carry-closure.md) |
-| 平方系数彼此不覆盖的块 | 任意长度的三块和四块多项式模板都不可能。三块的端块先由最低不同位证明相同，最后五种两位前缀在全部尺度上都失败。表内 15 个整数区间已用两种方法核验。[三块证明与表](./A136863-three-block-obstruction.md) · [四块及任意块的约束](./A136863-polynomial-blocks.md) |
-| 五块构造能否产生最小反例 | 五个正系数的指数必须成等差，各块去尾零后末三位依次是 771、417、771、417、771。任一端块已是更小的未知整数解，所以最小反例不能由五块不互相覆盖的平方系数构造出来。[证明](./A136863-five-blocks.md) · [整数证书](./a136863_five_blocks.py) |
-| \(1071+10^e w\) 的第 \(2e\) 列 | 若 \(e\) 为低块后首个非零位置，在 \(2e\) 及更高位置必须至少还有三个非零输入位。另有不限制这个上部形状的九位交界进位条件。证书逐项重跑通过。[交界证明](./A136863-junction.md) · [整数证书](./a136863_junction.py) |
-| 能否从低端一直续写再收口 | 构造了以 \(1071+47017z\) 开头的无限形式幂级数，它和它的平方的每个系数都合法。用代数函数渐近定理另证：任何满足该条件的非多项式级数都必在 \(\mathbb C(z)\) 上超越。无限级数的存在没有保证它能在某处截成一个合格整数；已排除这个固定开头的全部五项以内有限模板。[无限延伸及其证书](./A136863-polynomial-lift.md) · [超越性证明](./A136863-algebraic-series.md) |
+| Myerson, interval covers, fourth question, lower-heft part | Every cover has heft at least $17811328/18156121>0.981$. A piecewise linear weight and rational inequalities cover every interval length, even when moduli can repeat. [Proof](./MPS-heft-lower-bound.md) · [Certificate](./mps_heft_lower_bound.py) · [Question](https://mathoverflow.net/a/499017) |
+| Myerson, semimagic squares modulo 3 | Every order $n$ admits at most $\lceil3n/2\rceil$ signed permutation matrices by integral flow rounding and matching decomposition. Independent enumeration of $3^{10}$ order-four states gives maximum distance 6. [Proof](./Myerson-F3-semimagic.md) · [Verifier](./myerson_f3_check.py) · [Question 3](https://mathoverflow.net/a/499014) |
+| McCormack and Zelinsky, Q39 | Every complement-closed divisor representation of $2\cdot163920$ omits both endpoints. The elementary nonexistence argument reduces to four impossible deletions; the independent subset-sum check agrees. [Counterexample](./McCormack-Zelinsky-Q39.md) · [Verifier](./strong_pseudoperfect_check.py) · [Question](https://arxiv.org/html/2312.11661v4#Thmtheorem39) |
+| Same authors, Q42 | The least simultaneous near-perfect and strongly pseudoperfect number is 174592. The excess 43648 equals $n/4$ and the sum of seven complementary pairs. An odd witness is 173369889. [Proof](./McCormack-Zelinsky-Q42.md) · [Minimality check](./mccormack_zelinsky_examples.py) · [Question](https://arxiv.org/html/2312.11661v4#Thmtheorem42) |
+| Same authors, conjectures 46 and 47 | The common least counterexample to the two uniqueness assertions is 47058. Its prime reciprocal sum plus $1/n$ is 1; eight complementary pairs sum to $2n$. [Certificate](./McCormack-Zelinsky-Q46-Q47-Giuga.md) · [Question](https://arxiv.org/html/2312.11661v4#Thmtheorem46) |
+| Giuga assertion following conjecture 47 | The least strongly pseudoperfect Giuga number is 66198. Eight complementary pairs witness the representation; its prime reciprocal sum minus $1/n$ is 1. [Proof](./McCormack-Zelinsky-Q46-Q47-Giuga.md) · [Original text](https://arxiv.org/html/2312.11661v4#Thmtheorem47) |
 
-**尚存的障碍。** 已有显式的 \(X_e\) 使平方最高和最低各 \(2e\) 位都合法，数字串没有长度至少二的相同真首尾块；它还满足上述扩张和秩条件，却在第 \(2e\) 列产生禁用数字 3。该族对所有 \(e\ge10\) 成立，另对 \(e=10,13\) 逐位及逐个起始位对独立验算。需要利用进位相连时列系数的具体值，解释为什么所有其他合法选择也必在某一列失败，或找出始终合法直到末列的选择。进位段能否拆开已得到一般结论，所有输入已被连在一起时的系数仍未分类。[显式整数与证明](./A136863-carry-closure.md)
+## A136863 remains open
 
-## 原题已有完整解答
+With nonzero final digit the known solutions are $1^2=1$ and $1071^2=1147041$. Neither a third such input nor a proof ruling one out is known in this project. [OEIS statement](https://oeis.org/A136863)
 
-| 题目 | 结果与复核 |
+| Direction | Proved restriction or obstruction |
 |---|---|
-| Myerson 的模三半幻方问题 | 任意 \(n\) 阶模三半幻方都是至多 \(\lceil3n/2\rceil\) 个带符号置换矩阵之和。整数流取整和匹配分解给出纸笔证明，包含四阶。独立程序穷尽 \(3^{10}\) 个四阶状态，最远距离为 6。[证明](./Myerson-F3-semimagic.md) · [复算](./myerson_f3_check.py) · [原题第三问](https://mathoverflow.net/a/499014) |
-| McCormack–Zelinsky 第 39 问 | \(163920\) 有互补约数和为 \(327840\) 的表示，但每种表示都要舍去 \(1,163920\)。对名义上可能保留端点的表示，初等约化后只剩四种删法，全部矛盾。独立的全因数对子集和检验给出同一结论。[反例与证明](./McCormack-Zelinsky-Q39.md) · [复算](./strong_pseudoperfect_check.py) · [作者原题](https://arxiv.org/html/2312.11661v4#Thmtheorem39) |
-| McCormack–Zelinsky 第 42 问 | 答案为是。最小例子是 \(174592\)，全部约数和超过 \(2n\) 的部分为 \(43648=n/4\)，也等于七对互补约数的总和。另有奇数见证 \(173369889\)。[两个见证](./McCormack-Zelinsky-Q42.md) · [最小性复核](./mccormack_zelinsky_examples.py) · [作者原题](https://arxiv.org/html/2312.11661v4#Thmtheorem42) |
-| McCormack–Zelinsky 第 46、47 猜想 | \(47058\) 是两条「只有 6」断言的共同最小反例。它的素因子倒数之和加 \(1/n\) 为 1，八对互补约数的总和为 \(2n\)。[反例与复算](./McCormack-Zelinsky-Q46-Q47-Giuga.md) · [作者原题](https://arxiv.org/html/2312.11661v4#Thmtheorem46) |
-| 同文第 47 猜想之后关于 Giuga 数的断言 | \(66198\) 是兼有强伪完全性的最小 Giuga 数。八对互补约数给出强表示，素因子倒数之和减 \(1/n\) 为 1。[整数证书](./McCormack-Zelinsky-Q46-Q47-Giuga.md) · [作者原文](https://arxiv.org/html/2312.11661v4#Thmtheorem47) |
+| Differences and rational limits | Every pair of solutions satisfies $v_2(x-y)=v_5(x-y)$, ruling out nonconstant three-term arithmetic progressions. Repeating a word after an arbitrary prefix also imposes a divisibility condition. Both results allow isolated finite solutions. [Differences](./A136863-differences.md) · [Rational orbits](./A136863-rational-orbits.md) |
+| Reversal and repetition | The only positive palindromic solution is 1. An entire positive word repeated at least twice fails. The checks include adjacent first digits, short truncations, overlapping windows and padded trailing-zero cases. [Reversal](./A136863-middle-blocks.md) · [Word powers](./A136863-middle-invariants.md) |
+| First collision | If the positive support contains no $i+j=k$ (including $i=j$), only 1 and 1071 survive. For lowest positive index $a\ge2$, the first repeated sum $r$ is in $[2a,3a-1]$ and involves a new input at $r$. Uniqueness of pair sums in just the lower half also suffices. [Proof](./A136863-Sidon.md) |
+| Subsequent carries | Any new solution has another repeated sum $r<r'\le2r+2$. For a suffix 1071 extended first at $e$, every four consecutive nonzero positions read in $[e,2e-1]$ include some $j$ with $j-3$ also occupied. [Proof and certificate](./A136863-collision-propagation.md) |
+| High digits in a real limit | For any $a\ge5$ one can put the first nonzero fractional digit 7 at $a$ while the square begins with $a\lfloor a/5\rfloor$ legal fractional digits. Thus a linear-in-gap failure bound from high digits alone cannot suffice. The real intersection has upper box dimension at most $\log_{10}(12)/2$; countability remains unsettled here. [Construction](./A136863-real-prefix.md) |
+| Arbitrary support | For $s$ nonzero digits at least $(44/225)s^2-1/4$ unordered pairs must have another pair in the same or one of the two preceding columns. A related bound uses the same or immediately preceding column. [Carry count](./A136863-carry-count.md) |
+| Middle blocks | Two low square blocks admit at most one legal pair of input blocks under the stated conditions. A logarithmic raw-convolution window can exclude some middle columns without knowing the exact incoming carry. [Inversion](./A136863-middle-blocks.md) · [Window test](./A136863-middle-invariants.md) |
+| Input reconstruction | For $B=10^a$, $x=1+BU+B^2V$, $0<U<B$, the residue $V\bmod B$ determines at most one $U$. For a new leading-1 solution, $h\ge2(a+b)$ where $h$ is the highest index and $b$ the top gap. Inputs with no 4 and at most two 1s are classified even with arbitrarily many 7s. [Proof](./A136863-two-ones.md) |
+| Repeated middle words | Two rational periods govern the high and low portions of a square of a word with a repeated middle. There is an explicit count of bad digits and a criterion for complementary periods. Multiple independently varying repetition counts form an effectively computable semilinear set. Tracking 470470… after leading 1071 eventually forces a forbidden carry despite a free suffix. [Two periods](./A136863-opposite-periods.md) · [Multiple parameters](./A136863-periodic-seams.md) · [Leading 1071](./A136863-periodic-contact.md) |
+| Coupled columns | With 1 at both ends each internal 1 or 4 imposes lower bounds on incoming contributions at $j$ and $h+j$. For any leading digit, simultaneous legality of $x,x^2,x^4$ forces zero or a power of ten. [Derivation](./A136863-square-ends.md) |
+| Descent using actual carries | In a least counterexample any support subset that cannot fit into one 1 or a shifted 1071 expands through pair sums and actual carry runs to the entire support. The resulting weight equations have rank at least $s-2$. A nonconstant feasible weight generates infinitely many normalized counterexamples from one. [Descent and limitations](./A136863-carry-closure.md) |
+| Separated blocks | Three- and four-coefficient polynomial templates are impossible. Low digits identify the two end blocks in the three-block case; five leading pairs and fifteen calculated intervals exclude all scales. [Three blocks](./A136863-three-block-obstruction.md) · [Four blocks](./A136863-polynomial-blocks.md) |
+| Five blocks | Five exponents must be in arithmetic progression and the normalized blocks end in 771,417,771,417,771. The end blocks already give smaller unknown solutions. [Proof](./A136863-five-blocks.md) · [Certificate](./a136863_five_blocks.py) |
+| The column at $2e$ for $1071+10^ew$ | If $e$ is the first added position, at least three nonzero input positions must occur at or above $2e$. There is also a nine-digit condition without a prescribed upper shape. [Proof](./A136863-junction.md) · [Verifier](./a136863_junction.py) |
+| Infinite extension from below | There is an infinite series starting $1071+47017z$ with legal coefficients in the series and square. Any such nonpolynomial series is transcendental over $\mathbb C(z)$. The starting pair has no finite completion with at most five nonzero terms. [Construction](./A136863-polynomial-lift.md) · [Transcendence](./A136863-algebraic-series.md) |
 
-## 两道仍开放的备选
+**Remaining obstruction.** For every $e\ge10$ there is an explicit $X_e$ whose square has legal leading and trailing windows of length $2e$, with no common proper prefix and suffix of length at least two in the input. Its support passes the closure and rank tests, yet square column $2e$ has forbidden digit 3. For $e=10,13$ the digits and all starting pairs were also checked individually. In a fully connected carry pattern the numerical coefficients themselves must still be controlled. [Family and proof](./A136863-carry-closure.md)
 
-1. **互异模数的区间精确覆盖，每类至少命中三点。** 任一例子中，至少命中四点的模数合起来必须含两种不同素因子。三等分后的二次矩证明适用于任意区间长度。混合素因子的一般情形仍需一张完整覆盖表或反证。[区间约化](./MPS-interval.md) · [单素数幂排除与证书](./MPS-three-layers.md) · [作者原题](https://mathoverflow.net/a/499017)
-2. **强伪完全数的全部正整数次幂。** 已证明不同素因子至多四种的所有底数，以及不同素因子至多十二种的所有奇底数，对每个正整数指数都成立。此外，一百万以内的底数均已处理。任意底数能否总从原表示构造出平方所需的中间约数，仍未解决。[一般构造](./StrongPowersMiddle.md) · [至多四种素因子](./StrongPowersFourPrimes.md) · [奇底数](./StrongPowersOdd.md) · [备选原题与早期验算](./research-alternates.md)
+## Other open questions and prior work
 
-本轮还从原数的因子集合直接构造了上述三个例子的所有幂的无端点表示。对固定奇数 \(m\) 的相关问题，另给出了只从 \(m\) 的约数出发求 \(m2^a\) 全部有效指数的有限判据，证明指数集最终周期；它解决的是这个指数集合的可判定性。对 \(3\cdot2^a q\) 且 \(q>3\) 为素数的情形，还有必要上界 \(q\le6\cdot2^a-11\)（\(a\ge2\)）及达到此数值的构造。[全幂统一构造](./StrongPowersBridge.md) · [固定奇数因子时的有限判据](./StrongDyadicExponents.md) · [素因子上界](./StrongDyadicPrimeFactor.md)
+1. A finite interval cover with three or more hits in every row remains open. The long moduli jointly need two prime divisors; a shortest example needs at least five asymmetric rows. [Reduction](./MPS-interval.md) · [Long rows](./MPS-three-layers.md) · [Reflection obstruction](./MPS-reflection.md) · [Question](https://mathoverflow.net/a/499017)
+2. For powers of strongly pseudoperfect integers the result holds for all bases with at most four distinct prime factors, odd bases with at most twelve, and all bases up to one million. A universal construction or counterexample remains missing. There is also a direct endpoint-free construction for every power of three exceptional bases, an eventual-periodicity test for the exponents in $m2^a$ with fixed odd $m$, and the necessary sharp numerical bound $q\le6\cdot2^a-11$ for $3\cdot2^a q$ with $a\ge2$ and prime $q>3$. [Middle divisors](./StrongPowersMiddle.md) · [Four primes](./StrongPowersFourPrimes.md) · [Odd bases](./StrongPowersOdd.md) · [Three examples](./StrongPowersBridge.md) · [Exponent test](./StrongDyadicExponents.md) · [Prime bound](./StrongDyadicPrimeFactor.md) · [Problem register](./research-alternates.md)
 
-区间覆盖另有全长度限制：若有例子，最短的例子在区间反转下必须有至少五行不保持原余类。该结论也适用于所有模数均至少为四的例子。[反转障碍与有限证书](./MPS-reflection.md)
+Lawson's WCNT 024:05 has a negative answer already implied by Maier and Rassias. The elementary construction here puts a power of 2 at any chosen position in a long composite interval. [Proof and prior work](./WCNT-024-05-Lawson.md)
 
-每轮分别记录新引理、反例线索及失败的具体条件。连续两轮独立尝试都无所得时，在对应题目下写明缺少的条件，移到另一道开放题。公开研究记录署名为 GitHub 用户 DYLAN-IGDB，使用 Codex 辅助。平台接收与否以官方回执为准。
+## Submission record
+
+The earlier set of 76 public files was checked under GitHub account **DYLAN-IGDB**. The A136863 reversal reduction passed the project's local checker and was filed as upstream PR 180708. It was open at the time of this review. Desk note 931789 also records the account. The statement associated with the interval-cover thread on the desk checks three known examples; it does not express the lower-heft theorem. The English research manuscripts and their certificates are available in the personal research branch. [Public index](./README.md) · [Desk receipt](https://lefttosolve.com/api/desk/board?problem=oeis-a136863&since=931788) · [Upstream reduction](https://github.com/lefttosolve2/open-math-agents/pull/180708)

@@ -1,21 +1,32 @@
-# 用任意周期的整块重复来找 A136863 反例
+# An effective bound for repeating a whole word in A136863
 
-令 $D=\{0,1,4,7\}$。取任意一个由 $D$ 中数字组成且含非零位的十进制词，长度为 $\ell$，数值为 $w$，允许在词的左边补零。记 $B=10^\ell$。把这个词连续写 $t$ 次，得到
-$$x_t=w(1+B+\cdots+B^{t-1})=c(B^t-1),\qquad c=\frac{w}{B-1}=\frac A q,$$
-其中分数已经约分。因为单词没有数字 $9$，有 $0<c<1$。平方数位合格的重复次数有一个有效的、适用于任意词长的上限。
+Let $D=\{0,1,4,7\}$. Take a decimal word of length $\ell$ over $D$ with nonzero value $w$, allowing leading zeros. Put $B=10^\ell$. Writing the word $t$ times produces
 
-**结论。** 设 $m=q/\gcd(q,(B-1)/q)$。若 $t\ge m$，则 $x_t^2$ 含有禁用数字。因而寻找这种形式的反例时，每个词只须检查 $1\le t<m$。词长与 $m$ 并无统一上界，本定理没有穷尽一般整数。
+$$
+ x_t=w(1+B+\cdots+B^{t-1})=c(B^t-1),\qquad
+ c=w/(B-1)=A/q
+$$
 
-**证明。** 写 $B=1+qv$。二项式定理给出 $B^j\equiv1+jqv\pmod {q^2}$，故上述 $m$ 正是使 $q^2\mid B^m-1$ 的最小正整数。令
-$$R=B^m,\qquad J=c^2(R-1).$$
-于是 $J$ 是满足 $1\le J<R-1$ 的整数。
+in lowest terms. Since the word contains no 9, $0<c<1$.
 
-先取 $t>m$。因为 $R$ 是十的幂且 $\gcd(q,R)=1$，由 $q^2x_t^2=A^2(B^t-1)^2$ 得到 $x_t^2\equiv-J\pmod R$。故平方末尾的 $m\ell$ 个数字形成整数 $R-J$。再从最高方向截取，用
-$$\frac{Rx_t^2}{B^{2t}}=J+c^2\left(1-\frac{2R}{B^t}+\frac{R}{B^{2t}}\right).$$
-括号内严格介于零和一之间，因为 $B^t\ge10R$。因此 $\lfloor Rx_t^2/B^{2t}\rfloor=J$，它也是对同一个整数平方删掉若干末位后的结果。
+**Theorem.** Set $m=q/\gcd(q,(B-1)/q)$. Whenever $t\ge m$, the square $x_t^2$ contains a forbidden digit. Thus for each fixed word it suffices to check $1\le t<m$. This bound works for arbitrary word lengths, but neither the length nor $m$ has a uniform upper bound.
 
-若平方合格，$J$ 和 $R-J$ 的数位都须属于 $D$。但它们是和为十的幂的两个正整数。考察其中最低的非零列：此前没有进位，要使该列结果为零，两项该列的数字必须相加为 $10$。$D$ 的非零数字中没有这样的数字对，矛盾。
+**Proof.** Write $B=1+qv$. The binomial theorem gives $B^j\equiv1+jqv\pmod{q^2}$, so $m$ is the least positive integer for which $q^2\mid B^m-1$. Let
 
-最后取 $t=m$。此时 $x_m^2=J(R-1)=(J-1)R+(R-J)$。按 $m\ell$ 位补零后，两块逐位相加都是 $9$，而 $9-D=\{9,8,5,2\}$ 与 $D$ 不交。这同样不可能。证毕。
+$$
+ R=B^m,\qquad J=c^2(R-1).
+$$
 
-进一步，凡 $t$ 是 $m$ 的正整数倍，后一个两块互补的论证也可直接应用于 $R=B^t$。本结论限制的是固定词可重复多少次，对首尾含不同附加词的情形不直接适用。[OEIS 原题](https://oeis.org/A136863)
+Then $J$ is an integer, $1\le J<R-1$.
+
+First let $t>m$. Since $R$ is a power of ten coprime to $q$, the equality $q^2x_t^2=A^2(B^t-1)^2$ gives $x_t^2\equiv-J\pmod R$. Its bottom $m\ell$ digits therefore represent $R-J$. At the high end,
+
+$$
+ Rx_t^2/B^{2t}=J+c^2(1-2R/B^t+R/B^{2t}).
+$$
+
+The parenthesis lies strictly between zero and one because $B^t\ge10R$. Thus $\lfloor Rx_t^2/B^{2t}\rfloor=J$, a truncation of the same square. If the square were admissible, $J$ and $R-J$ would be positive admissible integers summing to a power of ten. At the lowest position occupied by either, no carry enters, and their digits must sum to 10. No pair of nonzero digits in $D$ can do so.
+
+Finally, if $t=m$, then $x_m^2=J(R-1)=(J-1)R+(R-J)$. When padded to $m\ell$ digits, the two blocks have corresponding digits summing to 9. The sets $D$ and $9-D=\{9,8,5,2\}$ are disjoint. This again forces a forbidden digit.
+
+The last two-block complement argument also applies directly at every positive multiple $t$ of $m$, using $R=B^t$. The bound concerns a whole repeated word. It does not directly cover words with different extra prefixes or suffixes, or general integers. [OEIS A136863](https://oeis.org/A136863)

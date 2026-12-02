@@ -1,55 +1,49 @@
-# A136863 的远隔块与重复词构造
+# Separated blocks and repeated words in A136863
 
-设十进制允许数字集为 `D={0,1,4,7}`。这里针对两种构造寻找原猜想的反例。第一种把若干固定整数块放到越来越远的位置。第二种在固定前缀后重复同一个非零词。以下结论没有排除一般的有限整数。[OEIS A136863](https://oeis.org/A136863)
+Let $D=\{0,1,4,7\}$. We examine two possible constructions of counterexamples: inserting increasingly large gaps between fixed blocks, and repeating a nonzero word after a fixed prefix. Neither analysis settles all finite integers. [OEIS A136863](https://oeis.org/A136863)
 
-## 三个远隔块
+## Three separated blocks
 
-令 `P(z)=A+Bz^i+Cz^j`，其中 `0<i<j`，三个系数是十进制数字均在 D 中的正整数。考察 `P(10^k)`，其中 k 足够大，使得平方的不同幂次的系数在十进制中不相互覆盖。于是平方合格当且仅当卷积的每个系数都合格。
+Let $P(z)=A+Bz^i+Cz^j$, where $0<i<j$ and all three coefficients are positive integers with digits in $D$. For sufficiently large $k$, different powers in $P(10^k)^2$ occupy disjoint decimal blocks. The square is admissible exactly when every convolution coefficient is admissible.
 
-平方的首尾系数是 `A²,C²`。除去块末尾所有零，写成 `A=10^u α,B=10^b β,C=10^v γ`。因为首尾平方合法，α、γ 的个位必为 1。系数 `2AB` 合法迫使 β 的个位为 7。若 `j≠2i`，系数 `B²` 独占第 `2i` 项，其末位却为 9。因此三个指数必须等距。相同论证表明，一般多项式的支撑若含至少两项，则必须同时含有从两端分别出发，把第一个间距加倍的位置。
+Write $A=10^u\alpha,\ B=10^b\beta,\ C=10^v\gamma$, removing all trailing zeros. The endpoint squares $A^2,C^2$ force the units digits of $\alpha,\gamma$ to be 1. Admissibility of $2AB$ forces $\beta$ to end in 7. Unless $j=2i$, the isolated coefficient $B^2$ at $2i$ has last nonzero digit 9. The exponents must therefore form an arithmetic progression. More generally a polynomial with at least two terms must contain, measured from either endpoint, the position at twice the first gap from that endpoint.
 
-当 `j=2i`，中间系数为 `B²+2AC`。若 `2b<u+v`，该系数去尾零后以 9 结尾。若 `2b>u+v`，则以 2 结尾。故 `2b=u+v`，而 `2αβ, 2γβ, β²+2αγ` 必须同时只用 D。
+When $j=2i$, the central coefficient is $B^2+2AC$. Its last nonzero digit is 9 if $2b<u+v$, and 2 if $2b>u+v$. Hence $2b=u+v$ and each of $2\alpha\beta,2\gamma\beta,\beta^2+2\alpha\gamma$ must use only $D$.
 
-若 α、γ 都来自已知归一化解 `{1,1071}`，逐位枚举 β 的个位、十位和百位。每新增一位，只能取 D 中的四种数字，并立即检查上述三个整数同一位是否合法。结果如下。允许 β 有任意多的更高位，因为这些位不影响已检查列。
+If both endpoints are known normalized solutions, enumerate the units, tens and hundreds of $\beta$. At each step extend with a digit in $D$ and check that digit in the three required expressions. Higher digits cannot change previously tested columns.
 
-| α、γ | 个位后分支数 | 十位后 | 百位后 |
+| $\alpha,\gamma$ | After units | After tens | After hundreds |
 |---|---:|---:|---:|
-| 1、1 | 1 | 0 | 0 |
-| 1、1071（可互换） | 1 | 0 | 0 |
-| 1071、1071 | 1 | 1 | 0 |
+| 1, 1 | 1 | 0 | 0 |
+| 1, 1071 (either order) | 1 | 0 | 0 |
+| 1071, 1071 | 1 | 1 | 0 |
 
-因此这三块拼接不能给出最小的未知解。若某端块本身是未知解，它已经是更小反例。仅有两块时结论更直接：两个端块平方合格迫使二者的去尾个位同为 1，中间交叉项去尾后以 2 结尾。
+This construction cannot produce a smallest unknown solution: an unknown endpoint would itself be smaller. With just two blocks, both normalized endpoints must end in 1, making the last nonzero digit of their doubled product 2.
 
-## 重复一个非零词时的分母
+## Denominators of repeated nonzero words
 
-若实数 α 的通常十进制展开最终周期为 k，且 α 与 α² 的数字全部在 D，设 q 是 α 的最简分母除去所有 2 和 5 因子的结果。乘 α 以某个 10 的幂，写为 `A/q`，其中 `gcd(A,q)=1`，这一平移保持数字合法。非终止时 `q>1`，且 `q | L=10^k−1`。
+Suppose $\alpha$ has an eventually periodic decimal expansion of period $k$ and both $\alpha,\alpha^2$ use only $D$. Remove all factors of 2 and 5 from its reduced denominator to obtain $q$. Multiplying by a power of 10 leaves the digits admissible and gives $A/q$ with $\gcd(A,q)=1$. In the nonterminating case $q>1$ and $q\mid L=10^k-1$.
 
-在 `A²/q²` 的小数部分连续移动 k 位，分子剩余类就乘以 `1+L`。由 `q² | L²`，其第 t 次迭代同余于 `A²(1+tL) mod q²`。所得小数部分组成一组均匀间隔的点，数目为
+Shifting the square by $k$ places multiplies its numerator residue by $1+L$. Since $q^2\mid L^2$, the $t$-th iterate is $A^2(1+tL)\bmod q^2$. Its fractional parts are equally spaced, with orbit size
+$$
+ m=q^2/\gcd(q^2,L)=q/\gcd(q,L/q).
+$$
+An even $m$ would give two points differing by $1/2$, whose first digits differ by 5 modulo 10, impossible in $D$. If $m\ge5$, the spacing is at most $1/5$, so the orbit meets $[0.8,1)$. Hence $m\in\{1,3\}$ and $q^2\mid3(10^k-1)$.
 
-```
-m = q² / gcd(q²,L) = q / gcd(q,L/q).
-```
+Factoring $3(10^k-1)$ for $k=1,\ldots,36$ leaves the combined possibilities $q=3,9,11,27,33$. At their own minimal periods, 9, 11, 27 and 33 give $m=9,11,27,11$, respectively. Reduced fractions of denominator 3 repeat 3 or 6. Thus no nonterminating rational of period at most 36 has both expansions admissible. The program verifies all factorizations by multiplication and primality certificates.
 
-若 m 偶，则轨道含有两个小数部分相差 1/2 的点；它们的首位相差 5（模 10），D 中没有这样一对。若 `m≥5`，由间距 `1/m≤1/5`，半开区间 `[0.8,1)` 中必有轨道点。故 `m∈{1,3}`，特别是
+Fix an admissible prefix $P$ and an admissible word $W$ of length $k$ containing a nonzero digit. Consider integers starting with $PW^r$, with an arbitrary suffix even as $r$ varies. Put the point after $P$. As $r\to\infty$, these values tend to $P+W/(10^k-1)$. If infinitely many $r$ gave admissible integers and squares, the limit square would be admissible too: digit strings with bounded integer-part length form a compact set and decimal evaluation is continuous. The digit 9 is absent, so an alternative representation ending in nines causes no difficulty. The limit is nonterminating because $W$ is nonzero and contains no 9. Consequently $r$ is bounded for $k\le36$. An all-zero word has a terminating limit and escapes this argument.
 
-```
-q² | 3(10^k−1).
-```
+## A separate restriction on prime divisors
 
-对 `k=1,…,36`，将 `3(10^k−1)` 分解，所有可能的 `q>1` 合并后仅为 `3,9,11,27,33`。将各分母自身的最短循环长度代入 m，分母 9、11、27、33 分别给出 9、11、27、11。分母 3 的既约小数只会循环 3 或 6。因此周期至多 36 的非终止有理数中，没有一个能与自己的平方同时只用 D。程序通过乘积和素数证书复核所有用到的整数分解。
+At $k=\operatorname{ord}_q(10)$, $m=\operatorname{ord}_{q^2}(10)/\operatorname{ord}_q(10)$. For an odd prime $p\nmid10$, put $d=\operatorname{ord}_p(10)$ and $e=v_p(10^d-1)$. Then $\operatorname{ord}_{p^n}(10)=d\,p^{\max(0,n-e)}$. Raising $1+cp^e$, with $p\nmid c$, to the $p$-th power increases its valuation after subtracting 1 by exactly one. Exponents coprime to $p$ preserve that valuation.
 
-再设 P 为固定且允许的十进制前缀，W 为长度 k 的固定允许词，W 含至少一个非零位。考虑前缀为 `P W^r` 的任意整数，后缀可以随 r 随意变长。小数点移到 P 之后，再令 r 趋于无穷大，归一化数趋于 `P+W/(10^k−1)`。如果存在无穷多个不同 r 对应合格的整数组合，相应平方的极限也必须只用 D。理由是定长整数部及无限小数部的合法数位串构成紧集，十进制求值连续。D 不含 9，终止小数不会从全部为 9 的另一种展开混入。由于 W 含非零数字且没有 9，该极限本身非终止。因此对于 `k≤36`，可出现的重复次数 r 有界。全零词的极限是终止小数，这个论证不适用。
+If the largest prime divisor $p\ge7$ of $q$ satisfies $10^{p-1}\not\equiv1\bmod p^2$, then $e=1$. No smaller prime power has unit-group order divisible by $p$. Thus $m$ is divisible by $p$, a contradiction. A sieve up to one million finds only 3 and 487 satisfying the congruence among primes coprime to 10. Also $\operatorname{ord}_{487}(10)=486=2\cdot3^5$ and $v_{487}(10^{486}-1)=2$.
 
-## 对分母素因子的独立限制
+If every prime factor of $q$ is at most one million, only 3 and 487 can occur. Otherwise take the largest other prime: neither smaller prime powers nor powers of 487 supply that prime in the order, giving the same contradiction. The exponent of 487 is at most one. For a pure power of 3 other than 3 itself, $m\ge9$. For $q=487\cdot3^s$, comparing the powers of 3 in the orders for $q,q^2$ gives $s\le4$. Long division for every reduced numerator of denominators $487,1461,4383,13149,39447$ encounters a forbidden digit in each orbit. This excludes every nonterminating denominator with all prime factors at most one million, without bounding its size or period.
 
-上面的 m 在取 `k=ord_q(10)` 时，也是 `ord_(q²)(10)/ord_q(10)`。对任意奇素数 `p∤10`，若 `d=ord_p(10)`，`e=v_p(10^d−1)`，则 `ord_(p^n)(10)=d·p^max(0,n−e)`。这是因为以 p 为幂提高 `1+c p^e` 的指数时，其与 1 的差的 p 进赋值恰增加 1，其他与 p 互素的幂不会改变赋值。
+## Template search
 
-若 q 的最大素因子 `p≥7` 满足 `10^(p−1)≠1 mod p²`，则 `e=1`。其他较小素数幂的乘法群阶不含 p，因此从 q 到 q² 时，阶之比 m 必为 p 的倍数，矛盾。对不超过一百万的素数直接筛选，仅 3、487 满足 `10^(p−1)=1 mod p²`。其中 `ord_487(10)=486=2·3^5`，且 `v_487(10^486−1)=2`。
+The program also tests normalized strings $PW^rS$, allowing $P,S$ to be empty or at most eight digits, $1\le |W|\le8$, at least one nonzero digit in $W$, and all $r\ge2$. At prefix $N$ let $C$ be the least admissible integer at least $N^2$. If $81C>(9N+7)^2$, every continuation fails, since any admissible fractional tail is at most $7/9$. For the remaining prefixes append each suffix whose low square digits pass, and test the full square. The search examined 11,270,988 prefix–word combinations and 31,028 complete squares; the longest candidate had 33 digits. No counterexample appeared. An integer can have several representations by templates.
 
-故若 q 的素因子都不超过一百万，它只能含 3、487。否则取除它们外的最大素因子 p，较小的素数幂以及可能出现的 487 的任意幂，其阶均不含 p，得到同一矛盾。487 的指数不能超过 1，否则阶之比又含 487。若 q 只是 3 的幂，除分母 3 外，m 总是至少 9。若 `q=487·3^s`，比较 q、q² 的阶中 3 的幂次可得 `s≤4`。最后，对分母 `487,1461,4383,13149,39447` 的每个既约分子做十进制长除法，每个轨道都遇到禁用数字。由此排除所有仅含不超过一百万的素因子的非终止分母，不限制其周期或分母大小。
-
-## 模板搜索
-
-程序还检验了归一化输入 `P W^r S`，P 与 S 各至多八位（可为空），W 为长度 1 至 8、至少含一个非零位的允许词，`r≥2` 不设上界。若当前前缀为 N，设 C 为不小于 N² 的最小允许整数，一旦 `81C>(9N+7)²`，就在该分支停止，因为无论后续追加多少位都无法得到合法平方。这一判据来自所有合法尾部最多为 `7/9`。对剩余前缀，追加每个自身低位符合平方约束的 S，直接检查完整整数平方。共检查 11,270,988 个前缀与词的组合，计算了 31,028 个完整平方，最长候选有 33 位，未找到反例。同一个整数可能对应多个模板。
-
-核验脚本为同目录的 `a136863_block_families.py`，使用既有的 `a136863_leading.py`。完整运行命令为 `python3 -B a136863_block_families.py --periods --templates`。其中 `--periods` 使用 GNU coreutils 的 `factor` 取得分解候选，再独立校验乘积，并为较大因子验证存在阶恰为 p−1 的模 p 元素。
+Run **python3 -B a136863_block_families.py --periods --templates** in this directory. The verifier uses **a136863_leading.py**. Its periods option obtains candidate factorizations from GNU coreutils **factor**, verifies their products, and certifies larger prime factors $p$ by exhibiting a residue of order $p-1$.

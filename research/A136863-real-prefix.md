@@ -1,67 +1,83 @@
-# 从高位逼近 A136863 的抛物线
+# Approximating the A136863 parabola from the leading digits
 
-设 $D=\{0,1,4,7\}$。研究允许数码的实数 $x$ 与 $x^2$ 在高位上的相容性。这里的两个结论都不依赖提高整数穷举的位数上界。
+Write $D=\{0,1,4,7\}$. We study the compatibility of leading decimal digits of a real $x$ and its square.
 
-## 任意固定倍数长度的前缀都可能继续合法
+## Admissible prefixes longer than any fixed multiple of the first gap
 
-**定理。** 对每个整数 $a\ge5$，存在一个只用 $D$ 的有限小数 $x$，其整数部分为 1，小数点后首个非零数字是第 $a$ 位的 7，并且 $x^2$ 的前 $a\lfloor a/5\rfloor$ 个小数位都属于 $D$。另外，对每个 $a\ge9$，同一个首位为 7 的位置下，至少有 $2^{\lfloor a/9\rfloor-1}$ 个不同的合法输入前缀，平方前 $a\lfloor a/9\rfloor$ 位也全都合法。
+**Theorem.** For each integer $a\ge5$ there is an admissible terminating decimal $x$ with integer part 1 and first nonzero fractional digit 7 at position $a$, whose square has its first $a\lfloor a/5\rfloor$ fractional digits in $D$. For $a\ge9$, at least $2^{\lfloor a/9\rfloor-1}$ distinct admissible input prefixes with that same first nonzero digit give admissible first $a\lfloor a/9\rfloor$ square digits.
 
-给定非负整数 $C$，可以取一个只用 $0,1,4$ 的非负整数 $c$，使 $C+2c$ 只用 $D$。从低到高逐位操作。把 $C$ 的当前位加上一位的进位，模 10 后得到 $b$。当 $b=0,\ldots,9$ 时，当前位可依次取 $0,0,1,4,0,1,4,0,1,1$。每次实际总数不超过 $9+1+2\cdot4=18$，故进位始终为 0 或 1。处理完 $C$ 后的最终进位也合法。若 $C$ 有 $L$ 位，则 $c<4\cdot10^L/9<5C$；令 $C=0$ 时取 $c=0$。
+For any nonnegative integer $C$, choose $c$ using only $0,1,4$ so that $C+2c$ uses only $D$. Process digits from low to high. If $b$ is the current digit of $C$ plus the incoming carry, reduced modulo 10, the choices for $b=0,\ldots,9$ are respectively $0,0,1,4,0,1,4,0,1,1$. The total never exceeds $9+1+2\cdot4=18$, so the carry is 0 or 1 and a final carry is admissible. For an $L$-digit positive $C$, $c<4\cdot10^L/9<5C$. For $C=0$ take $c=0$.
 
-令 $c_0=1,c_1=7$，对 $j\ge2$ 依次修复
-$$C_j=\sum_{i=1}^{j-1}c_i c_{j-i},\qquad q_j=C_j+2c_j.$$
-以上方法使 $c_j,q_j$ 都只用允许数字。例如 $C_2=49$ 可取 $c_2=11$，从而 $q_2=71$。第零、一次系数本已合格，分别是 $q_0=1,q_1=14$。
+Start with $c_0=1,c_1=7$. At each $j\ge2$ repair
 
-以下量化可用多少位来隔开系数。只要每一步有 $c_j\le K C_j$，就有
-$$c_j\le M_j=7^j K^{j-1}\operatorname{Cat}_{j-1}\le7(28K)^{j-1}.$$
-这里 $\operatorname{Cat}_{i}$ 表示第 $i$ 个卡特兰数；右端序列满足 $M_1=7$、$M_j=K\sum_{i=1}^{j-1} M_iM_{j-i}$，而 $\operatorname{Cat}_{j-1}\le4^{j-1}$。对 $j\ge2$ 有 $q_j\le(2+1/K)M_j<(28K)^j$，且 $q_1=14<28K$。当 $P_r(t)=\sum_{j=0}^r c_jt^j$ 时，其平方中任一 $j$ 次系数都不超过 $q_j$，因为各项非负；到 $r$ 次为止两者完全相等。
+$$
+ C_j=\sum_{i=1}^{j-1}c_i c_{j-i},\qquad q_j=C_j+2c_j .
+$$
 
-基本构造取 $K=5,r=\lfloor a/5\rfloor$。由于 $140^{2r}<10^{5r}\le10^a$，整个 $P_r$ 以及其平方的每个系数都装得进一个宽 $a$ 的十进制块，彼此不重叠。因此 $x=P_r(10^{-a})$ 本身数位全部合法，而平方的前 $r$ 个小数块即为 $q_1,\ldots,q_r$，也全部合法。$c_1=7$ 保证第 $a$ 位正是输入的第一个非零小数位。
+The construction makes $c_j,q_j$ admissible. For example $C_2=49$ permits $c_2=11$, giving $q_2=71$. The first two square coefficients are $q_0=1,q_1=14$.
 
-为了让每阶都有两个选择，设 $C=C_j>0$ 有 $L$ 位。若基本修复 $c>0$，可取 $c$ 或 $c+7\cdot10^{L+1}$，较大的修复在 $C+2c$ 左边添一个不重叠的 14。若基本修复 $c=0$，则 $C$ 已合格，可取 $7\cdot10^L$ 或 $7\cdot10^{L+1}$。每次有两个不同的正修复，均小于 $800C$。全部 $c_j$ 为正，故 $C_j>0$ 始终成立。取 $K=800,r=\lfloor a/9\rfloor$，用 $22400^{2r}<10^{9r}\le10^a$，同样的隔块论证给出所称数量的不同前缀。
+If $c_j\le K C_j$ at every step, then
 
-这个构造也给出收敛的形式级数，因为系数有指数上界。但在固定 $a$ 后，高次系数可能有超过 $a$ 个十进制数字。以上证明保证的是指定长度的合法前缀；它没有构造出实数抛物线上的新无限合法展开。取无限序列 $a\to\infty$ 时，这些输入趋近已知的 $x=1$。
+$$
+ c_j\le M_j=7^jK^{j-1}\operatorname{Cat}_{j-1}\le7(28K)^{j-1}.
+$$
 
-## 两个已知点的切线均含连续统个合法点
+Indeed $M_1=7,\ M_j=K\sum_{i=1}^{j-1}M_iM_{j-i}$, and the Catalan number $\operatorname{Cat}_{j-1}\le4^{j-1}$. The bound on the convolution also gives $q_j\le(2+1/K)M_j<(28K)^j$ for $j\ge2$ with the values of $K$ used below, while $q_1=14<28K$. Write $P_r(t)=\sum_{j=0}^rc_jt^j$. The coefficient at degree $j$ in $P_r^2$ is at most $q_j$ by nonnegativity, with equality through degree $r$.
 
-记 $K_D=\{\sum_{j\ge1}d_j 10^{-j}:d_j\in D\}$。在 $(1,1)$ 处的切线是 $y=1+2(x-1)$。任取二元序列 $(\varepsilon_j)$，
-$$x=1+7\sum_{j\ge m}\varepsilon_j10^{-2j}$$
-和切线上相应的 $y$ 都只用允许数字。因为每个 7 加倍只产生一个 14，而且这些块不相交。取 $m$ 足够大便可以任意接近切点。不同序列给出不同实数，因而其中也有连续统个无理数。
+Take $K=5,r=\lfloor a/5\rfloor$. Since $140^{2r}<10^{5r}\le10^a$, all coefficients of $P_r,P_r^2$ fit into disjoint blocks of $a$ digits. Hence $x=P_r(10^{-a})$ is admissible and the first $r$ fractional blocks of its square are the admissible $q_1,\ldots,q_r$. The coefficient $c_1=7$ gives the required first nonzero input position.
 
-类似取原整数点 $(1071,1147041)$ 的切线，其斜率为 2142。恒等式 $2142\cdot47017=100710414$ 两边只用允许数字。可在 $1071$ 后的互不相交的十位小数块内分别任选 47017 或全零，平方切线的相应尾块即为 100710414 或全零。再把横、纵坐标分别除以 $10^3,10^6$，便得到 $(1.071,1.147041)$ 附近连续统个高位合法的切线点。
+For two choices at every subsequent degree, suppose $C=C_j>0$ has $L$ digits. If the basic repair $c>0$, choose $c$ or $c+7\cdot10^{L+1}$; the latter places a disjoint high block 14 above $C+2c$. If $c=0$, then $C$ is already admissible, so choose $7\cdot10^L$ or $7\cdot10^{L+1}$. Both choices are positive and smaller than $800C$. All $c_j$ are now positive, so $C_j>0$ persists. Use $K=800,r=\lfloor a/9\rfloor$ and $22400^{2r}<10^{9r}\le10^a$ for the same block argument, proving the stated count.
 
-## 斜率 2 还允许区间内的全部平移
+The exponential coefficient bound also gives a convergent power series near zero. With $a$ fixed, higher coefficients may exceed $a$ digits. The construction guarantees the specified finite prefix. It does not yield a new infinite admissible decimal on the real parabola; as $a$ tends to infinity these inputs approach $x=1$.
 
-令 $E=D-2D$，并设 $S=K_D-2K_D$。集合 $E$ 含每个模 10 剩余类的代表，还包含每个 $-2,-1,0,1,2$。我们证明 $[-0.2,0.1]\subseteq S$。
+## Continuum many admissible points on the tangents at the two known points
 
-先对任意 $\eta\in[0,1]$ 证明存在 $v\in\{-2,-1,0\}$ 使 $\eta+v\in S$。对 $\eta\in[0,1)$ 的有限十进制截断，从尾部 $v_{\rm next}=0$ 起，逆向处理其数位 $d$。选 $e\in E$ 满足 $e+v_{\rm next}\equiv d\pmod {10}$，置 $v_{\rm prev}=(e+v_{\rm next}-d)/10$。因 $-14\le e\le7$，归纳即得 $v_{\rm prev}\in\{-2,-1,0\}$。累加各位证明截断值加上所得初始 $v$ 属于 $S$。取子列使初始 $v$ 固定，再用 $S$ 紧即得全部 $\eta$，端点 1 也由紧性得到。
+Let $K_D=\{\sum_{j\ge1}d_j10^{-j}: d_j\in D\}$. At $(1,1)$ the tangent is $y=1+2(x-1)$. For any binary sequence $(\varepsilon_j)$, the number
 
-对 $t=(d+\eta)/10$，其中 $d\in\{-2,-1,0\}$、$\eta\in[0,1]$，以上给出 $\eta+v\in S$；而 $d-v$ 在 $-2$ 与 2 之间，故属于 $E$。用自相似等式 $10S=E+S$ 即得 $t\in S$。此结论控制切线方程中一整段平移，仍未控制曲线方程的二次余项。它与前面的任意阶前缀构造分别标出了切线近似与有限分离论证的限制。
+$$
+ x=1+7\sum_{j\ge m}\varepsilon_j10^{-2j}
+$$
 
+and its tangent ordinate use only $D$: each 7 doubles into a disjoint block 14. Increasing $m$ gives points arbitrarily close to tangency. Distinct sequences give distinct points, hence continuum many irrational ones as well.
 
-## 真实平方相交集的维数上界
+At $(1071,1147041)$ the tangent has slope 2142 and $2142\cdot47017=100710414$ uses only admissible digits. After 1071, choose 47017 or zero independently in disjoint ten-digit fractional blocks. The ordinate has corresponding blocks 100710414 or zero. Dividing the two coordinates by $10^3,10^6$, respectively, gives continuum many admissible tangent points near $(1.071,1.147041)$.
 
-在 $1\le x<10$ 中，令 $A$ 为 $x$ 及 $x^2$ 均有只用 $D$ 的通常十进制展开的实数集合。终止小数用尾零展开。则
+## An interval of translations at slope 2
 
-$$\overline{\dim}_{\rm B}(A)\le\frac{\log_{10}12}{2}<\log_{10}4.$$
+Put $E=D-2D,\ S=K_D-2K_D$. The set $E$ represents every residue modulo 10 and contains every integer from $-2$ through 2. We show $[-0.2,0.1]\subseteq S$.
 
-同样的界适用于豪斯多夫维数。这里的上盒维数是尺度 $\varepsilon\to0$ 时覆盖区间数量的对数增长率。
+For every $\eta\in[0,1]$ there exists $v\in\{-2,-1,0\}$ with $\eta+v\in S$. First truncate $0\le\eta<1$ to a finite decimal. Read its digits $d$ backwards from final carry $v_{\rm next}=0$. Choose $e\in E$ with $e+v_{\rm next}\equiv d\pmod{10}$, and set $v_{\rm prev}=(e+v_{\rm next}-d)/10$. Since $-14\le e\le7$, induction gives $v_{\rm prev}\in\{-2,-1,0\}$. Summing over positions represents the truncation plus its initial $v$ in $S$. Choose a subsequence with constant initial $v$, and apply compactness of $S$, which also includes the endpoint case $\eta=1$.
 
-先记一个与平方无关的数位间隙。任取两个只用 $D$ 的非负实数 $Y,Y'$ 与 $j\ge0$，$10^j(Y'-Y)$ 到 $10\mathbb Z+\{2,5,8\}$ 的距离至少为 $2/9$。事实上，截断整数 $\lfloor10^jY'\rfloor-\lfloor10^jY\rfloor$ 的个位剩余类来自 $D-D$，不能是 2、5、8。其余两个小数尾都在 $[0,7/9]$，相减最多改动 $7/9$。
+Every $t\in[-0.2,0.1]$ has the form $(d+\eta)/10$ with $d\in\{-2,-1,0\}$ and $0\le\eta\le1$. Choose $\eta+v\in S$ as above. Since $d-v\in[-2,2]\cap\mathbb Z\subseteq E$, the identity $10S=E+S$ gives $t\in S$. This controls a full interval of tangent translations, while the quadratic remainder in the parabola equation remains to be controlled.
 
-以 7 开头的 $x$ 的平方落在 $[49,61)$，其中可能的整数部分均含禁用数字。首位 4 时，$x^2$ 的整数部分只能为 17，因为它在 16 至 22 之间。因此 $4.14\le x<4.18$。具体地，$40$、$410$、$411$ 开头时均有 $x<\sqrt{17}$，而 $44$、$47$ 开头时有 $x>\sqrt{18}$。首位 1 时，小数首位只能为 0；其余三种选择的排除见本文同目录的 A136863-leading.md，所用区间估计同样适用于实数。随后，$1.04\ldots$ 的平方在 $[1.0816,1.10)$，百分位是 8 或 9；当 $1.075\le x\le1.07778$，平方在 $[1.15,1.17)$，百分位是 5 或 6。因而首位 1 的部分只需考虑 $[1,1.02]$ 和 $[1.07,1.075]$。
+## An upper dimension bound for the actual square intersection
 
-取同一前缀之后的小数第 $j$ 位，比较两个后续输入。若两者在第 $j$ 位相差 $\Delta>0$，随后的 $b$ 位逐位相同，则
-$$10^j(x'-x)\in[\Delta-e_b,\Delta+e_b],\qquad e_b=(7/9)\,10^{-b}.$$
-因 $x'^2-x^2=(x'+x)(x'-x)$，下表中的每对输入不可能同时属于给定的 $A$ 子集。各行只要求下一位相同，因此一律取 $b=1$、$e_1=7/90$。指数 $j$ 至少为 1，故最后一行的放大倍数同样可用于数位间隙。
+Let $A$ consist of real $1\le x<10$ for which both $x,x^2$ have ordinary decimal expansions using only $D$, using trailing zeros for terminating decimals. Then
 
-| $x,x'$ 所在区间 | 第 $j$ 位所比数对 | 平方差放大倍数 | 放大后所在禁区 |
+$$
+ \overline{\dim}_{\rm B}(A)\le\frac{\log_{10}12}{2}<\log_{10}4 .
+$$
+
+The Hausdorff dimension obeys the same bound. Upper box dimension measures logarithmic growth of the number of covering intervals as their length tends to zero.
+
+First observe a digit gap. For any two nonnegative admissible reals $Y,Y'$ and integer $j\ge0$, the distance from $10^j(Y'-Y)$ to $10\mathbb Z+\{2,5,8\}$ is at least $2/9$. The difference of the two integer truncations has residue modulo ten in $D-D$, excluding 2, 5 and 8. Their remaining fractional parts both lie in $[0,7/9]$, changing the difference by at most $7/9$.
+
+If $x$ starts with 7 its square lies in $[49,61)$, with no admissible integer part. If $x$ starts with 4, the integer part of $x^2$ is between 16 and 22 and must be 17. Thus $4.14\le x<4.18$: prefixes 40, 410 and 411 give $x<\sqrt{17}$, while 44 and 47 give $x>\sqrt{18}$. If $x$ starts with 1, its first fractional digit must be 0 by the same interval estimates as for integers in [the leading-digit argument](./A136863-leading.md). A prefix $1.04\ldots$ gives a square in $[1.0816,1.10)$, with forbidden hundredths digit 8 or 9. For $1.075\le x\le1.07778$, the square lies in $[1.15,1.17)$, with forbidden hundredths digit 5 or 6. Thus the leading-1 cases lie in $[1,1.02]$ or $[1.07,1.075]$.
+
+After a common prefix suppose two inputs differ by $\Delta>0$ in fractional digit $j$, followed by $b$ identical digits. Then
+
+$$
+ 10^j(x'-x)\in[\Delta-e_b,\Delta+e_b],\qquad e_b=(7/9)10^{-b}.
+$$
+
+Since $x'^2-x^2=(x'+x)(x'-x)$, the input pair in each row cannot occur in two solutions of that row sharing their next digit. Take $b=1,\ e_1=7/90$; $j\ge1$ permits the scaling in the last row.
+
+| Range of $x,x'$ | Compared digits at $j$ | Scale on the square difference | Forbidden interval after scaling |
 |---|---|---|---|
-| $[1,1.02]$ | $0,1$ | $10^j$ | $(2-2/9,2+2/9)$ |
-| $[1.07,1.075]$ | $0,7$ | $10^j$ | $(15-2/9,15+2/9)$ |
-| $[4.14,4.18]$ | $1,7$ | $10^{j-1}$ | $(5-2/9,5+2/9)$ |
+| $[1,1.02]$ | 0, 1 | $10^j$ | $(2-2/9,2+2/9)$ |
+| $[1.07,1.075]$ | 0, 7 | $10^j$ | $(15-2/9,15+2/9)$ |
+| $[4.14,4.18]$ | 1, 7 | $10^{j-1}$ | $(5-2/9,5+2/9)$ |
 
-例如第二行的端点满足 $2.14(7-7/90)>15-2/9$ 和 $2.15(7+7/90)<15+2/9$。最后一行的端点满足 $0.828(6-7/90)>5-2/9$ 和 $0.836(6+7/90)<5+2/9$。
+For the second row $2.14(7-7/90)>15-2/9$ and $2.15(7+7/90)<15+2/9$. For the last, $0.828(6-7/90)>5-2/9$ and $0.836(6+7/90)<5+2/9$.
 
-固定表中一行与任意已有前缀。对第 $j+1$ 位的每种选择，第 $j$ 位至多有三种取值能延长为该行内的真实解。因此每走两位，可延长的子柱至多有 $3\cdot4=12$ 个。反复分块，得到上盒维数界 $\log_{10}(12)/2$，奇数长度时覆盖数至多多出一个常数因子。对表中三个区间取有限并，便得到所述界。它表明实际抛物线的高位相交集比整个输入数位集更薄；这个上界仍为正，不能由此推出可数性或完全分类。
-
+Fix a row and any prior prefix. For each choice of digit $j+1$, at most three choices for digit $j$ can extend to a solution in that row. Thus at most $3\cdot4=12$ two-digit extensions survive per prefix. Iterating gives the box bound $\log_{10}(12)/2$; an odd length costs only a constant factor in the covering count. Taking the finite union over the three ranges gives the result. The positive upper bound gives neither countability nor a classification.

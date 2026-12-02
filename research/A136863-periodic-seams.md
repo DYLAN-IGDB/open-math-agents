@@ -1,81 +1,94 @@
-# 平方的四位交界与多个独立重复段
+# Four digits at a square boundary and independently repeated words
 
-设 $D=\{0,1,4,7\}$，允许截取的定长数字串左端补零。原问题要求 $x$ 与 $x^2$ 的全部十进位都属于 $D$。[OEIS A136863](https://oeis.org/A136863)
+Let $D=\{0,1,4,7\}$. Fixed-width strings are padded on the left by zeros. The problem asks when all decimal digits of $x$ and $x^2$ belong to $D$. [OEIS A136863](https://oeis.org/A136863)
 
-## 任意次、任意顺序、任意零间隔的两种块
+## Two blocks in arbitrary order with arbitrary zero gaps
 
-令 $A=1071$，$e\ge7$。从最低位向上，以 $47017$ 或 $4717447$ 开始构造正整数 $F$，之后可任意多次追加这两种块中的任一种，也可在最顶部加一块 $1071$。若一块 $w$ 的起始指数为 $j$，下一块的起始指数须至少为 $j+\operatorname{len}(2142w)$，其中两种 $w$ 的相应长度分别是 9、11。满足这些条件的所有 $x=A+10^e F$ 的平方都含有禁用数字。允许一块即止。
+Put $A=1071,\ e\ge7$. Build $F$ from low to high starting with either 47017 or 4717447. Append any number of these two blocks in either order, optionally ending with a high block 1071. If $w$ starts at exponent $j$, the next block must start at or above $j+\operatorname{len}(2142w)$; the two lengths are 9 and 11. Then $x=A+10^eF$ always has a forbidden square digit. One block alone is allowed.
 
-条件保证 $2142F$ 由以下十进制词任意拼接，各词之间可插入任意多个零。前两种词可任意变化，第三种只可作为最高词：
+The separation means $2142F$ concatenates the words $P=100710414$ and $Q=10104771474$, with arbitrary zero gaps and an optional highest word $C=2294082$. These words are $2142$ times 47017, 4717447 and 1071, respectively. Since $1071^2=1147041<10^e$, the four square digits starting at exponent $2e$ equal
 
-$$P=100710414,\qquad Q=10104771474,\qquad C=2294082.$$
+$$
+ \left(F^2+\left\lfloor2142F/10^e\right\rfloor\right)\bmod10^4.
+$$
 
-这里 $P=2142\cdot47017$、$Q=2142\cdot4717447$、$C=2142\cdot1071$。由于 $1071^2=1147041<10^e$，平方从 $2e$ 起的四位，按低位起始指数截取，精确等于
+The lowest block gives $F^2\bmod10^4=8289$ or 7809. Put $T=\lfloor2142F/10^e\rfloor$. Keep precisely those suffixes of $T$ of width $k$ for which $(F^2+T)\bmod10^k$ is admissible. The table allows every window from a concatenation, including zero padding above a final $P,Q$. Strings read from high to low.
 
-$$\left(F^2+\left\lfloor\frac{2142F}{10^e}\right\rfloor\right)\bmod10^4.$$
-
-最低一块决定 $F^2\bmod10^4$ 为 8289 或 7809。令 $T=\lfloor2142F/10^e\rfloor$。逐次保留 $(F^2+T)\bmod10^k$ 只含 $D$ 的 $T$ 末 $k$ 位。下表允许所有拼接产生的窗口，甚至允许最高的 $P,Q$ 后直接补零。表中数串按通常的高位到低位书写，前导零有意义。
-
-| $F^2\bmod10^4$ | 一位 | 两位 | 三位 | 四位 |
+| $F^2\bmod10^4$ | One digit | Two | Three | Four |
 |---|---|---|---|---|
-| 8289 | 1、2、8 | 21、22、82 | 821 | 空 |
-| 7809 | 1、2、8 | 01、02、08 | 201 | 空 |
+| 8289 | 1, 2, 8 | 21, 22, 82 | 821 | none |
+| 7809 | 1, 2, 8 | 01, 02, 08 | 201 | none |
 
-核表只需写下 $0^kY0^gX$ 的一切长 $k$ 子串，取 $X\in\{P,Q\},Y\in\{P,Q,C\},0\le g\le k$。长度 $k\le4$ 的窗口至多横跨两个词。长于 $k$ 的零隙具有同样的窗口。包含高位补零的这个超集分别有 7、20、36、51 个候选。两种三位候选也可直接查看最高词附近的四位延伸，再做一次加法。
+For each $k$, list all length-$k$ factors of $0^kY0^gX$, where $X\in\{P,Q\},Y\in\{P,Q,C\},0\le g\le k$. A window of at most four digits meets at most two words. Longer zero gaps add no factors. This padded superset has respectively 7, 20, 36 and 51 candidates. The final exclusions can also be checked by extending 821 and 201 near the highest word and adding the fourth digit.
 
-另有两条可单独使用的必要条件，与上面选定的块族无关。对任意正整数 $F$ 和整数 $e\ge7$，设 $x=1071+10^eF$ 的平方合法。若 $F\equiv447\pmod{1000}$，则从 $e$ 起的 $2142F$ 三位中至少一位在 $D$ 外。若 $F\equiv47017\pmod{10^9}$，则从 $e$ 起的九位中至少一位在 $D$ 外。证明是用任意合法的 $T$ 逐位相加。每步留下的合法 $T$ 截断数量，从最低位往上，第一种为 $1,1,0$，第二种为 $1,1,3,1,4,8,20,20,0$。
+Two consequences hold for any positive $F$. If $x=1071+10^eF,\ e\ge7$, has admissible square and $F\equiv447\pmod{1000}$, then at least one of the three digits of $2142F$ starting at exponent $e$ is forbidden. If $F\equiv47017\pmod{10^9}$, the analogous nine-digit window must contain a forbidden digit. Add the square to every admissible low truncation of $T$, retaining only admissible output. The survivor counts by width are $1,1,0$ in the first case and $1,1,3,1,4,8,20,20,0$ in the second.
 
-## 任意合法的十进制中段和一个最高块
+## An arbitrary admissible middle and a fixed high block
 
-可以去掉对中间词结构的一切限制。设 $G\ge0$、$G$ 与 $2142G$ 的全部数字都属于 $D$，且 $2142G<10^j$。置 $F=1071\cdot 10^j+G$ 和 $x=1071+10^eF$，其中 $j\ge0,e\ge7$。若满足以下两个尾数条件之一，$x^2$ 必含禁用数字：
+Let $G\ge0$, with $G,2142G$ admissible and $2142G<10^j$. Set $F=1071\cdot10^j+G$, $x=1071+10^eF$, with $j\ge0,e\ge7$. Either congruence
 
-$$F\equiv7447\pmod{10^4}\qquad\text{或}\qquad F\equiv47017\pmod{10^9}.$$
+$$
+ F\equiv7447\pmod{10^4}\qquad\text{or}\qquad F\equiv47017\pmod{10^9}
+$$
 
-在这两种情况下，令宽度 $k$ 分别取 4、9，低端根 $v$ 分别取 7447、47017。$2142F$ 的上部是固定词 $C=2294082$，下部是一个任意长的全合法串。令 $\delta=e-j$。对 $0\le i<k$，若 $i+\delta<0$，$T$ 的第 $i$ 位可取 $D$ 中任一数；否则它等于 $\lfloor C/10^{i+\delta}\rfloor\bmod 10$。计算 $v^2+T\bmod 10^k$，逐位删除禁用输出即可。只需检验 $-k\le\delta\le7$，更负或更正的偏移分别与全合法或全零窗口相同。
+forces a forbidden digit in $x^2$.
 
-在 $k=4$ 时没有偏移通过。在 $k=9$ 时只有 $\delta=-8$ 通过。此时 $T\bmod10^9=2\cdot10^8+z$，其中 $z$ 是 $2142G/10^j$ 的前八个小数位。它的可能值恰为下列 20 个八位串：取开头一组为 $001,004,011,041,071$ 中之一，随后一位为 $0,1,4,7$ 中之一，末四位为 $1711$。因此
+In these cases take $(k,v)=(4,7447),(9,47017)$, respectively. The high part of $2142F$ is $C=2294082$, above an arbitrary admissible low string. With $\delta=e-j$, for $0\le i<k$ the $i$-th digit of $T$ can be any member of $D$ if $i+\delta<0$; otherwise it is $\lfloor C/10^{i+\delta}\rfloor\bmod10$. Add $v^2+T$ modulo $10^k$, rejecting forbidden digits as they appear. It suffices to check $-k\le\delta\le7$: offsets beyond these limits give an entirely admissible or entirely zero window.
 
-$$\left\lfloor\frac{10^4 z}{2142}\right\rfloor\le
-  \left\lfloor 10^{12}\frac{G}{10^j}\right\rfloor\le
-  \left\lfloor\frac{10^4(z+1)}{2142}\right\rfloor.$$
+For $k=4$ no offset survives. For $k=9$ only $\delta=-8$ survives. Write $T\bmod10^9=2\cdot10^8+z$, where $z$ gives the first eight fractional digits of $2142G/10^j$. Exactly 20 strings survive: one of $001,004,011,041,071$, followed by one digit of $D$, followed by 1711. Thus
 
-等式中间的整数只含 $D$。20 个闭区间中仅有 116 个候选整数，逐一取十进制位，全部至少含一个禁用数字。这样也排除了最后的偏移。短程序的 `arbitrary_middle_certificate` 同时检验偏移、20 个前缀与 116 个整数，无需推测中段其余位如何产生。
+$$
+ \left\lfloor10^4z/2142\right\rfloor
+ \le\left\lfloor10^{12}G/10^j\right\rfloor
+ \le\left\lfloor10^4(z+1)/2142\right\rfloor .
+$$
 
-**不预设尾数的一种位置限制。** 仍取上述任意中段 $G$，仅要求 $10\nmid G$。若 $x^2$ 合法，必有 $j>e$。事实上，平方第 $e$ 位是 $2G\bmod10$，故 $G$ 个位只能为 7，又 $2142G\ge14994$，所以 $j\ge5$。若 $e\ge j$，令 $\delta=e-j$，则 $T=\lfloor C/10^\delta\rfloor$。在 $G$ 的最低五位，同时检验 $G,2142G,G^2+T$ 的对应输出合法。按 $\delta=0,1,2,3,4,5,6,\ge7$，首个无候选的宽度依次为 $3,5,1,1,1,3,4,1$。该窗口在 $j$ 位以内，故也给出了 $F^2+T$ 的真实低位。
+The middle integer is admissible because $G$ is. The 20 closed intervals contain 116 candidate integers, every one with a forbidden digit. The routine named *arbitrary_middle_certificate* checks the offsets, prefixes and integers and finishes the proof.
 
-## 任意固定词、独立重复次数的一般判定
+**A positional restriction without a specified suffix.** Under the same assumptions on $G$, assume only $10\nmid G$. If $x^2$ is admissible then $j>e$. Square column $e$ is $2G\bmod10$, so $G$ ends in 7. Thus $2142G\ge14994$ and $j\ge5$. If $e\ge j$, let $\delta=e-j$, giving $T=\lfloor C/10^\delta\rfloor$. Test the bottom five digits of $G,2142G,G^2+T$ together. For $\delta=0,1,2,3,4,5,6,\ge7$, the first empty widths are $3,5,1,1,1,3,4,1$, respectively. All these digits lie inside the bottom $j$ positions and therefore agree with the true low digits of $F^2+T$.
 
-固定有限串 $U_0,W_1,U_1,\ldots,W_m,U_m$，其中 $W_i$ 非空且所有词都用 $D$。令
+## A decision procedure for fixed words with independent repetition counts
 
-$$x(\mathbf r)=[U_0W_1^{r_1}U_1\cdots W_m^{r_m}U_m]_{10},\qquad \mathbf r\in\mathbb N^m.$$
+Fix words $U_0,W_1,U_1,\ldots,W_m,U_m$ over $D$, with every $W_i$ nonempty, and let
 
-则使 $x(\mathbf r)^2$ 只含 $D$ 的参数集合可有效表示为有限个线性集合的并。特别地，对固定的这些词，可判是否存在通过的参数；无需截断重复次数。
+$$
+ x(\mathbf r)=[U_0W_1^{r_1}U_1\cdots W_m^{r_m}U_m]_{10},\qquad\mathbf r\in\mathbb N^m .
+$$
 
-**表示。** 取 $q=\mathrm{lcm}_i(10^{|W_i|}-1)$，当 $m=0$ 时取 $q=1$。重复词的等比级数公式给出 $qx=\sum_i b_i10^{L_i(\mathbf r)}$，其中 $b_i$ 为固定有符号整数，$L_i$ 为非负整数仿射式。平方后写成 $q^2x^2=\sum_j a_j10^{K_j(\mathbf r)}$。所有指数可能的大小与相等关系，均由有限个线性等式和不等式给出。
+The parameter set for which $x(\mathbf r)^2$ is admissible is an effectively computable finite union of linear sets. For a fixed pattern this decides existence without any bound on the repetition counts.
 
-**进位。** 在数字位置 $i$，设 $a$ 为位于该位置的系数之和（没有则取零），输入进位 $c$，初始 $c=0$。由 $\gcd(q,10)=1$，同余 $q^2d\equiv c+a\pmod{10}$ 在 $0\le d\le9$ 中有唯一解。若 $d\notin D$，拒绝；否则输出 $d$、转入 $c'=(c+a-q^2d)/10$。读完所有有系数的位置后，继续用 $a=0$，直到到达零或检测到无法到零。将等式 $c+a=q^2d+10c'$ 乘相应的十进权重后求和即知，接受当且仅当所有输出构成实际整数 $x^2$。在每一步固定界 $|c|\le H=\lceil(\sum_j|a_j|+7q^2)/9\rceil$ 对已通过的状态归纳成立。
+**Expansion.** Let $q=\operatorname{lcm}_i(10^{|W_i|}-1)$, taking $q=1$ for $m=0$. The geometric series gives $qx=\sum_i b_i10^{L_i(\mathbf r)}$, where the $b_i$ are fixed signed integers and the exponents are nonnegative integral affine expressions. Square to obtain $q^2x^2=\sum_j a_j10^{K_j(\mathbf r)}$. The possible weak orders of these exponents are described by finitely many linear equalities and inequalities.
 
-**跳过任意长的空隙。** 每个无系数步都是上述有限状态集上的部分确定映射。从给定状态出发，转到另一给定状态所容许的步数，是有限个单点及等差数列之并，可用遍历求出。若要缩小遍历，其周期还整除 $\operatorname{ord}_{q^2}(10)$（$q=1$ 取 1）：合法空步连续走了 $t$ 步后，
+**Carries.** At a position let $a$ be the sum of coefficients present, or zero if none. Start with carry $c=0$. As $\gcd(q,10)=1$, $q^2d\equiv c+a\pmod{10}$ determines a unique $0\le d\le9$. Reject if $d\notin D$; otherwise emit $d$ and pass to $c'=(c+a-q^2d)/10$. After the last coefficient take zero steps until the carry reaches zero or is known never to reach it. Multiplying $c+a=q^2d+10c'$ by the corresponding power of ten and summing proves that the accepted digits are exactly those of $x^2$. Induction bounds the absolute value of each surviving carry by $H=\lceil(\sum_j|a_j|+7q^2)/9\rceil$.
 
-$$c_t=\frac{c_0}{10^t}-\frac{q^2}{10^t}\sum_{i=0}^{t-1}d_i10^i.$$
+**Arbitrarily long empty intervals.** A zero-coefficient step is a partial deterministic map on a finite set. The step counts connecting two specified states are an effectively enumerable union of finitely many singletons and arithmetic progressions. Their periods in fact divide $\operatorname{ord}_{q^2}(10)$, taken to be 1 for $q=1$. After $t$ successful zero steps,
 
-当 $10^t>9(H+1)$ 时，$-q^2<c_t\le0$，因为 $0\le d_i\le7$ 且进位是整数。这个区间对合法空步封闭。在其中模 $q^2$ 的状态每步乘 $10^{-1}$，至多再走 $\operatorname{ord}_{q^2}(10)$ 步就会拒绝或回到同一进位。固定所有非空位置的顺序、等号分组与紧邻这些位置的进位，就得到对参数的有限组线性等式、不等式与同余式。枚举各组给出显式 Presburger 描述；这类集合可以有效转换为半线性表示。也可直接用整数线性同余约束的可判定性回答存在性。
+$$
+ c_t=c_0/10^t-(q^2/10^t)\sum_{i=0}^{t-1}d_i10^i .
+$$
 
-**四参数复核实例。** 置 $b=10^{11}$、$G_j=(b^j-1)/(b-1)$，独立任取 $e\ge7,h,r,s\ge0$ 以及 $U,V\in\{47017,4717447\}$。那么
+When $10^t>9(H+1)$, integrality and $0\le d_i\le7$ imply $-q^2<c_t\le0$. This range is invariant under successful zero steps. Within it the residue modulo $q^2$ evolves by multiplication by $10^{-1}$, so within one order the process rejects or returns to the same carry. Fixing the order, equal-exponent groups and adjoining carries now imposes only linear equalities, inequalities and congruences on the parameters. Taking their finite union gives a Presburger description, effectively convertible to a semilinear representation. Existence can also be decided directly from the integer constraints.
 
-$$x=A+10^e(UG_r+Vb^rG_s)+A10^{e+h}b^{r+s}$$
+**An independent four-parameter check.** Put $b=10^{11},G_j=(b^j-1)/(b-1)$, and take independently $e\ge7,\ h,r,s\ge0,\ U,V\in\{47017,4717447\}$. Every input
 
-也全部被排除。$r+s>0$ 时已由四位窗口证明；$r=s=0$ 时 $x=1071(1+10^{e+h})$，平方的中间块是 $2294082$，且 $e+h\ge7$ 保证不重叠。程序令 $e=11X+u,h=11Y+v$，按 $u,v\in[0,10]$ 分成 121 类，直接对下式的平方枚举相遇指数及相等分组：
+$$
+ x=A+10^e(UG_r+Vb^rG_s)+A10^{e+h}b^{r+s}
+$$
 
-$$(b-1)x=A(b-1)-U10^ub^X+(U-V)10^ub^{X+r}+V10^ub^{X+r+s}+A(b-1)10^{u+v}b^{X+Y+r+s}.$$
+is excluded. The four-digit test covers $r+s>0$. If $r=s=0$ its square has middle block 2294082 isolated by $e+h\ge7$. Write $e=11X+u,\ h=11Y+v$, splitting into 121 classes for $u,v\in[0,10]$. Enumerate the exponent orders and coincident groups in the square of
 
-由于 $(b-1)^2\equiv1\pmod b$，每个进位步骤可一次确定 11 个十进位。程序只以整数 Fourier–Motzkin 消元判别有理松弛区域为空。松弛可以多保留分支，不能遗漏整数解；本例连松弛后的终端接受分支也为零。这里实测所有可用空隙周期都为 1，程序显式检查该条件。每行依次给出递归节点数、通过数字检验的转移数、接受分支数：
+$$
+ (b-1)x=A(b-1)-U10^ub^X+(U-V)10^ub^{X+r}
+           +V10^ub^{X+r+s}+A(b-1)10^{u+v}b^{X+Y+r+s}.
+$$
 
-| $U$ | $V$ | 节点 | 转移 | 接受 |
+Since $(b-1)^2\equiv1\pmod b$, a carry step extracts 11 decimal digits. The program uses exact Fourier–Motzkin elimination only to reject empty rational relaxations. A relaxation may retain extra integer-infeasible branches, but even the relaxed terminal count is zero. The program checks explicitly that all reachable empty-step cycles here have period 1.
+
+| $U$ | $V$ | Recursive nodes | Digit-valid transitions | Accepted |
 |---|---|---:|---:|---:|
 | 47017 | 47017 | 1461 | 1340 | 0 |
 | 47017 | 4717447 | 2806 | 2685 | 0 |
 | 4717447 | 47017 | 2800 | 2679 | 0 |
 | 4717447 | 4717447 | 1501 | 1380 | 0 |
 
-运行同目录的 `python a136863_periodic_seams.py` 可复核。参数的位数无上界。一般判据逐一处理固定词的族；它没有给出覆盖所有候选所需的有限个族。因此 A136863 整体仍未解决。
+Run the [verification program](./a136863_periodic_seams.py) with Python. The parameters can have arbitrarily many digits. The general algorithm treats each fixed pattern; no finite list of patterns covering all candidates has been established.

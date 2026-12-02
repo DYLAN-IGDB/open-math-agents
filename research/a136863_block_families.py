@@ -1,4 +1,4 @@
-"""核验 A136863 中的远隔块、非终止有理数和循环词模板。"""
+"""Check separated blocks, nonterminating rationals and repeated-word templates for A136863."""
 
 import argparse
 from collections import Counter

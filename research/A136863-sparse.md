@@ -1,70 +1,45 @@
-# A136863 中至多七个非零位的整数
+# Classification with at most seven nonzero input digits
 
-**结论。** 设非负整数 `x` 和 `x²` 的十进制数字均取自 `{0,1,4,7}`。若 `x` 至多有七个非零数字，则它恰属于下列三类，其中 `j ≥ 0`。
+If $x,x^2$ use only $\{0,1,4,7\}$ and $x$ has at most seven nonzero digits, then $x=0$, $10^j$, or $1071\cdot10^j$ ($j\ge0$). Zeros may occur at arbitrary positions. Removing trailing zeros preserves admissibility. A normalized positive solution has units digit 1, since 4 and 7 square to final digits 6 and 9. Conversely $1071^2=1147041$. Robert Israel reports testing inputs up to $10^{30}$; the project's earlier reduction required four nonzero digits in any additional normalized solution. The present bound is eight. Publication priority has not been established. [OEIS](https://oeis.org/A136863) · [Earlier reduction](https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/oeis-a136863.R1.lean)
 
-- `0`
-- `10^j`
-- `1071 × 10^j`
+## A finite representative for each exponent pattern
 
-这里限制的是输入整数的非零数字数目，零可以出现在任意位置，总位数没有上限。正整数可先剥去末尾所有零，因为乘以十的幂只会给原数及其平方附加零。下文的“规范整数”均指此次剥零后的正整数。其个位只能为 1，因为 4 和 7 的平方个位分别是 6 和 9。反过来，`1071² = 1147041`，所列三类均合格。
+Write $s=k+1$, $1\le k\le6$, with exponents $0=e_0<\cdots<e_k$ and digits $d_i\in\{1,4,7\}$, $d_0=1$. Each event is a sum $e_i+e_j$; combine the contributions $d_i d_j$ of all ordered pairs in the same column. Specifying $i$ determines at most one $j$, so a raw coefficient is at most $49s$. The recurrence $u'=\lfloor(u+c)/10\rfloor$ from carry zero gives $u\le49s/9<100$. Two consecutive empty columns exhaust every carry.
 
-Robert Israel 在原条目中记载已检验到 `10^30`。项目已有归约证明每个额外的规范解至少含四个非零数字。本文把最低数目提高到八个。八个及以上非零数字的一般情形仍待解决。未核实此改进的发表优先权。[OEIS 原始条目](https://oeis.org/A136863) · [已合并的项目归约](https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/oeis-a136863.R1.lean)
+Fix the digits, the ordering of labeled events including ties, and record the distance between consecutive distinct events as 1, 2 or at least 3. These data determine the nonzero digits of the square in order: any extra empty columns at a distance exceeding 3 occur after extinction of the carry. The final carry is emitted normally. It remains to bound the size of a representative of each realizable pattern.
 
-## 为什么只需搜索有限指数
+The pattern defines a closed polyhedron $P=\{e:Ae\le b\}$ in $\mathbb R^k$, using equalities for ties and distances 1 or 2, lower bounds for distances at least 3, and $e_i-e_{i-1}\ge1$. Replace equalities by paired inequalities; $|b_i|\le3$.
 
-设规范整数有 `s=k+1` 个非零位，`1≤k≤6`。记其指数为 `0=e₀<e₁<⋯<eₖ`，相应数字为 `dᵢ∈{1,4,7}`，其中 `d₀=1`。把平方作十进制竖式乘法，所有非零的原始列系数都出现在某个和 `eᵢ+eⱼ` 处，称为一个事件。同列要合并所有有序对的贡献 `dᵢ dⱼ`。
+1. For coordinate vectors $u_i$ and $u_0=0$, every event-difference row is a sum of two rows of the form $u_i-u_j$. Exponent differences need one such row. A matrix of these elementary rows has minors in $\{0,\pm1\}$: expand along a row with at most one nonzero entry, or every row has a $+1$ and $-1$, giving column dependence. By multilinearity every order-$r$ minor of $A$ has modulus at most $2^r$.
+2. The nonnegative orthant contains $P$, so $P$ is pointed. Cramer's rule on $k$ independent tight rows at a vertex, expanding the numerator along the constants, bounds every coordinate by $3k2^{k-1}$; a nonzero integral denominator has modulus at least 1.
+3. Every extreme ray has a nonnegative integral direction with coordinates at most $2^{k-1}$, by signed cofactors of $k-1$ independent tight homogeneous rows, oriented along the ray.
+4. Write an integer point as $v+\sum_i\lambda_i r_i$ with $v$ a convex combination of vertices and $\lambda_i\ge0$; conic Carathéodory requires at most $k$ rays. Subtract $\sum_i\lfloor\lambda_i\rfloor r_i$. This remains an integer point of $P$, with all coordinates at most $4k2^{k-1}$.
 
-一列至多有 `s` 个有序对贡献，因为指定第一个下标后，第二个指数唯一。因此原始系数至多为 `49s`。若入列进位为 `u`，当前原始系数为 `c`，出列进位为 `⌊(u+c)/10⌋`。从零出发归纳，所有进位都不大于 `49s/9`，在此处小于 100。两列连续的零原始系数足以耗尽进位。
+Thus every successful pattern has $e_k\le4k2^{k-1}$ in some representative. The same reasoning works through $s=17$. The Python calculation covers $s\le5$ and the C++ calculation $s\le7$. [Python verifier](./a136863_sparse.py) · [C++ verifier](./a136863_sparse.cpp)
 
-固定各输入数字，并固定各有标签事件的排序及所有并列关系。对每对相邻的不同事件，记录其距离是 1、2 或至少 3。这样的**模式**决定平方的全部非零数字及其先后次序，因为至少 3 的事件距离留下至少两列零原始系数，多留下的零列只会在进位已经耗尽后插入零。末事件后照常输出进位。因而同一模式的任意两个整数，其平方同时合格或同时不合格。
+## Exhaustive calculation
 
-现在给每个可实现的模式找一个短代表。令 `P⊂ℝᵏ` 为该模式的指数向量构成的闭多面体。将并列及距离 1、2 写成等式，将距离至少 3 写成弱不等式，另加 `eᵢ−eᵢ₋₁≥1`。把等式写成两条不等式后得到 `Ax≤b`，有 `|bᵢ|≤3`。以下界适用于每个含整数点的模式：
+For a selected low part $v$, let $j$ be the lowest forbidden digit of $v^2$. A new nonzero position must be at most $j$. Adding $d10^p$, $p\ge1$, changes square digit $p$ by $2d\bmod10$, since $v\equiv1\bmod10$ and $2p>p$. If this digit remains forbidden, no higher input can fix it. Each completed candidate is checked against its whole square. For two through four nonzero digits, a separate direct loop over all positions and digits checks the pruning.
 
-1. 令 `u₁,…,uₖ` 为坐标基向量，`u₀=0`。每个事件差对应的系数行都是两个形如 `uᵢ−uⱼ` 的行之和。输入指数差只需一个这样的行。由这些单行组成的矩阵的任意方形子式均为 0 或 ±1。证明可按阶归纳：某行至多有一个非零元素时沿行展开，否则每行留下一个 +1 和一个 −1，故各列之和为零。再用行列式对行的多线性，`A` 的任意 `r` 阶子式绝对值不超过 `2^r`。
-2. `P` 位于非负正交锥内，因此不含整条直线。每个顶点满足 `k` 条线性无关的等式。克拉默法则中的分母是非零整数；分子沿右端项一列展开，每项绝对值至多为 `3·2^(k−1)`。所以顶点的每个坐标至多为 `3k·2^(k−1)`。
-3. 每条极射线具有一个非零整数方向向量，其每个坐标的绝对值至多为 `2^(k−1)`。取射线上 `k−1` 个线性无关的齐次紧约束，用带符号的余子式给出核向量，再选择沿射线的符号。这些方向坐标非负。
-4. 由尖多面体的顶点与极射线分解，任一整数解可写为 `x=v+Σ λᵢrᵢ`，其中 `v` 是顶点的凸组合，`λᵢ≥0`。锥上的 Carathéodory 定理允许只用至多 `k` 条射线。减去 `Σ⌊λᵢ⌋rᵢ`，结果仍是同一多面体中的整数点，且每个坐标至多为 `4k·2^(k−1)`。
-
-因此只需在 `eₖ≤4k·2^(k−1)` 中检查每种可能的成功模式是否出现。该推导对 `s≤17` 也成立。附带的 Python 程序检查至 `s=5`，C++ 程序检查至 `s=7`。
-
-## 穷举与复核
-
-代码使用任意精度整数进行乘法。对已选的低位部分 `v`，若平方在位置 `j` 首次出现禁用数字，则下一非零输入位最高只能选在 `j`。选择位置 `p≥1` 和数字 `d` 后，该列的平方数字变为旧数字加 `2d` 再模十，因为 `v≡1 (mod 10)`，且 `d²·10^(2p)` 位于更高处。若该列仍不合格，任何更高输入位都无法修复它。完整候选用整个平方的十进制表示检验。对二至四个非零位另外直接枚举所有位置和数字，未使用这些剪枝。
-
-在本目录运行 `python a136863_sparse.py`，得到下表。
-
-| 非零位数 | 代表最大指数界 | 完整检查的候选数 | 合格代表 |
+| Nonzero digits | Highest representative exponent bound | Completed candidates in Python | Successful representatives |
 |---:|---:|---:|---|
-| 2 | 4 | 4 | 无 |
+| 2 | 4 | 4 | none |
 | 3 | 16 | 58 | 1071 |
-| 4 | 48 | 3673 | 无 |
-| 5 | 128 | 1127225 | 无 |
+| 4 | 48 | 3673 | none |
+| 5 | 128 | 1127225 | none |
 
-还需检验短代表 `1071` 是否代表其他任意长度的解。这一点不能从计数本身推出。它的三个事件 `0,e₁,2e₁` 依次位于 0、1、2，而 `e₂` 位于 3。这三个相邻事件距离均为 1，已被模式精确固定。因此该模式中只有 `e₁=1,e₂=3` 这组指数，数字也同原代表。规范的一位情形只可能为 1。结合剥零及零本身即得结论。
+The successful representative 1071 cannot stand for a longer input: its consecutive events $0,e_1,2e_1,e_2$ have distances exactly 1, forcing $e_1=1,e_2=3$. The normalized one-digit solution is 1.
 
-## 由最高位确定搜索的最后一步
+## Determining the final position
 
-设一个合格的规范整数有至少两个非零位，写成 `x=v+d·10^h`，其中 `d` 是最高位。若 `d=7`，则 `7≤x/10^h<70/9`，从而 `⌊x²/10^(2h)⌋` 是 49 到 60 中的一个整数，全部含有禁用数字。因此最高位只能是 1 或 4。
+Write a normalized solution as $v+d10^h$ with at least two input digits. Leading 7 would put $\lfloor x^2/10^{2h}\rfloor$ between 49 and 60, all forbidden, so $d=1$ or 4. For $D=\{0,1,4,7\}$, neither $D+2$ nor $D+8$ meets $D$ modulo 10. Below $h$ the square is unchanged, while at $h$ its digit increases by $2d$ modulo 10. Therefore the first forbidden digit of $v^2$ is exactly at the removed highest position. This applies for any number of nonzero digits.
 
-置 `D={0,1,4,7}`。在模 10 意义下，`D+2` 及 `D+8` 都与 `D` 不交。删掉最高位后的平方 `v²` 在第 `h` 位以下与 `x²` 相同。在第 `h` 位，加入最高位会使平方数字增加 `2d mod 10`，因为 `v` 的个位是 1。故 `v²` 在该位原有的数字必须属于禁用集合。换言之，删除最高位后，平方从右向左遇见第一个禁用数字的位置，**恰好**是刚删除的最高位的位置。这一引理对任意非零位数成立。
+The C++ verifier sorts sparse convolution columns and propagates ordinary decimal carries. At the final step it tries only 1 and 4 at the forced position. Compile with **g++ -O3 -std=c++17 a136863_sparse.cpp -o /tmp/a136863_sparse**, then run the binary with the desired nonzero count as argument. For $s=2,\ldots,5$ the answers match Python. For $s=6$ the bound is 320; 49,413,868 five-digit prefixes and 49,382,071 completed candidates yielded no solution. One single-core run took about 2.6 seconds. The two programs use different final-step pruning.
 
-C++ 程序以排序的非零卷积列表示平方，执行普通十进制进位。搜索到只剩最高位待选时，只在上述唯一的位置试 1 和 4。在 Ubuntu 上可运行：
+## Seven nonzero digits
 
-```sh
-g++ -O3 -std=c++17 a136863_sparse.cpp -o /tmp/a136863_sparse
-for s in 2 3 4 5 6; do /tmp/a136863_sparse "$s"; done
-```
+Fix the first two nonzero positions as $0,a$, with digits 1 and 7 since $2d_a\bmod10$ must be legal. Subsequent search may fill positions out of order. Given the chosen part $v$, its first bad square digit $j$, and the as yet unchosen part $w$, some raw event of $2vw+w^2$ must lie in $[\max(0,j-3),j]$. To see this, add these raw coefficients to the normalized digits of $v^2$. The new contribution per column is at most $49s$, hence carry is at most $(49s+9)/9$, an integer at most 39 for $s\le7$. With no new event in the window the preceding legal digits (at most 7) reduce this to at most 4, then 1, then 0. Digit $j$ cannot change. At the units end one starts directly with carry zero.
 
-程序在前四行的合格代表与 Python 的结果完全一致。对六个非零位，界为 `e₅≤320`。程序检查了 49,413,868 个五位前缀，终层有 49,382,071 个加上最高位后的候选需要检查整个平方，合格者为零。一次单核运行约 2.6 秒。两份程序使用的终层剪枝不同，故终层候选数也不同。
+For each window column $c$, enumerate a new position $c-u$ for any occupied position $u$, a diagonal $c/2$ if integral, and pairs of distinct new positions $p<q$ with $p+q=c$. New positions are empty, above $a$ and within the representative bound. Try all three nonzero digits. If a member of a new pair already has a one-position branch, that branch includes every completion containing both. When the current square is admissible but more digits are required, try every permissible new position. Induction on the remaining number of digits proves completeness.
 
-## 七个非零位的检验
-
-若 `a>0` 是规范整数的第二个非零数字所在的位置，平方在第 `a` 位的数字为该输入数字的两倍模 10，因此它只能是输入数字 7。程序先固定最低两个非零位为 `1+7·10^a`，其余数位均高于 `a`。以下搜索允许跳过中间空档，先确定更高的数位。
-
-设当前已选的数位组成 `v`。设 `v²` 从低到高第一个禁用数字的位置为 `j`，令 `w` 表示将来添加的所有数位。要使 `(v+w)²` 合格，差值 `2vw+w²` 至少有一个非零**原始卷积列**位于 `[max(0,j−3),j]`。证明如下。把 `2vw+w²` 的原始卷积列加到已规范化的 `v²` 十进制数字上。每列新增量至多为 `49s`，因为它只取自完整平方的部分有序对，且所有系数非负。将旧数字一并计入，归纳可得进位始终不超过 `(49s+9)/9`，对 `s≤7` 至多为整数 39。假如该窗口内没有新增事件，在 `j−3,j−2,j−1` 的旧数字均至多为 7，进位依次下降至多为 4、1、0。第 `j` 位于是完全不变，仍然禁用。对于少于三个低位的情形，从单位列开始时本来没有进位。
-
-因此只需要枚举三种修复方式。对窗口中的每一列 `c`，若已有位置 `u`，可加入新位置 `c−u`；若 `c` 为偶数，可加入新位置 `c/2`；或同时加入两个不同的新位置 `p<q`，满足 `p+q=c`。只考虑尚空、在界内且高于 `a` 的位置，各新数字均试 1、4、7。若一对新位置中的某个已作为单点分支列出，那个分支已经涵盖所有包含这对位置的完整解。若当前平方已经合格但仍需添加数位，则允许在任何合法位置添加下一数字。由剩余数位数归纳，这样保留了每个可能的完整解。终层实际计算整个平方并检验全部数字。
-
-七个非零位的短代表界是 `4·6·2^5=768`。运行上述 C++ 程序加参数 `7` 即执行完整检验。搜索访问 23,709,589 个部分状态，检查了 821,148,261 个终端分支，合格者为零。分支数允许不同加入次序重复到达同一整数。六个非零位还可以使用 `/tmp/a136863_sparse 6 320 conflict` 走这条独立搜索路线，终端检验 4,817,754 次，同样没有解。所有运行均为单线程。
-
-验证采用可复算的整数穷举和上述数学证明，尚未经 Lean 核验。
+For $s=7$, the bound is 768. Running the binary with argument 7 visited 23,709,589 partial states and checked 821,148,261 terminal branches, with no solutions. Different orders can reach the same input. Invoking it with arguments **6 320 conflict** gives an independent six-digit check with 4,817,754 terminal tests, again empty. These are single-threaded integer certificates. The mathematical reduction and exhaustive programs have not been checked in Lean.

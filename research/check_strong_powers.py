@@ -1,23 +1,23 @@
-"""核验三个强伪完全数的幂。仅使用 Python 标准库和整数运算。
+"""Verify powers of three strongly pseudoperfect numbers using standard-library integer arithmetic.
 
-JSON 中每个 d 表示一对 {d, N//d}，若 d*d=N 则只取 d 一次。
-每组内部对的和为 N−1，加上端点 {1,N} 后得到总和 2N。
+Each d in the JSON data denotes the pair {d, N//d}. A square root is counted once.
+The internal pairs sum to N-1. Adding the endpoints {1,N} brings the sum to 2N.
 
-记 E 是某个固定底数 n 的极强指数集合，即 n^k 有含端点的表示。
-Wang–Zelinsky 定理 5 表明，E 对正整数倍封闭。定理 12 表明，
-a,b 属于 E 时，2a+b 属于 E。因此 2,3,5 属于 E 就足够：
-所有正偶数来自 2，奇数 3、5 已有证书，任一奇数 k≥7
-可从 k−4 递推，并用 2·2+(k−4)=k。换言之，3、5 加任意
-非负四的倍数已覆盖所有大于 1 的奇数。
-论文为 https://arxiv.org/html/2609.36068v3 。
+For fixed n, let E consist of the exponents k for which n^k has a representation containing both endpoints.
+Wang and Zelinsky prove that E is closed under positive integer multiples (Theorem 5)
+and contains 2a+b whenever it contains a and b (Theorem 12). Thus 2, 3 and 5 suffice.
+Exponent 2 gives all positive even exponents. The certificates cover the odd exponents 3 and 5.
+For each odd k >= 7, add 4 to k-4 using 2*2+(k-4)=k. Starting from either 3 or 5
+and repeatedly adding 4 therefore covers all odd exponents greater than 1.
+Paper: https://arxiv.org/html/2609.36068v3
 
-也可直接构造这些幂的表示。记 S、T 分别为 a、b 的含端点表示，
-其中 a,b>1。合并 S 去掉 a、a 倍的 T 去掉两个端点后的集合、
-ab 倍的 S 去掉 1 后的集合。三个区间互不相交，头尾互补，中间
-自互补，和为 a+(ab−a)+ab(2a−1)=2a²b。这给出 a²b 的含
-端点表示。单取 S 去掉 a 和 a 倍的 S 去掉 1 后的集合即得
-a² 的含端点表示。于是证书 2 生成指数 4，再从 2、3、4、5
-各自反复加 4 即可。
+There is also a direct construction. Let S and T be endpoint-containing representations
+of a and b, respectively, with a,b > 1. Take the union of S without a, a times T without
+its two endpoints, and ab times S without 1. Their ranges are disjoint. The first and last
+sets complement each other and the middle set is self-complementary. The sum is
+a+(ab-a)+ab(2a-1)=2a^2*b, giving an endpoint-containing representation of a^2*b.
+For a^2, use S without a and a times S without 1. The exponent-2 certificate thus gives
+exponent 4, after which repeated additions of 4 from 2, 3, 4 and 5 suffice.
 """
 
 from json import loads
@@ -31,7 +31,7 @@ DATA = Path(__file__).with_name("strong_powers_certificates.json")
 
 
 def check_base(n):
-    """在全部内部互补对上作精确子集和，核查原数强、且不极强。"""
+    """Use exact subset sums of internal pairs to verify that the base is strongly but not extremely strongly pseudoperfect."""
     reachable = 1
     for d in range(2, isqrt(n) + 1):
         if n % d == 0:
@@ -40,7 +40,7 @@ def check_base(n):
     strong_without_endpoints = (reachable >> (2 * n)) & 1
     strong_with_endpoints = (reachable >> (n - 1)) & 1
     if not strong_without_endpoints or strong_with_endpoints:
-        raise ValueError(f"底数 {n} 的检查结果与命题不符")
+        raise ValueError(f"Base {n} does not have the claimed representation properties")
 
 
 def check_certificate(n, k, representatives):
@@ -48,29 +48,29 @@ def check_certificate(n, k, representatives):
     selected = {1, value}
     for d in representatives:
         if type(d) is not int or d < 2 or d * d > value or value % d:
-            raise ValueError(f"{n}^{k} 的代表元 {d} 不是合格的内部因子")
+            raise ValueError(f"{n}^{k} has an invalid internal divisor representative {d}.")
         pair = {d, value // d}
         if not selected.isdisjoint(pair):
-            raise ValueError(f"{n}^{k} 的因子对 {pair} 重复")
+            raise ValueError(f"{n}^{k} has a repeated divisor pair {pair}.")
         selected.update(pair)
     if sum(selected) != 2 * value:
-        raise ValueError(f"{n}^{k} 的证书总和错误")
+        raise ValueError(f"{n}^{k} has an incorrect certificate sum")
     return len(representatives), len(selected), sum(selected)
 
 
 def main():
     data = loads(DATA.read_text(encoding="utf-8"))
     if set(data) != {str(n) for n in BASES}:
-        raise ValueError("证书中的底数不完整")
+        raise ValueError("The certificate contains an incomplete set of bases")
     for n in BASES:
         check_base(n)
-        print(f"{n} 强，所有表示均不含两端点")
+        print(f"{n} is strongly pseudoperfect and every representation omits the endpoints")
         blocks = data[str(n)]
         if set(blocks) != {str(k) for k in EXPONENTS}:
-            raise ValueError(f"底数 {n} 的指数不完整")
+            raise ValueError(f"Base {n} is missing an exponent")
         for k in EXPONENTS:
             pairs, count, total = check_certificate(n, k, blocks[str(k)])
-            print(f"  指数 {k}，内部代表 {pairs} 个，选取 {count} 个因子，总和 {total}")
+            print(f"  Exponent {k}, {pairs} internal representatives, {count} selected divisors, sum {total}")
 
 
 if __name__ == "__main__":

@@ -1,18 +1,18 @@
-# 用平方的一层约数填满所有幂次
+# A middle layer of divisors of the square gives representations of all powers
 
-设 `S` 是 `n>1` 的强伪完全表示，即它在 `d↦n/d` 下封闭且 `ΣS=2n`。以下给出 Wang–Zelinsky 第 21 问的一种充分判据。它只求一次与平方有关的子集和，然后显式写出全部正整数次幂的表示。[第 21 问原文](https://arxiv.org/html/2609.36068v3#Thmtheorem21)
+Let `S` be a strongly pseudoperfect representation of `n>1`, so it is closed under `d↦n/d` and satisfies `ΣS=2n`. The following sufficient criterion for Wang and Zelinsky's Question 21 requires one subset-sum calculation for the square. It then gives explicit representations of every positive power. [Question 21](https://arxiv.org/html/2609.36068v3#Thmtheorem21)
 
-## 适用于任意底数的构造
+## Construction for an arbitrary base
 
-令 `A={d∈S:d²<n}`，`A*={n/d:d∈A}`，`w=ΣA`。若 `√n∈S`，令 `z=√n`，否则令 `z=0`。于是 `ΣA*=2n−w−z`。只要存在一个集合 `C⊂Div(n²)` 满足
+Let `A={d∈S:d²<n}`, `A*={n/d:d∈A}` and `w=ΣA`. If `√n∈S` put `z=√n`, and otherwise put `z=0`. Thus `ΣA*=2n−w−z`. Suppose there exists a set `C⊂Div(n²)` such that
 
-1. 每个 `d∈C` 满足 `√n<d<n√n`，
-2. `C` 在 `d↦n²/d` 下封闭，
-3. `ΣC=w(n−1)−z`，
+1. every `d∈C` satisfies `√n<d<n√n`,
+2. `C` is closed under `d↦n²/d`,
+3. `ΣC=w(n−1)−z`.
 
-那么每个 `n^k` 都是强伪完全数。对于 `k≥1`，在首末两端分别取 `A` 和 `n^(k−1)A*`，其间取 `n^j C (0≤j≤k−2)`。若 `z>0`，还要取每个 `n^j z (0≤j≤k−1)`。
+Then every `n^k` is strongly pseudoperfect. For `k≥1` take `A` at the lower end and `n^(k−1)A*` at the upper end, with `n^j C (0≤j≤k−2)` in between. If `z>0`, also take each `n^j z (0≤j≤k−1)`.
 
-每个数都整除 `n^k`。中间集合分别位于开区间 `(n^j√n,n^(j+1)√n)`，首末集合分别在所有这些区间的左侧和右侧，额外的平方根倍数各占一个边界点。因此没有重复。互补映射 `d↦n^k/d` 交换首末集合，把第 `j` 个中间集合送到第 `k−2−j` 个，并把边界点 `n^j z` 送到 `n^(k−1−j)z`。其总和等于
+Every selected number divides `n^k`. The middle sets lie in the open intervals `(n^j√n,n^(j+1)√n)`. The first and last sets lie on opposite sides of all these intervals, and each extra multiple of the square root occupies a separate boundary point. Thus there is no repetition. Complementation `d↦n^k/d` exchanges the end sets, sends middle set `j` to middle set `k−2−j` and sends boundary point `n^j z` to `n^(k−1−j)z`. The total sum is
 
 ```
 w + n^(k−1)(2n−w−z)
@@ -20,34 +20,34 @@ w + n^(k−1)(2n−w−z)
   + z Σ_(j=0)^(k−1) n^j = 2n^k.
 ```
 
-等价地，只要 `n²` 有一个强表示，在 `d<√n` 的区域与 `S` 精确相同，并且边界点 `√n`（若存在）在两个表示里的取舍相同，就能从这个平方表示直接推出所有次幂。确实，在 `n²` 的互补作用下，大于 `n√n` 的所有点和上边界因而也都确定；余下的点自动组成上述 `C`。这没有假定任意原表示均可这样延拓。
+Equivalently, it suffices for `n²` to have a strong representation agreeing exactly with `S` in the region `d<√n` and making the same choice at the boundary point `√n`, when it exists. This square representation then yields representations of every power. Indeed, complementation for `n²` determines all points above `n√n` and the upper boundary. The remaining points form the set `C` above. The criterion leaves open whether every original representation admits such an extension.
 
-## 恰含一个素因子 p 的层可以精确看成原数的平方试验
+## An exact square test when the prime p occurs to the first power
 
-设 `n=mp`，p 是素数且 `p∤m`。令 `A` 是 `S` 中的全部不被 p 整除的数。`A⊂Div(m)`，且 `S=A∪{mp/d:d∈A}`。令 `r(A)=Σ_(d∈A) m/d`，有 `ΣA+p r(A)=2mp`，故存在整数 `c>0` 满足 `ΣA=cp, r(A)=2m−c`。
+Suppose `n=mp`, with p prime and `p∤m`. Let `A` contain precisely the members of `S` not divisible by p. Then `A⊂Div(m)` and `S=A∪{mp/d:d∈A}`. Putting `r(A)=Σ_(d∈A) m/d` gives `ΣA+p r(A)=2mp`, so there is an integer `c>0` with `ΣA=cp, r(A)=2m−c`.
 
-**命题。** 固定这样的原表示 `S`。下列两个条件等价；其中任一个成立，便能写出所有 `n^k` 的强表示。
+**Proposition.** Fix such an original representation `S`. The following conditions are equivalent. Either one gives strong representations of all `n^k`.
 
-1. `n²` 有一个强表示，其不被 p 整除的成员恰好是 A。
-2. `Div(m²)` 里有互补闭集 `B`，其和为 `c(n−1)`。
+1. `n²` has a strong representation with A as its set of members coprime to p.
+2. Among `Div(m²)` there is a complement-closed set `B` of sum `c(n−1)`.
 
-若平方表示已有，p 进赋值为 2 的成员由 A 唯一确定为 `n²/A`。余下各项可写为 `pB`，互补作用对应 `b↦m²/b`。所有已定项的和为 `cp+n·p(2m−c)`，因此 `ΣB=c(n−1)`。反向以及所有更高次幂，用如下统一公式即可：
+In a square representation the members of p-adic valuation 2 are uniquely determined by A as `n²/A`. The remaining members have the form `pB`, with complementation corresponding to `b↦m²/b`. The already prescribed terms have sum `cp+n·p(2m−c)`, hence `ΣB=c(n−1)`. The converse, and every higher power, follow from the same formula.
 
 ```
 A ∪ {n^k/d : d∈A} ∪ ⋃_(j=0)^(k−2) p n^j B.
 ```
 
-首末层的 p 进赋值分别为 0 和 k，中间层的赋值分别为 `1,…,k−1`，故互不重合；所有项均为 `n^k` 的约数。互补性由 B 的闭合而来，总和是
+The end layers have p-adic valuations 0 and k, and the middle layers have valuations `1,…,k−1`, so they are disjoint. Every term divides `n^k`. Closure of B gives closure of the full set, whose sum is
 
 ```
 cp + p^k m^(k−1)(2m−c) + pc(n−1) Σ_(j=0)^(k−2) n^j = 2n^k.
 ```
 
-这允许在 `n²` 的 p 进中间层取任意 `m²` 的约数，是从原数各层仅取 `Div(n)` 的方法所没有的自由度。当 `p>m` 且 `A⊂Div(m)` 时，上述构造也满足第一节中的实数区间条件。
+In the middle p-adic layer of `n²` this permits arbitrary divisors of `m²`. Selecting only `Div(n)` in layers based on the original number would miss this freedom. When `p>m` and `A⊂Div(m)` the construction also meets the interval conditions of the first section.
 
-### 三个具体底数
+### Three explicit bases
 
-每行由 `Div(m)∖({1}∪R)` 给出 A。由全部 `Div(m²)` 舍去表中 L 指出的互补轨道来给出 B，也就是每个 `d∈L` 同时舍去 `d,m²/d`。三行均有 `c=1`：
+In each row `Div(m)∖({1}∪R)` specifies A. To obtain B start with all `Div(m²)` and delete the complementary orbits indexed by L. Thus for each `d∈L` remove both members of the pair `d,m²/d`. All three rows have `c=1`.
 
 | m | p | R | L | `ΣDiv(m²)` | `ΣB` |
 |---:|---:|---|---|---:|---:|
@@ -55,7 +55,7 @@ cp + p^k m^(k−1)(2m−c) + pc(n−1) Σ_(j=0)^(k−2) n^j = 2n^k.
 | 360 | 1087 | 10,12,24,36 | 3,8,15,18,24,30 | 476377 | 391319 |
 | 420 | 1231 | 7,21,84 | 2,4,6,12,18,20 | 712101 | 517019 |
 
-下面可直接运行的 Python 代码核对每个一次见证、平方内层及总和，并在前八个指数逐个构造集合。
+The following executable Python code checks the representations for the original bases, the inner layer of each square and the sums. It also constructs the actual sets for the first eight exponents.
 
 ```python
 from math import isqrt
@@ -84,4 +84,4 @@ for m, p, R, L in cases:
         assert {N//d for d in S} == S and sum(S) == 2*N
 ```
 
-第 21 问的一般情形仍未解决。任意底数的平方表示是否总能保留一个原表示的指定区域，目前没有证明。
+Question 21 remains open in general. It is unknown here whether the square of an arbitrary base always has a representation preserving the prescribed region of some original representation.

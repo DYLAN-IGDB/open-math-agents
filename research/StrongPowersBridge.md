@@ -1,25 +1,25 @@
-# 从原数的因子直接构造所有幂的强伪完全表示
+# Strongly pseudoperfect representations of all powers from divisors of the base
 
-记 `P(n)={d:d|n,1<d<n}`，对 U⊂P(n) 写 `U*= {n/d:d∈U}`，`s(U)=Σ U`。n 的无端点强表示满足 `S=S*, s(S)=2n`；极强表示的内部部分满足 `T=T*, s(T)=n−1`，加回 1 与 n 即得完整表示。Wang 与 Zelinsky 的第 21 问询问每个强伪完全数的所有正整数幂是否仍强。其定理 5 和 12 已处理含端点的表示。[Wang–Zelinsky 原文](https://arxiv.org/html/2609.36068v3#S4)
+Write `P(n)={d:d|n,1<d<n}`. For U⊂P(n) put `U*= {n/d:d∈U}` and `s(U)=Σ U`. An endpoint-free strong representation of n satisfies `S=S*, s(S)=2n`. The internal part of an extremely strong representation satisfies `T=T*, s(T)=n−1`, and adjoining 1 and n recovers the full representation. Wang and Zelinsky's Question 21 asks whether every positive power of every strongly pseudoperfect number is strongly pseudoperfect. Their Theorems 5 and 12 treat representations containing the endpoints. [Wang and Zelinsky](https://arxiv.org/html/2609.36068v3#S4)
 
-## 一个证书覆盖所有正整数幂
+## One certificate for every positive power
 
-**命题。** 设 n 自身已知为强伪完全数。若原数 n 的内部因子集里存在 U、V，以及整数 c≥1 和 e∈{0,1}，满足
+**Proposition.** Suppose n is strongly pseudoperfect. Assume its internal divisors contain sets U and V, and that integers c≥1 and e∈{0,1} satisfy
 
 ```
 s(U)=cn,       s(U*)=2n−c−e,       V=V*,       s(V)=c(n−1)−e,
 ```
 
-则对每个 k≥2，nᵏ 都有一个不使用 1 和 nᵏ 的强表示。
+Then for every k≥2 the number nᵏ has a strong representation omitting 1 and nᵏ.
 
-所取的因子是
+Select the following divisors.
 
 ```
-U，n^(k−1) U*，所有 n^j V（1≤j≤k−2），
-以及当 e=1 时的 n^j（1≤j≤k−1）。
+U, n^(k−1) U*, and every n^j V for 1≤j≤k−2,
+together with n^j for 1≤j≤k−1 when e=1.
 ```
 
-开区间 `(n^j,n^(j+1))` 将各层分开，格点又与所有开区间不交。首末层互补，中间层和格点也在互补后保持。k=2 时中间 V 层为空。总和为
+The open intervals `(n^j,n^(j+1))` separate the layers, and the boundary points lie outside them. The end layers are complementary, and complementation preserves the union of the middle layers and the set of boundary points. For k=2 the middle V layers are empty. The total is
 
 ```
 cn + (2n−c−e)n^(k−1)
@@ -27,79 +27,79 @@ cn + (2n−c−e)n^(k−1)
    + eΣ_(j=1)^(k−1) n^j = 2n^k.
 ```
 
-这个条件直接检验原数因子，不需要对 n² 或任何更大整数作子集和搜索。一般的无端点表示是否总能导出 U、V，目前没有证明。
+The criterion tests only divisors of the base, with no subset-sum search for n² or larger numbers. Whether an arbitrary endpoint-free representation always produces U and V remains open.
 
-### 原见证上的局部替换
+### A local replacement in a given representation
 
-设 S=S* 是既有的无端点强表示，R⊂S，Q⊂P(n)∖S，并要求 R、R*、Q、Q* 这四个集合两两不交。如果
+Let S=S* be an endpoint-free strong representation. Take R⊂S and Q⊂P(n)∖S with R, R*, Q and Q* pairwise disjoint. Suppose
 
 ```
 Σ_(r∈R) 1/r = Σ_(q∈Q) 1/q,        δ=s(R)−s(Q)∈{2,3},
 ```
 
-先把 S 中的 R* 换成 Q*，得到 U；再把 R 换成 Q，得到 V。则 U 的和保持 2n，U* 的和与 V 的和均为 2n−δ。上面的命题适用，取 c=2、e=δ−2。下列两个可直接检查的替换都可使用，前提是所列数整除 n 且满足上述成员与不交条件。
+First replace R* by Q* in S to obtain U, then replace R by Q to obtain V. The sum of U remains 2n, while both U* and V sum to 2n−δ. The proposition applies with c=2 and e=δ−2. The two replacements below work whenever the listed numbers divide n and satisfy the stated membership and disjointness conditions.
 
-| R | Q | 两侧倒数和 | δ |
+| R | Q | Common reciprocal sum | δ |
 |---|---|---:|---:|
 | {9,18} | {10,15} | 1/6 | 2 |
 | {10,20} | {12,15} | 3/20 | 3 |
 
-### 三个非极强底数的短证书
+### Short certificates for three bases without an extremely strong representation
 
-设 `n=mp`，p 为不整除 m 的素数。记 `D_m={d:d|m,d>1}`，并记 `r(A)=Σ_(d∈A) m/d`。对下表中的每行，从 `D_m` 删去列出的元素得到 A、B。表末两列可直接逐项求和。
+Suppose `n=mp`, where p is a prime not dividing m. Write `D_m={d:d|m,d>1}` and `r(A)=Σ_(d∈A) m/d`. For each row of the table obtain A and B by deleting the listed elements from `D_m`. Direct addition gives the last two columns.
 
-| m | p | c | e | 从 A 删去 | 从 B 删去 | (s(A),r(A)) | (s(B),r(B)) |
+| m | p | c | e | Deleted to obtain A | Deleted to obtain B | (s(A),r(A)) | (s(B),r(B)) |
 |---:|---:|---:|---:|---|---|---|---|
 | 240 | 683 | 1 | 1 | 12,48 | 3,4,6,8,10,15,16 | (683,479) | (681,239) |
 | 360 | 1087 | 2 | 0 | 10,12,24,36 | 9,15,20,40 | (1087,719) | (1085,719) |
 | 420 | 1231 | 2 | 1 | 7,21,84 | 12,15,28,60 | (1231,839) | (1228,839) |
 
-三行统一满足
+All three rows satisfy
 
 ```
 s(A)=p,            r(A)=2m−1,
 s(B)=p−c−e,        r(B)=cm−1.
 ```
 
-原数的无端点见证为 `S=A∪{pm/d:d∈A}`。取
-`U=A∪{pm/d:d∈B}`，`V=B∪{pm/d:d∈B}`。不含 p 的层和含 p 的层不交，且没有端点。代入上面四个等式，立即得到命题的三项数值条件。由此对 n=163920、391320、517020 的所有正整数幂得到直接的无端点表示。先前的 n²、n³、n⁵ 证书已给出所有 k≥2 的含端点表示。本构造另外给出各幂的无端点表示，每个底数只用一份与指数无关的原数因子证书。
+The base has the endpoint-free representation `S=A∪{pm/d:d∈A}`. Take
+`U=A∪{pm/d:d∈B}` and `V=B∪{pm/d:d∈B}`. The layers divisible by p and coprime to p are disjoint, and neither includes an endpoint. Substitution of the four identities gives the three numerical conditions in the proposition. This constructs endpoint-free representations of every positive power of 163920, 391320 and 517020. Earlier certificates for n², n³ and n⁵ give representations containing the endpoints for every k≥2. Here a single certificate involving divisors of the base, independent of the exponent, also gives endpoint-free representations of the powers.
 
-## 极强表示可用的不对称条件
+## An asymmetric condition for extremely strong representations
 
-若某内部 U 满足 `s(U)=s(U*)=n−1`，不要求 U 自身互补闭合，则 `U∪nU*` 是 n² 的极强内部证书。对任何已知极强的 b 及其内部见证 `T_b`，集合 `U∪nT_b∪nbU*` 是 n²b 的极强内部证书。因此再知道 n³ 极强就足以推出所有 k≥2 的 nᵏ 极强。此条件比 n 本身极强更宽，例如 n=168 可取 `U={2,3,12,24,42,84}`，两和同为 167；其内部互补对权重为 86、59、46、34、31、29、26，子集和中没有 167 或 336。
+Suppose an internal set U satisfies `s(U)=s(U*)=n−1`, without requiring U to be complement-closed. Then `U∪nU*` is an internal certificate for an extremely strong representation of n². For any extremely strongly pseudoperfect b with internal witness `T_b`, the set `U∪nT_b∪nbU*` is such an internal certificate for n²b. Consequently, if n³ is also extremely strongly pseudoperfect, every nᵏ for k≥2 has this property. The condition can hold even if n is not extremely strongly pseudoperfect. For n=168 take `U={2,3,12,24,42,84}`. Both sums are 167. Its internal complementary pairs have weights 86, 59, 46, 34, 31, 29 and 26, whose subset sums include neither 167 nor 336.
 
-若 `n=mp, p∤m, σ(m)<2p−1`，且 p 为素数，这个条件反过来已经迫使 n 极强。拆 `U=A∪pB`，其中 A、B 是 m 的约数，`1∉A, m∉B`。从两个总和可知 `s(A)≡r(B)≡−1 mod p` 且都小于 `2p−1`，故两者均等于 p−1，并有 `r(A)=m−1`。于是 `A∪{pm/d:d∈A}` 互补且和为 n−1。这解释了为何上表三例应使用无端点提升。
+Conversely, when `n=mp, p∤m, σ(m)<2p−1` and p is prime, this condition already forces n to be extremely strongly pseudoperfect. Write `U=A∪pB`, with A and B consisting of divisors of m and `1∉A, m∉B`. The two sums imply `s(A)≡r(B)≡−1 mod p`. Both quantities are below `2p−1`, so both equal p−1, and `r(A)=m−1`. Thus `A∪{pm/d:d∈A}` is complement-closed of sum n−1. This explains the endpoint-free lift for the three bases in the table.
 
-## 原数全部因子的分层模型可对任意幂次作有限判定
+## A finite test for all exponents in layers using every divisor of the base
 
-固定 n。在第 j 层允许任意 `n^j U_j`，其中 `U_j⊂P(n)`，并可选择内部格点。设 `ε_j∈{0,1}` 表示是否选择格点 nʲ，且 `ε₀=ε_k=0`。整体互补相当于 `U_(k−1−j)=U_j*` 和 `ε_j=ε_(k−j)`。无端点强目标令 g=0、终端进位 z=2；极强内部目标令 g=n−1、终端进位 z=0。普通逐位进位 `h_j` 满足
+Fix n. Layer j may contain any `n^j U_j` with `U_j⊂P(n)`, and internal boundary points may also be selected. Let `ε_j∈{0,1}` record the selection of the point nʲ, with `ε₀=ε_k=0`. Global complementation means `U_(k−1−j)=U_j*` and `ε_j=ε_(k−j)`. For an endpoint-free strong target use digit g=0 and terminal carry z=2. For the internal part of an extremely strong target use g=n−1 and z=0. The usual digit carries `h_j` satisfy
 
 ```
 h₀=0,   h_k=z,   s(U_j)+h_j+ε_j = g+n h_(j+1).
 ```
 
-设 `M=s(P(n))`，则进位不超过 `b=max(2,floor((M+1)/(n−1)))`，因为入进位不大于 b 时，`M+1+b<(b+1)n`。从两端同步向内推进，状态为 `(l,r,e)=(h_j,h_(k−j),ε_j)`，初态是 `(0,z,0)`。存在从 `(l,r,e)` 到 `(a,b',f)` 的边，当且仅当某个 `U⊂P(n)` 满足
+Put `M=s(P(n))`. Every carry is bounded by `b=max(2,floor((M+1)/(n−1)))`, since an incoming carry at most b gives `M+1+b<(b+1)n`. Read layers simultaneously from both ends in state `(l,r,e)=(h_j,h_(k−j),ε_j)`, starting from `(0,z,0)`. There is an edge from `(l,r,e)` to `(a,b',f)` precisely when some `U⊂P(n)` satisfies
 
 ```
 s(U)=g+na−l−e,         s(U*)=g+nr−b'−f.
 ```
 
-推进 j 步后，长度 2j 可以收束当且仅当可达状态中有 `l=r`。长度 2j+1 可以收束当且仅当某个可达状态有内部互补闭集 V 满足 `s(V)=g+nr−l−e`。这是所选分层模型内的等价条件：从见证读取各层即得到路径，而每条路径选择相应 U、镜像补上 U*，最后在中心按上述方式收束即可恢复见证。状态只有 `2(b+1)²` 个，可达状态集合的序列重复后必永远循环。故对固定 n，不论 k 多大，分层见证能覆盖哪些指数都可作一次有限判定。没有通过的指数也可能有使用层外因子的其他见证。
+After j steps, length 2j can close precisely when a reachable state has `l=r`. Length 2j+1 can close precisely when a reachable state admits an internal complement-closed set V with `s(V)=g+nr−l−e`. These conditions characterize the chosen layered model. Each representation supplies a path by reading its layers. Conversely, select U for each edge, reflect it as U* on the other side and close the center as above to recover a representation. There are only `2(b+1)²` states, and once a reachable set repeats, the sequence cycles forever. Thus a single finite calculation determines every exponent admitting a layered representation for fixed n. An exponent that fails the test might still use divisors outside these layers.
 
-## 原见证各层不足的严格障碍
+## Why layers of one fixed representation cannot suffice
 
-若只允许从一个指定无端点见证 S 的平移 `n^j S, 0≤j<k` 和内部格点 `n,…,n^(k−1)` 中挑选，即使每层都可以独立取 S 的任意子集，再要求整体互补，也不可能在 k≥2 时得到无端点强表示。
+Suppose the only permissible divisors come from the scalings `n^j S, 0≤j<k` of one specified endpoint-free representation S and the internal boundary points `n,…,n^(k−1)`. Even if each layer independently supplies an arbitrary subset of S subject only to global complementation, no endpoint-free strong representation exists in this model for k≥2.
 
-证明如下。每层原始数位和至多 2n，再加一个格点位。以 n 为基处理进位，进位总不超过 2（无端点强底数必 n≥4）。若底层子集为 W，最高层必取其互补 `W*`。底层没有格点 1，所以 `s(W)∈{0,n,2n}`。W 为空时最高层也空，无法给出最高进位 2。若 `s(W)=2n`，W=S，单最高层已经贡献 2nᵏ，底层仍正。若 `s(W)=n`，最高层需满足 `2n−s(W*)≤3`，因为该层万一有格点只能贡献 1，来自下一低位的进位最多 2。这迫使 `S∖W*` 至多是单个 2 或 3（也可能空）。取互补后，底层从 2n 中至多删掉一个 `n/2` 或 `n/3`，不可能恰余 n。
+Indeed, the raw digit sum in each layer is at most 2n, plus one possible boundary digit. The carries in base n are at most 2, since any endpoint-free strong base has n≥4. If the bottom subset is W, the top must use `W*`. The bottom has no boundary point 1, so `s(W)∈{0,n,2n}`. If W is empty, the top is empty and cannot produce terminal carry 2. If `s(W)=2n`, then W=S and the top layer alone contributes 2nᵏ despite a positive contribution from the bottom. If `s(W)=n`, the top must satisfy `2n−s(W*)≤3`, since a boundary digit adds at most 1 and the incoming carry at most 2. Thus `S∖W*` is empty or consists of the single member 2 or 3. Complementing back shows that the bottom removes from 2n at most one of `n/2` and `n/3`. Its sum cannot be n.
 
-一个具体见证还把同层模型的极强提升一同排除。取 `m=30240=2⁵·3³·5·7`，`σ(m)=4m`，令 `n=4m, S={2d:d|m}`。S 是全偶数的无端点强见证。它的各层和内部格点全偶，不能组成极强所需的奇数和 nᵏ−1。第 21 问允许使用 nᵏ 的一切因子，故这个例子仅否定固定见证分层的普适性。
+One example also rules out an extremely strong lift using those layers. Take `m=30240=2⁵·3³·5·7` and `σ(m)=4m`, and put `n=4m, S={2d:d|m}`. All members of the endpoint-free strong representation S are even. Every layer and every internal boundary point is even, so they cannot give the odd internal target nᵏ−1. Question 21 permits all divisors of nᵏ. This example rules out only the generality of using layers of one fixed representation.
 
-最后，对于上表的三个非极强底数，即使允许每层使用所有 P(n)，仍不足以得到任何 k≥2 的极强证书。三者均满足 `σ(n)≤4n−5` 和 `σ(m)<2p−4`。因此每层的和不超过 `3n−6`；加入格点和此前不超过 2 的进位后仍小于 3n。极强目标 nᵏ−1 的每个数位为 n−1。最底层 U 满足 `s(U)=qn−1`；其互补的最高层 `s(U*)=n−t`，其中 `1≤t≤4`。拆 `U=A∪pB` 后有 `s(A)≡−1 mod p, r(B)≡−t mod p`，结合 `σ(m)<2p−4` 便分别得 `s(A)=p−1, r(B)=p−t`。最高层等式给出 `r(A)=m−1`，这又会使 n 极强，矛盾。换言之，上述无端点全幂公式可以只使用原数内部因子的平移，而极强表示必用额外因子。
+For the three bases in the preceding table, even allowing all of P(n) in each layer gives no extremely strong certificate for any k≥2. All three satisfy `σ(n)≤4n−5` and `σ(m)<2p−4`. Thus the raw layer sum is at most `3n−6`, and adding a boundary digit and an incoming carry of at most 2 still gives less than 3n. Every digit of the extremely strong target nᵏ−1 is n−1. At the bottom, U satisfies `s(U)=qn−1`. Its complement at the top satisfies `s(U*)=n−t` with `1≤t≤4`. Decomposing `U=A∪pB` gives `s(A)≡−1 mod p, r(B)≡−t mod p`, which, by `σ(m)<2p−4`, gives `s(A)=p−1, r(B)=p−t` respectively. The top equation then gives `r(A)=m−1`, forcing n to be extremely strongly pseudoperfect, a contradiction. Thus the endpoint-free all-powers formula can use only scaled internal divisors of the base, whereas an extremely strong representation for these examples requires additional divisors.
 
-### 奇底数的一般限制
+### A general restriction for odd bases
 
-设 n 为奇强伪完全数且 `σ(n)≤4n−5`。若奇数 k≥3 的 nᵏ 在上述全部原数因子的分层模型内有无端点强见证，则 n 自身已经极强。该断言对所有这样的奇数条件成立，不依赖已列举的底数。
+Suppose n is odd and strongly pseudoperfect, with `σ(n)≤4n−5`. If for odd k≥3 the power nᵏ has an endpoint-free representation in the layered model using all original divisors, then n itself is extremely strongly pseudoperfect. This holds for every odd base meeting the hypotheses.
 
-由论文命题 3，奇强 n 满足 `n≡1 mod 4`。于是每个因子 d 都满足 `d≡n/d mod 4`，因为奇数的平方模 4 等于 1。在双端进位条件中 `s(U)≡s(U*) mod 4`，所以状态的不变量为 `l+r+e≡2 mod 4`，右端来自无端点初态 `(0,2,0)`。此处所有进位都不超过 2。
+By Proposition 3 of the paper an odd strongly pseudoperfect n satisfies `n≡1 mod 4`. Every divisor d therefore satisfies `d≡n/d mod 4`, since the square of an odd integer is 1 modulo 4. In the two-sided carry equations `s(U)≡s(U*) mod 4`, so the state invariant is `l+r+e≡2 mod 4`, with its right side determined by the initial endpoint-free state `(0,2,0)`. All carries here are at most 2.
 
-离开初态后低进位必为正：若为零，底层 U 为空，顶层 U* 也空，便无法得到 2 的终端进位。其后由 `na−l−e≥0` 归纳，低进位一直为正。奇次中心若有高进位 r=0，则所需闭集的和为 `nr−l−e<0`，不可能。中心状态遂满足 `1≤l,r≤2`、`e∈{0,1}`，且三者之和模 4 为 2。唯一可能是 `(1,1,0)`。此时中心的互补闭集 V 必须恰有 `s(V)=n−1`，从而 n 极强。
+After the initial state the low carry must be positive. A zero carry would force the bottom U and the top U* to be empty, making terminal carry 2 impossible. Condition `na−l−e≥0` then shows inductively that the low carry remains positive. At an odd center a high carry r=0 would require a closed set of sum `nr−l−e<0`, which is impossible. The central state must satisfy `1≤l,r≤2` and `e∈{0,1}`, with their three entries summing to 2 modulo 4. The only possibility is `(1,1,0)`. Its central complement-closed set V has `s(V)=n−1`, giving an extremely strong representation of n.

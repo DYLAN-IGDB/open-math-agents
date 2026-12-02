@@ -1,80 +1,41 @@
-# 三点区间覆盖中的长同余类
+# Long residue classes in a three-hit interval cover
 
-在 `[1,n]` 上，模数均大于 1 且互不相同，所选每个同余类取其在区间内的全部点，要求各类组成分划、每类至少含三点。称恰有三点的类为三点类，至少四点的类为长类。Myerson、Poon、Simpson 询问这样的分划是否存在。[原作者发表的题面](https://westcoastnumbertheory.org/wp-content/uploads/2017/09/wcnt-problems-2006.pdf#page=4) · [Myerson 的重述](https://mathoverflow.net/a/499017)
+Consider a partition of $[1,n]\cap\mathbb Z$ by complete residue classes restricted to the interval, of distinct moduli greater than 1, each containing at least three points. A triple has exactly three points; a long class has at least four. **Theorem.** For any fixed prime $p$, the moduli of the long classes cannot all be powers of $p$. In particular there must be a long class, and the long moduli collectively have at least two different prime divisors. This applies to every length and does not require modulus 4. [Original conference question](https://westcoastnumbertheory.org/wp-content/uploads/2017/09/wcnt-problems-2006.pdf#page=4) · [Myerson's restatement](https://mathoverflow.net/a/499017)
 
-**定理。** 对任意固定素数 p，不存在所有长类模数都为 p 的幂的上述分划。这包括没有长类的情形。因此在任何可能的分划里，所有长类模数的素因子合起来至少有两种。定理并不要求使用模数 4。下面的排除涵盖全部 n，证明中的有限部分可用本地标准库程序在数秒内复核。
+## A quadratic moment on three equal layers
 
-## 三等分的二次矩
+Set $h=\lceil n/3\rceil$. Pad $n=3h-1$ with one dummy point on the right, and $n=3h-2$ with one at each end. Split the padded interval into thirds with local coordinate $j=0,\ldots,h-1$. For any complete triple $a,b=a+d,c=a+2d$, completeness gives $a-d\le0$ and $a+3d\ge n+1$. Therefore
+$$
+ a\le\lfloor n/3\rfloor,\quad \lceil n/3\rceil+1\le b\le\lfloor2n/3\rfloor,\quad c\ge\lceil2n/3\rceil+1.
+$$
+For example $a\le d$ gives $3a\le c\le n$, while $b+2d\ge n+1$ and $d\le b-1$ give $3b\ge n+3$; reflect for the other bounds. Thus the triple has one point per layer, at local coordinates $u,u+d-h,u+2(d-h)$.
 
-令 `h=ceil(n/3)`。若 n=3h，原区间依次分成三段，每段 h 点。若 n=3h−1，右端补一个虚点；若 n=3h−2，左右各补一个虚点。补完后的三段均以 `j=0,…,h−1` 作为段内坐标。
+Set $g(j)=j(h-1-j)$, $G=\lfloor(h-1)^2/4\rfloor$. Give the layers respective weights $g,-2g,g$. Dummy endpoints have weight zero, so the total physical weight vanishes. Each triple contributes $-2(d-h)^2$. For a complete class let $S_i$ be its sum of $g$ on layer $i$. The sets $g(j)\ge y$ for $1\le y\le G$ are intervals of identical length across layers. Their counts in the class differ by at most one, and dummy points contribute nothing. Summing over $y$ yields $|S_i-S_j|\le G$. A long class therefore contributes at most $2G$.
 
-对完整的三点类 `a,b=a+d,c=a+2d`，由 `a−d≤0`、`a+3d≥n+1` 和 `1≤a<c≤n`，可得
+If there are $t$ triples and $s$ long classes then
+$$
+ \sum_{\rm triples}(d-h)^2\le sG,\qquad t(t^2-1)\le12sG.
+$$
+Indeed centering at the mean only reduces the sum of squares, and sorted distinct steps have pairwise differences at least $j-i$. Their variance sum is at least $\sum_{i<j}(j-i)^2/t=t(t^2-1)/12$ for $t>0$.
 
-```
-a ≤ floor(n/3),
-ceil(n/3)+1 ≤ b ≤ floor(2n/3),
-c ≥ ceil(2n/3)+1.
-```
+## Reduction and large lengths
 
-例如 `a≤d` 给 `3a≤a+2d≤n`，而 `b+2d≥n+1` 与 `d≤b−1` 给 `3b≥n+3`；另一侧由对称性得到。按上述补位，每个三点类恰好在三段各占一点，其段内坐标依次是 `u,u+(d−h),u+2(d−h)`。
+Take a shortest counterexample for this fixed $p$. If a row has modulus $\ell=2$ or 3, every other modulus must be divisible by $\ell$: otherwise its first $\ell$ hits would meet that row. Restrict to a different residue modulo $\ell$ and rescale. It is nonempty since $n\ge2\ell+1$, and every retained class keeps all its hits, with distinct reduced modulus exceeding 1. If $\ell=p$ the long moduli remain powers of $p$; if $\ell\ne p$ there were no long classes. This contradicts minimality. Hence all moduli are at least 4. Lengths $n\le3$ are impossible.
 
-在每段定义 `g(j)=j(h−1−j)`，其最大值为 `G=floor((h−1)²/4)`。在三段依次赋权 `g,−2g,g`。整个物理区间的总权为零，因为每个虚点都在首尾，权重恰为零。一个三点类的权重恒为 `−2(d−h)²`。
+A triple has $n/4<d\le(n-1)/2$ since residue counts are floors or ceilings of $n/d$. Hence $t\le(n+1)/4$ and long classes cover at least $(n-3)/4$ points. If $s=0$ this already fails. For $p\ge7,s=1$, at least four hits require $n\ge22$ and the single class covers at most $(n+6)/7<(n-3)/4$. For $p\ge7,s\ge2$, the largest modulus is at least $7^s$, so $n\ge3\cdot7^s+1\ge24s$. All long classes cover at most $n/6+s\le5n/24<(n-3)/4$.
 
-对任意完整同余类，记其在三段的 g 和为 `S₀,S₁,S₂`。对于每个整数阈值 `1≤y≤G`，段内集合 `{j:g(j)≥y}` 是连续区间。三段中这样的区间长度相同，所以一个完整同余类在任意两段阈值区间的命中数至多相差 1。将阈值求和，得到 `|Sᵢ−Sⱼ|≤G`。即使虚点是该同余类的成员，也不影响任何正阈值。因此单个长类的总权 `S₀+S₂−2S₁≤2G`。
+For $p=2,3,5$, the available long steps begin at 4, 9, 5 respectively, with reciprocal sum at most $1/2$; $s\le\log_2 n$. Thus $3t\ge n/2-s$. When $n\ge4096$, $\log_2 n\le n/256$ by monotonicity of $n/\log_2n$, giving $t\ge n/8$ and $t\ge2$. Now
+$$
+ t(t^2-1)\ge3t^3/4\ge3n^3/2048,\qquad 12sG<sn^2/3\le n^3/768,
+$$
+contradicting the moment bound.
 
-若有 t 个三点类、s 个长类，分划的总权为零便给出
+## Finite certificate and periodic constructions
 
-```
-Σ_(三点类的模数 d) (d−h)² ≤ sG,
-t(t²−1) ≤ 12sG.
-```
+For $3\le n\le4095$, enumerate $d=p^j\ge4$ with $3d<n$ and complete residues hitting at least four points. Sum the largest available counts per modulus to get an upper bound $C$ on long hits. Independently sum the largest available weights per modulus (including the option 0) to get $W$. Put $t_0=\max(0,\lceil(n-C)/3\rceil)$. The test $t_0(t_0^2-1)>6W$ excludes all lengths except $3,13,25,26$ for $p=2$, and 3 for $p=3,5$. For these lengths enumerate all disjoint long-class selections and all triples in the uncovered points with unused moduli. No selection leaves a multiple of three points, covers each with some candidate triple, and has at least one available distinct modulus per three remaining points simultaneously. This finishes the theorem without any external search bound. [Standalone certificate](./mps_three_layers.py)
 
-第二式使用模数互异：把 d 排成递增序列，将均方距的中心从 h 移到平均数后只会减小。成对差平方的求和公式给出 `Σ(d−平均数)²≥(1/t)Σ_(i<j)(j−i)²=t(t²−1)/12`。t=0 时第二式直接成立。
+More generally fix a periodic family of globally disjoint long classes with moduli dividing $P$, and try to complete it by distinct triples. For $n=3h$ with $P\mid h$ the holes have identical coordinates in each layer, so their total weight is zero and every completing triple has $d=h$. At most one is allowed. One hole per layer forces $h=P$ with one hole per period, whose residue modulo $P$ would complete a distinct finite exact cover of all integers. Zero holes already give such a cover. Both are impossible: evaluate the partition generating function for a common period at a primitive root of order the largest modulus. Only the largest-modulus term is nonzero while the full interval sum is zero.
 
-## 降模为何保留这次的附加条件
+Even for $P\nmid h$ a fixed family permits only finitely many lengths. Write $h=qP+v$ and fix $v$ and the padding convention. Let $H$ be the periodic hole indicator, nonempty by the root-of-unity argument. Equality of the three hole counts depends only on $v$; their common value, if equal, is $t=q\sum H+\text{constant}$, with the sum over a period. In a triple the local coordinates satisfy $u+w=2v'$, so the hole-coordinate sums must too. The squared-coordinate difference $D_2=\sum u^2+\sum w^2-2\sum(v')^2$ must satisfy $6D_2\ge t(t^2-1)$. Summing by periods makes the first-moment difference at most linear in $q$ and $D_2$ at most quadratic (equal densities cancel the cubic term). Thus $t(t^2-1)-6D_2$ is eventually positive, excluding all sufficiently large lengths in each residue class.
 
-固定 p，反设有例，取**在这个固定 p 的家族中**长度最小的一例。若有模数 `ℓ=2` 或 3，任何与 ℓ 互素的其他步长，因为连续至少 ℓ 次命中，会遍历所有模 ℓ 余数而与该类冲突。故所有模数均为 ℓ 的倍数。选一条没有被原来模 ℓ 类占据的余数轨道，取该轨道上的点并除 ℓ、平移为整数区间。每个保留的类原先就完全落在这条轨道，所以它的命中数不变，模数除以 ℓ 后仍互异且大于 1。轨道非空，因为原模 ℓ 类至少有三点，区间长度至少 `2ℓ+1`；所选轨道既然被覆盖，缩小后也必至少有三点。
-
-- 若 `ℓ=p`，每个保留长类的新模数仍是 p 的正整数幂。唯一可能变成 1 的步长 ℓ 已由选轨道排除。
-- 若 `ℓ≠p`，原系统根本不可能有长类，因为每个模数都被 ℓ 整除，而 p 的幂不被 ℓ 整除。降模后仍没有长类，附加条件真空成立。
-
-这同最短性矛盾。故以下只需处理模数均至少为 4 的系统。n=1、2 不能有三点类或长类，n=3 时单独覆盖三点只能用被禁止的模数 1。
-
-## 大区间与大素数
-
-凡恰三点的步长均满足 `n/4<d≤(n−1)/2`。这是因为每个余类的命中数是 `floor(n/d)` 或 `ceil(n/d)`。所以 `t≤floor((n−1)/2)−floor(n/4)≤(n+1)/4`，长类合计必须覆盖至少 `(n−3)/4` 个点。若 s=0，随即得到 n≤3，已排除。
-
-先设 p≥7。若 s=1，唯一的长类至多覆盖 `ceil(n/7)≤(n+6)/7` 点。四点要求 n≥22，而 `(n+6)/7<(n−3)/4` 在此范围成立。若 s≥2，最大的长类模数至少为 `7^s`，故 `n≥3·7^s+1≥24s`。所有长类至多合计覆盖 `nΣ_(j≥1)7^(−j)+s≤n/6+n/24=5n/24<(n−3)/4` 点，仍矛盾。
-
-余下 `p=2,3,5`。长类的步长不含 2、3，故其倒数和最多为 1/2：对应 p=2 时是从 4 开始的几何级数；p=3 时从 9 开始；p=5 时从 5 开始。同时 `s≤log₂n`。长类合计覆盖至多 `n/2+s` 个点，因此 `3t≥n/2−s`。
-
-当 `n≥4096`，有 `log₂n≤n/256`（在 4096 处成立，`n/log₂n` 此后递增）。从而 `t≥n/8` 且 t≥2。于是
-
-```
-t(t²−1) ≥ 3t³/4 ≥ 3n³/2048,
-12sG < s n²/3 ≤ n³/768.
-```
-
-前者大于后者，与二次矩不等式矛盾。全长度问题现在只剩 `3≤n≤4095` 的有限核验。
-
-## 有限证书
-
-对每个 n 及 p，列出所有 `d=p^j≥4` 且 `3d<n` 的模数。对同一 d，仅保留至少四点的余类。把各模数分别能覆盖的最大点数相加，得到长类覆盖上界 C；把各模数分别能提供的最大二次权（也允许不取，权为零）相加，得上界 W。二者即使不能同时实现也都是有效的上界。令 `t₀=max(0,ceil((n−C)/3))`。若 `t₀(t₀²−1)>6W`，由三点类的精确权重和不同步长的方差下界即可排除。第一关的全部幸存长度为
-
-| p | 区间 `3≤n≤4095` 内的幸存长度 |
-|---:|---|
-| 2 | 3、13、25、26 |
-| 3 | 3 |
-| 5 | 3 |
-
-在这几个小长度，直接枚举长类的选取方案，删除重叠者。对每个方案，列出在剩余点中可能完整出现的所有三点类，剔除已用的模数。没有方案能同时满足「剩余点数为三的倍数」「候选行能覆盖每个剩余点」「候选步长种数至少为剩余点数的三分之一」。这就处理了从降模而来的所有小长度，**不需要调用任何外部搜索界**。[完整 Python 核验程序](mps_three_layers.py)
-
-## 一般的固定周期构造
-
-另考虑不限制 p 的构造。预先用一组全局不重叠、模数整除固定 P 的长类作周期骨架，再试用互异三点类填满全部空点。若 `n=3h` 且 `P|h`，三段的空点局部坐标完全相同，故剩余三点类的总二次权为零，每个步长只能是 h。互异性只许一个。若恰有一个，那便是 `h=P` 且骨架每周期只缺一个点，补入这条模 P 余类即在全体整数上形成互异模数的有限精确覆盖；零个余点时骨架本身也是这样的覆盖。二者都不可能。有限精确覆盖不可能的直接证明是取其最大模数 m 和所有模数的公倍数 L，在一个周期的分划恒等式中代入本原 m 次单位根；只有模 m 的那一项非零，但左方为零。
-
-即使 P 不整除 h，固定骨架也只可能有有限多可填满的长度。令 `h=qP+v`，固定 `0≤v<P` 和补位方式。用 H 表示骨架未覆盖的周期性指标，H 每周期至少有一个 1。三个分段空点数是否相等仅依赖 v。若相等，设该数为 `t=q·ΣH+常数`。任一三点类三段局部坐标 u、v'、w 满足 `u+w=2v'`，故三段空点的坐标和必须满足相同的一阶等式。平方和的差 `D₂=Σu²+Σw²−2Σ(v')²` 又必须满足 `6D₂≥t(t²−1)`。按周期分组求和，一阶差关于 q 至多一次，D₂ 关于 q 至多二次（各段密度相同，三次项抵消）。故 `t(t²−1)−6D₂` 是正首项的三次多项式，封住每个余数类的全部大长度。
-
-同一个 Python 程序对 `P=1,…,30` 枚举了全部模数至少为 4、整除 P 的周期骨架和所有 `n≥106`。没有骨架通过点数、一阶和及二阶差的必要条件。程序不会任意截断 q，而是在三次多项式已经为正、一阶差分为正、二阶差分非负时排除所有后续值。P=24 时有 11911 种骨架，P=30 时有 20777 种。结合 Emanuel 对一般 `n≤105` 的既有排除，可得若最短的三点覆盖存在，其中所有长类模数的最小公倍数必须大于 30。此处引用的小长度界仅用于这个附加结论。[Emanuel 博士论文，第 4 章](https://doi.org/10.25949/19441907)
-
-一般三点覆盖的存在性仍未解决。单素数幂排除与周期骨架排除均未假定一般解存在。
+The same program checks every family with $1\le P\le30$, steps at least 4 dividing $P$, and all $n\ge106$. None passes the count and two moment tests. It bounds the infinite $q$ tail when the cubic and its first difference are positive and its second difference nonnegative. There are 11,911 families for $P=24$ and 20,777 for $P=30$. With Emanuel's general exclusion for $n\le105$, the lcm of the long moduli in a shortest example must exceed 30: if it were smaller, those rows would be globally disjoint since the interval contains a common period. General existence remains open. [Emanuel's thesis, chapter 4](https://doi.org/10.25949/19441907)
